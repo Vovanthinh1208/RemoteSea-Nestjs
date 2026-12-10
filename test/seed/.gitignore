@@ -1,0 +1,4 @@
+# Local-only seed artifacts: generated fixtures, reports, 2FA secrets, credentials.
+.seed-output/
+.env.seed*
+!.env.seed.example

@@ -44,6 +44,23 @@ export class BillingRepository {
     });
   }
 
+  findDraftJobsWithStripeSession(employerId?: string) {
+    return this.prisma.job.findMany({
+      where: {
+        planPaid: false,
+        status: "DRAFT",
+        stripeSessionId: { not: null },
+        ...(employerId && { employerId }),
+      },
+      select: {
+        id: true,
+        stripeSessionId: true,
+        employerId: true,
+        planType: true,
+      },
+    });
+  }
+
   // Guards against Stripe redelivering the same "checkout.session.completed"
   // event: only the first delivery actually flips planPaid, so a replay is a
   // no-op instead of re-sending the "payment received" email.

@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": "../..",
+    "incremental": false
+  },
+  "include": ["./**/*.ts", "../../src/types/**/*.d.ts"]
+}

@@ -391,6 +391,17 @@ export class AuthRepository {
     return lookupPromise;
   }
 
+  // Drops every cached session-state entry belonging to userId. Needed by
+  // flows that revoke sessions or remove the user outside this repository
+  // (pause, account deletion, admin ban/role change): without it the
+  // 10s cache keeps serving the pre-revocation state, so a revoked or
+  // deleted user's token still passes JwtStrategy for up to 10 seconds.
+  invalidateSessionCacheForUser(userId: string): void {
+    for (const [sessionId, entry] of this.sessionCache) {
+      if (entry.data?.userId === userId) this.sessionCache.delete(sessionId);
+    }
+  }
+
   async touchSession(id: string): Promise<void> {
     const now = Date.now();
     const lastTouched = this.touchedSessionMap.get(id) ?? 0;

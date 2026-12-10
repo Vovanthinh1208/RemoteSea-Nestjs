@@ -107,6 +107,49 @@ export class EmployerService {
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
 
+  private async syncPendingJobPayments(employerId: string): Promise<void> {
+    const stripeKey = this.config.get("STRIPE_SECRET_KEY", { infer: true });
+    if (!stripeKey) return;
+
+    const draftJobs =
+      await this.employerRepository.findDraftJobsWithStripeSession(employerId);
+    if (!draftJobs.length) return;
+
+    try {
+      const Stripe = (await import("stripe")).default;
+      const stripe = new Stripe(stripeKey, {
+        apiVersion: "2026-05-27.dahlia" as never,
+        timeout: 5000,
+        maxNetworkRetries: 1,
+      });
+
+      for (const job of draftJobs) {
+        if (!job.stripeSessionId) continue;
+        try {
+          const session = await stripe.checkout.sessions.retrieve(
+            job.stripeSessionId,
+          );
+          if (
+            session.payment_status === "paid" ||
+            session.status === "complete"
+          ) {
+            await this.employerRepository.markJobPaidAndPendingReview(
+              job.id,
+              session.id,
+            );
+          }
+        } catch (err) {
+          this.logger.warn(
+            `Could not sync Stripe session for job ${job.id}:`,
+            err,
+          );
+        }
+      }
+    } catch (err) {
+      this.logger.warn("Failed to initialize Stripe client for job sync:", err);
+    }
+  }
+
   private async requireRole(
     userId: string,
     allowed: readonly CompanyMemberRole[],
@@ -494,6 +537,8 @@ export class EmployerService {
   async listJobs(userId: string, dto: ListEmployerJobsDto) {
     const membership = await this.requireRole(userId, APPLICATION_REVIEW_ROLES);
 
+    await this.syncPendingJobPayments(membership.employerId).catch(() => {});
+
     const [
       jobs,
       { totalApps, shortlisted, avgTimeToHireInDays, avgFirstResponseHours },
@@ -636,6 +681,8 @@ export class EmployerService {
       userId,
       ALL_COMPANY_ROLES,
     );
+
+    await this.syncPendingJobPayments(employerId).catch(() => {});
     const [counts, unseenApplications, upcoming, stats] = await Promise.all([
       this.employerRepository.countJobsByStatus(employerId),
       this.employerRepository.countUnseenApplications(employerId),

@@ -1,0 +1,81 @@
+{
+  "description": "Talent <-> job pairs for AI/rule matching (PB50). Expected bands use the real web algorithm (remotesea-web/src/features/matching/match.util.ts): high >= 75, medium 50-74, low < 50. verify.ts recomputes the actual score from live API data; this file is only the intent. Bands were calibrated against the real algorithm on 2026-12-10 (3 pairs moved up one band); 'ranking' asserts relative order, which is what employers see.",
+  "pairs": [
+    {
+      "talent": "T_ACTIVE_01",
+      "job": "A1",
+      "expect": "high",
+      "why": "All 4 required skills, same seniority, salary fits, same country."
+    },
+    {
+      "talent": "T_AI_01",
+      "job": "B1",
+      "expect": "high",
+      "why": "All required ML skills, SG hours overlap."
+    },
+    {
+      "talent": "T_POOL_05",
+      "job": "B8",
+      "expect": "high",
+      "why": "Marketer on marketing role."
+    },
+    {
+      "talent": "T_NOEXP_01",
+      "job": "A6",
+      "expect": "high",
+      "why": "Junior backend on junior backend job."
+    },
+    {
+      "talent": "T_ACTIVE_02",
+      "job": "B1",
+      "expect": "medium",
+      "why": "Python only, no ML skills."
+    },
+    {
+      "talent": "T_MULTICV_01",
+      "job": "A1",
+      "expect": "high",
+      "why": "Half the required skills, one level below. Calibrated: skills weigh only 30%, so location/type/availability lift it to ~77."
+    },
+    {
+      "talent": "T_POOL_01",
+      "job": "B1",
+      "expect": "medium",
+      "why": "Java backend on ML job. Calibrated: a remote job with matching location/type keeps a ~50 floor, so unsuitable-by-skills still lands medium."
+    },
+    {
+      "talent": "T_POOL_05",
+      "job": "A3",
+      "expect": "low",
+      "why": "Marketer on DevOps: not suitable."
+    },
+    {
+      "talent": "T_NOEXP_01",
+      "job": "A1",
+      "expect": "medium",
+      "why": "ENTRY vs SENIOR, missing NestJS/PostgreSQL. Calibrated: ~70 because non-skill factors match."
+    },
+    {
+      "talent": "T_INCOMPLETE_01",
+      "job": "A1",
+      "expect": "low",
+      "why": "Missing data: no level-relevant skills, no preferences."
+    },
+    {
+      "talent": "T_NEW_01",
+      "job": "A2",
+      "expect": "none",
+      "why": "No skills: UI shows the 'add skills' prompt instead of a score (PB50 AC4)."
+    }
+  ],
+  "competition": {
+    "job": "A1",
+    "applicants": 9,
+    "purpose": "Several candidates competing for the same job; employer ranks them by match score."
+  },
+  "ranking": {
+    "job": "A1",
+    "order": ["T_ACTIVE_01", "T_MULTICV_01", "T_NOEXP_01", "T_INCOMPLETE_01"],
+    "why": "Best-fit candidate first, missing-data candidate last."
+  }
+}

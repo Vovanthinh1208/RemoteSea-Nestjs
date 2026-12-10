@@ -114,6 +114,7 @@ export class UsersService {
       await this.usersRepository.findProfileFileUrls(userId);
 
     await this.usersRepository.deleteUser(userId);
+    this.authService.invalidateSessionCacheForUser(userId);
 
     if (resumeUrl) void this.uploadsService.deleteObjectByUrl(resumeUrl);
     if (logoUrl) void this.uploadsService.deleteObjectByUrl(logoUrl);
@@ -241,7 +242,9 @@ export class UsersService {
   async pauseAccount(userId: string) {
     // Update the pause state and revoke sessions together so a database error
     // cannot leave a paused account with valid pre-pause tokens.
-    return this.usersRepository.setPausedAndRevokeSessions(userId);
+    const state = await this.usersRepository.setPausedAndRevokeSessions(userId);
+    this.authService.invalidateSessionCacheForUser(userId);
+    return state;
   }
 
   reactivateAccount(userId: string) {

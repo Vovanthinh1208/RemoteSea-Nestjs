@@ -36,5 +36,6 @@ import { JobsModule } from "@/modules/jobs/jobs.module";
       inject: [ConfigService],
     },
   ],
+  exports: [BillingService, BillingRepository],
 })
 export class BillingModule {}

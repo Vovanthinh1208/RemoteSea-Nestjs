@@ -81,6 +81,18 @@ export class BillingController {
     return this.checkout(req, user, job, body);
   }
 
+  @Post("confirm-session")
+  @UseGuards(JwtAuthGuard)
+  async confirmSession(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body() body: { sessionId: string },
+  ) {
+    if (!body?.sessionId || typeof body.sessionId !== "string") {
+      throw new BadRequestApiException("Missing sessionId");
+    }
+    return this.billingService.confirmSession(body.sessionId, user.id);
+  }
+
   @ApiWebhook()
   @Post("webhook")
   @HttpCode(200)

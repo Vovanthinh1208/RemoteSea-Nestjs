@@ -401,6 +401,43 @@ export class EmployerRepository {
     });
   }
 
+  findDraftJobsWithStripeSession(employerId: string) {
+    return this.prisma.job.findMany({
+      where: {
+        employerId,
+        status: "DRAFT",
+        planPaid: false,
+        stripeSessionId: { not: null },
+      },
+      select: {
+        id: true,
+        stripeSessionId: true,
+        planType: true,
+      },
+    });
+  }
+
+  async markJobPaidAndPendingReview(jobId: string, stripeSessionId?: string) {
+    const job = await this.prisma.job.findUnique({
+      where: { id: jobId },
+      select: { planType: true },
+    });
+    return this.prisma.job.updateMany({
+      where: {
+        id: jobId,
+        status: "DRAFT",
+        planPaid: false,
+      },
+      data: {
+        status: "PENDING_REVIEW",
+        planPaid: true,
+        paidAt: new Date(),
+        ...(stripeSessionId && { stripeSessionId }),
+        isFeatured: job?.planType !== "STANDARD",
+      },
+    });
+  }
+
   // PB34 AC2: listings per status, for the dashboard's overview. A status with
   // no jobs is simply absent from the result; the service fills in the zeros.
   async countJobsByStatus(

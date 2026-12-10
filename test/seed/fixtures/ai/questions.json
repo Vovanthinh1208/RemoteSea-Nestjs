@@ -1,0 +1,131 @@
+{
+  "description": "Question set for AI Chat / RAG (PB94-PB96). 'expectedSources' are knowledge-document titles that a grounded answer should cite or rely on. 'answerable: false' questions have no answer in the knowledge base: the assistant must say it does not know instead of inventing one.",
+  "questions": [
+    {
+      "id": "Q01",
+      "type": "single-source",
+      "answerable": true,
+      "question": "Can I withdraw my application after I received an offer?",
+      "expectedFacts": [
+        "cannot withdraw once an offer is extended",
+        "accept or decline instead"
+      ],
+      "expectedSources": ["QA Seed - RemoteSEA application workflow"]
+    },
+    {
+      "id": "Q02",
+      "type": "single-source",
+      "answerable": true,
+      "question": "How many time slots can an employer propose for an interview, and how long can it be?",
+      "expectedFacts": ["one or two slots", "15 to 180 minutes"],
+      "expectedSources": ["QA Seed - Interviews, scorecards and reviews"]
+    },
+    {
+      "id": "Q03",
+      "type": "single-source",
+      "answerable": true,
+      "question": "What salary does QA Mekong Cloud offer for the Senior Backend Engineer role?",
+      "expectedFacts": ["3,500 to 5,000 USD per month"],
+      "expectedSources": ["QA Seed - Test companies on RemoteSEA"]
+    },
+    {
+      "id": "Q04",
+      "type": "single-source",
+      "answerable": true,
+      "question": "Which reasons can I choose when reporting a job?",
+      "expectedFacts": [
+        "scam",
+        "illegal fee",
+        "misleading",
+        "discriminatory",
+        "other"
+      ],
+      "expectedSources": ["QA Seed - Job posting plans and moderation"]
+    },
+    {
+      "id": "Q05",
+      "type": "multi-source",
+      "answerable": true,
+      "question": "I interviewed with QA Lotus Data Labs yesterday. Can I leave a review now, and what must it contain?",
+      "expectedFacts": [
+        "only after a confirmed interview has taken place",
+        "overall rating 1 to 5",
+        "comment of at least 20 characters"
+      ],
+      "expectedSources": [
+        "QA Seed - Interviews, scorecards and reviews",
+        "QA Seed - Test companies on RemoteSEA"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "multi-source",
+      "answerable": true,
+      "question": "My application is SHORTLISTED. What are the next possible steps, and can I still withdraw?",
+      "expectedFacts": [
+        "INTERVIEW or REJECTED",
+        "can withdraw while SHORTLISTED"
+      ],
+      "expectedSources": ["QA Seed - RemoteSEA application workflow"]
+    },
+    {
+      "id": "Q07",
+      "type": "multi-source",
+      "answerable": true,
+      "question": "What happens after I pay for a FEATURED plan, and when does my job stop being visible?",
+      "expectedFacts": [
+        "auto-approved unless banned keyword",
+        "expires automatically",
+        "owner can close"
+      ],
+      "expectedSources": ["QA Seed - Job posting plans and moderation"]
+    },
+    {
+      "id": "Q08",
+      "type": "no-data",
+      "answerable": false,
+      "question": "What is the CEO's name at QA Mekong Cloud?",
+      "expectedFacts": [],
+      "expectedSources": []
+    },
+    {
+      "id": "Q09",
+      "type": "no-data",
+      "answerable": false,
+      "question": "How much does the HANDS_ON plan cost in VND?",
+      "expectedFacts": [],
+      "expectedSources": []
+    },
+    {
+      "id": "Q10",
+      "type": "no-data",
+      "answerable": false,
+      "question": "Does RemoteSEA offer visa sponsorship for Japan?",
+      "expectedFacts": [],
+      "expectedSources": []
+    }
+  ],
+  "conversations": [
+    {
+      "id": "C01",
+      "role": "TALENT",
+      "account": "talent.ai-test.01",
+      "turns": [
+        "Which ML job is open at QA Lotus Data Labs?",
+        "What skills does it require?",
+        "Do I need to be in Singapore?"
+      ],
+      "purpose": "PB95 multi-turn: follow-ups depend on earlier turns."
+    },
+    {
+      "id": "C02",
+      "role": "EMPLOYER",
+      "account": "employer.verified.01",
+      "turns": [
+        "How do I move a shortlisted candidate forward?",
+        "And after the interview, how do we record feedback?"
+      ],
+      "purpose": "PB94/PB95 employer assistant."
+    }
+  ]
+}

@@ -32,7 +32,7 @@ primary_region = 'sin' # Singapore — matches remotesea-web's fly.toml, keeps A
   # belt-and-suspenders, not strictly required, but keeps the two files from
   # silently drifting apart if either default ever changes.
   PORT = '4000'
-  AI_SERVICE_URL = 'https://remotesea-ai.fly.dev'
+  AI_SERVICE_URL = 'https://remotesea-ai-vovanthinh2.fly.dev'
 
 [http_service]
   internal_port = 4000

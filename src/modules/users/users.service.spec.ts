@@ -40,6 +40,7 @@ const makeService = (
   const authService = {
     revokeAllSessionsForUser: jest.fn().mockResolvedValue(0),
     revokeOtherSessions: jest.fn().mockResolvedValue({ revokedCount: 0 }),
+    invalidateSessionCacheForUser: jest.fn(),
     ...authOverrides,
   } as unknown as AuthService;
   const metricsService = {

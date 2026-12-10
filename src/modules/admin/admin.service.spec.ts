@@ -45,6 +45,7 @@ const makeService = (
   } as unknown as EmployerService;
   const authService = {
     revokeAllSessionsForUser: jest.fn().mockResolvedValue(0),
+    invalidateSessionCacheForUser: jest.fn(),
     ...overrides.authService,
   } as unknown as AuthService;
   const emailService = {
@@ -66,6 +67,7 @@ const makeService = (
       emailService as never,
       auditLogService as unknown as AuditLogService,
       jobModerationService,
+      authService,
     ),
     adminRepository,
     jobsService,

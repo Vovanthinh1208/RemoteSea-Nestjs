@@ -511,3 +511,150 @@ describe("BillingService.reconcileStuckJobs", () => {
     await expect(first).resolves.toEqual({ checked: 0, approved: 0 });
   });
 });
+
+describe("BillingService.confirmSession", () => {
+  it("throws BadRequestApiException if session retrieval fails or is invalid", async () => {
+    const stripe = {
+      checkout: {
+        sessions: {
+          retrieve: jest.fn().mockRejectedValue(new Error("Stripe error")),
+        },
+      },
+    };
+    const service = new BillingService(
+      stripe as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+    );
+
+    await expect(
+      service.confirmSession("cs_invalid", "user-1"),
+    ).rejects.toBeInstanceOf(BadRequestApiException);
+  });
+
+  it("confirms session, marks job paid and returns status", async () => {
+    const session = {
+      id: "cs_123",
+      payment_status: "paid",
+      status: "complete",
+      metadata: { jobId: "job-1" },
+      amount_total: 15000,
+      currency: "usd",
+    };
+    const stripe = {
+      checkout: {
+        sessions: {
+          retrieve: jest.fn().mockResolvedValue(session),
+        },
+      },
+    };
+    const mockJob = {
+      id: "job-1",
+      title: "Backend Engineer",
+      slug: "backend-engineer",
+      status: "PENDING_REVIEW",
+      description: "x".repeat(100),
+      salaryMin: 1000,
+      categories: [{ categoryId: "cat-1" }],
+      employer: { isVerified: false, user: { email: "employer@acme.com" } },
+    };
+    const billingRepository = {
+      findJobWithEmployer: jest.fn().mockResolvedValue(mockJob),
+      markJobPaidAndSubmitted: jest.fn().mockResolvedValue(mockJob),
+    };
+    const emailService = {
+      sendJobSubmittedEmail: jest.fn().mockResolvedValue(undefined),
+    };
+    const jobsService = { approveForReview: jest.fn() };
+    const config = { get: jest.fn().mockReturnValue(undefined) };
+
+    const service = new BillingService(
+      stripe as never,
+      billingRepository as never,
+      emailService as never,
+      config as never,
+      jobsService as never,
+    );
+
+    const result = await service.confirmSession("cs_123", "user-1");
+    expect(result).toEqual({
+      success: true,
+      jobId: "job-1",
+      status: "PENDING_REVIEW",
+    });
+    expect(billingRepository.markJobPaidAndSubmitted).toHaveBeenCalledWith(
+      "job-1",
+      "cs_123",
+      15000,
+      "usd",
+    );
+    expect(jobsService.approveForReview).not.toHaveBeenCalled();
+    expect(emailService.sendJobSubmittedEmail).toHaveBeenCalledWith(
+      "employer@acme.com",
+      "Backend Engineer",
+    );
+  });
+});
+
+describe("BillingService.syncEmployerPendingPayments", () => {
+  it("syncs paid draft jobs for employer", async () => {
+    const session = {
+      id: "cs_456",
+      payment_status: "paid",
+      status: "complete",
+      amount_total: 15000,
+      currency: "usd",
+    };
+    const stripe = {
+      checkout: {
+        sessions: {
+          retrieve: jest.fn().mockResolvedValue(session),
+        },
+      },
+    };
+    const draftJob = {
+      id: "job-draft-1",
+      stripeSessionId: "cs_456",
+      employerId: "emp-1",
+      planType: "STANDARD",
+    };
+    const mockPaidJob = {
+      id: "job-draft-1",
+      title: "Backend Engineer",
+      slug: "backend-engineer",
+      status: "PENDING_REVIEW",
+      description: "x".repeat(100),
+      salaryMin: 1000,
+      categories: [{ categoryId: "cat-1" }],
+      employer: { isVerified: false, user: { email: "employer@acme.com" } },
+    };
+    const billingRepository = {
+      findDraftJobsWithStripeSession: jest.fn().mockResolvedValue([draftJob]),
+      markJobPaidAndSubmitted: jest.fn().mockResolvedValue(mockPaidJob),
+    };
+    const emailService = {
+      sendJobSubmittedEmail: jest.fn().mockResolvedValue(undefined),
+    };
+    const jobsService = { approveForReview: jest.fn() };
+    const config = { get: jest.fn().mockReturnValue("sk_test_key") };
+
+    const service = new BillingService(
+      stripe as never,
+      billingRepository as never,
+      emailService as never,
+      config as never,
+      jobsService as never,
+    );
+
+    const synced = await service.syncEmployerPendingPayments("emp-1");
+    expect(synced).toBe(1);
+    expect(billingRepository.markJobPaidAndSubmitted).toHaveBeenCalledWith(
+      "job-draft-1",
+      "cs_456",
+      15000,
+      "usd",
+    );
+  });
+});

@@ -234,56 +234,159 @@ export class BillingService {
         typeof checkoutSession.id === "string" &&
         checkoutSession.id.length > 0
       ) {
-        const job = await this.billingRepository.markJobPaidAndSubmitted(
+        await this.processPaymentSuccess(
           jobId,
           checkoutSession.id,
           checkoutSession.amount_total,
           checkoutSession.currency,
         );
-        if (job) {
-          const eligible = isEligibleForAutoApproval(
-            {
-              title: job.title,
-              description: job.description,
-              salaryMin: job.salaryMin,
-              categoryCount: job.categories.length,
-            },
-            job.employer.isVerified,
-            this.bannedKeywords(),
-          );
-
-          // approveForReview is itself conditioned on status === PENDING_REVIEW
-          // (jobs.repository.ts's approveJob), so this can't race a concurrent
-          // admin action into a double-approve — it just no-ops if the job
-          // already moved.
-          if (eligible) {
-            await this.jobsService.approveForReview(jobId);
-          }
-
-          // Payment is already recorded above — an email failure here must return
-          // 200 to Stripe, not trigger a webhook retry: markJobPaidAndSubmitted is
-          // idempotent on planPaid, so a retry would just no-op and the email would
-          // never go out at all. Background send also acks Stripe faster (Stripe
-          // times out slow webhook handlers and retries them).
-          runInBackground(
-            eligible
-              ? this.emailService.sendJobLiveEmail(
-                  job.employer.user.email,
-                  job.title,
-                  job.slug,
-                )
-              : this.emailService.sendJobSubmittedEmail(
-                  job.employer.user.email,
-                  job.title,
-                ),
-            this.logger,
-            `Failed to send job-${eligible ? "live" : "submitted"} email for job ${jobId}`,
-          );
-        }
       }
     }
 
     return { received: true };
+  }
+
+  async processPaymentSuccess(
+    jobId: string,
+    stripeSessionId?: string,
+    amountTotal?: number | null,
+    currency?: string | null,
+  ) {
+    const job = await this.billingRepository.markJobPaidAndSubmitted(
+      jobId,
+      stripeSessionId,
+      amountTotal,
+      currency,
+    );
+    if (!job) {
+      return null;
+    }
+
+    const eligible = isEligibleForAutoApproval(
+      {
+        title: job.title,
+        description: job.description,
+        salaryMin: job.salaryMin,
+        categoryCount: job.categories.length,
+      },
+      job.employer.isVerified,
+      this.bannedKeywords(),
+    );
+
+    // approveForReview is itself conditioned on status === PENDING_REVIEW
+    // (jobs.repository.ts's approveJob), so this can't race a concurrent
+    // admin action into a double-approve — it just no-ops if the job
+    // already moved.
+    if (eligible) {
+      await this.jobsService.approveForReview(jobId);
+    }
+
+    // Payment is already recorded above — an email failure here must return
+    // 200 to Stripe, not trigger a webhook retry: markJobPaidAndSubmitted is
+    // idempotent on planPaid, so a retry would just no-op and the email would
+    // never go out at all. Background send also acks Stripe faster (Stripe
+    // times out slow webhook handlers and retries them).
+    runInBackground(
+      eligible
+        ? this.emailService.sendJobLiveEmail(
+            job.employer.user.email,
+            job.title,
+            job.slug,
+          )
+        : this.emailService.sendJobSubmittedEmail(
+            job.employer.user.email,
+            job.title,
+          ),
+      this.logger,
+      `Failed to send job-${eligible ? "live" : "submitted"} email for job ${jobId}`,
+    );
+
+    return job;
+  }
+
+  async confirmSession(
+    sessionId: string,
+    userId: string,
+  ): Promise<{ success: boolean; jobId: string; status: string }> {
+    let session: Stripe.Checkout.Session;
+    try {
+      session = await this.stripe.checkout.sessions.retrieve(sessionId);
+    } catch (error) {
+      this.logger.warn(
+        `Failed to retrieve Stripe session ${sessionId}:`,
+        error,
+      );
+      throw new BadRequestApiException("Invalid or expired checkout session");
+    }
+
+    if (session.payment_status !== "paid" && session.status !== "complete") {
+      throw new BadRequestApiException("Checkout session is not paid");
+    }
+
+    const jobId = session.metadata?.jobId;
+    if (!jobId) {
+      throw new BadRequestApiException(
+        "No job linked to this checkout session",
+      );
+    }
+
+    const existingJob = await this.billingRepository.findJobWithEmployer(jobId);
+    if (!existingJob) {
+      throw new BadRequestApiException("Job not found");
+    }
+
+    const updatedJob = await this.processPaymentSuccess(
+      jobId,
+      session.id,
+      session.amount_total,
+      session.currency,
+    );
+
+    const currentJob =
+      updatedJob ?? (await this.billingRepository.findJobWithEmployer(jobId));
+
+    return {
+      success: true,
+      jobId,
+      status: currentJob?.status ?? "PENDING_REVIEW",
+    };
+  }
+
+  async syncEmployerPendingPayments(employerId: string): Promise<number> {
+    if (!this.config.get("STRIPE_SECRET_KEY", { infer: true })) {
+      return 0;
+    }
+    const draftJobs =
+      await this.billingRepository.findDraftJobsWithStripeSession(employerId);
+    if (!draftJobs.length) return 0;
+
+    let synced = 0;
+    for (const job of draftJobs) {
+      if (!job.stripeSessionId) continue;
+      try {
+        const session = await this.stripe.checkout.sessions.retrieve(
+          job.stripeSessionId,
+        );
+        if (
+          session.payment_status === "paid" ||
+          session.status === "complete"
+        ) {
+          const res = await this.processPaymentSuccess(
+            job.id,
+            session.id,
+            session.amount_total,
+            session.currency,
+          );
+          if (res) synced++;
+        }
+      } catch (err) {
+        this.logger.warn(
+          `Could not sync Stripe session ${job.stripeSessionId} for job ${job.id}:`,
+          err,
+        );
+      }
+    }
+    return synced;
   }
 
   // Cron-triggered (GET /billing/cron/reconcile, CronSecretGuard — same

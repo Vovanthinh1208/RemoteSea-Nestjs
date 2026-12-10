@@ -1,7 +1,7 @@
 {
   "name": "remotesea-api",
   "version": "1.0.0",
-  "description": "RemoteSEA backend \u2014 NestJS migration from Next.js API routes",
+  "description": "RemoteSEA backend — NestJS migration from Next.js API routes",
   "license": "UNLICENSED",
   "scripts": {
     "postinstall": "prisma generate",
@@ -23,7 +23,11 @@
     "db:seed": "prisma db seed",
     "docker:up": "docker compose --env-file .env.docker up -d --build",
     "docker:down": "docker compose --env-file .env.docker down",
-    "depcruise": "depcruise src"
+    "depcruise": "depcruise src",
+    "seed:qa": "ts-node -r tsconfig-paths/register --transpile-only test/seed/seed.ts",
+    "seed:qa:dry-run": "ts-node -r tsconfig-paths/register --transpile-only test/seed/seed.ts --dry-run",
+    "seed:qa:verify": "ts-node -r tsconfig-paths/register --transpile-only test/seed/verify.ts",
+    "seed:qa:cleanup": "ts-node -r tsconfig-paths/register --transpile-only test/seed/cleanup.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.120.0",

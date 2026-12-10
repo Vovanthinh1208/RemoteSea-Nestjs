@@ -812,4 +812,10 @@ export class AuthService {
   async revokeAllSessionsForUser(userId: string): Promise<number> {
     return this.authRepository.revokeAllSessions(userId);
   }
+
+  // For callers that revoke sessions / delete the user in their own
+  // transaction (UsersService pause/delete, AdminService ban/role change).
+  invalidateSessionCacheForUser(userId: string): void {
+    this.authRepository.invalidateSessionCacheForUser(userId);
+  }
 }

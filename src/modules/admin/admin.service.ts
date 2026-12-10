@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import type { Prisma } from "@prisma/client";
 import { AdminRepository } from "./admin.repository";
+import { AuthService } from "@/modules/auth/auth.service";
 import { EmployerService } from "@/modules/employer/employer.service";
 import { JobsService } from "@/modules/jobs/jobs.service";
 import { JobReportsService } from "@/modules/job-reports/job-reports.service";
@@ -50,6 +51,7 @@ export class AdminService {
     private readonly emailService: EmailService,
     private readonly auditLogService: AuditLogService,
     private readonly jobModerationService: JobModerationService,
+    private readonly authService: AuthService,
   ) {}
 
   async listEmployers(query: ListEmployersDto) {
@@ -373,6 +375,7 @@ export class AdminService {
       },
       ipAddress: admin.ipAddress,
     });
+    this.authService.invalidateSessionCacheForUser(id);
 
     return { success: true };
   }
