@@ -112,7 +112,12 @@ export class JobsRepository {
   async findActiveById(id: string) {
     const job = await this.prisma.job.findFirst({
       where: {
-        id,
+        // Accepts the slug too: job-live / job-alert emails and invitation /
+        // report notifications link to /jobs/<slug>, while the web route
+        // passes that segment straight to GET /jobs/:id.
+        // AND, not a bare OR key: notExpiredCondition() below spreads its own
+        // top-level OR, which would silently replace this one.
+        AND: [{ OR: [{ id }, { slug: id }] }],
         status: "ACTIVE",
         employer: { user: { isPaused: false } },
         ...notExpiredCondition(),
@@ -289,11 +294,14 @@ export class JobsRepository {
   // Returns the jobs this run actually moved to EXPIRED (PB46 AC4 emails
   // their company's OWNER/RECRUITER members). The UPDATE ... RETURNING keeps
   // it one statement, so a job is reported by exactly one concurrent run.
+  // Prisma stores DateTime as UTC in `timestamp without time zone` columns, so
+  // raw SQL compares against NOW() AT TIME ZONE 'UTC' — a bare NOW() is read in
+  // the session TimeZone and shifts every comparison on a non-UTC server.
   expireStaleJobs(): Promise<ExpiredJob[]> {
     return this.prisma.$queryRaw<ExpiredJob[]>`
       UPDATE "jobs"
-      SET "status" = 'EXPIRED', "updatedAt" = NOW()
-      WHERE "status" = 'ACTIVE' AND "expiresAt" < NOW()
+      SET "status" = 'EXPIRED', "updatedAt" = (NOW() AT TIME ZONE 'UTC')
+      WHERE "status" = 'ACTIVE' AND "expiresAt" < (NOW() AT TIME ZONE 'UTC')
       RETURNING "id", "title", "employerId"
     `;
   }

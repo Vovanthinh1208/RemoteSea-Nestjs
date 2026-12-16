@@ -88,6 +88,8 @@ const APPLICANTS_CSV_EXPORT_CAP = 5000;
 // PB34 AC2: "interviews coming up in the next 7 days".
 const DASHBOARD_INTERVIEW_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
+const PAYMENT_SYNC_INTERVAL_MS = 60_000;
+
 @Injectable()
 export class EmployerService {
   private readonly logger = new Logger(EmployerService.name);
@@ -106,6 +108,26 @@ export class EmployerService {
     private readonly companyMembershipService: CompanyMembershipService,
     @Inject(CACHE_MANAGER) private readonly cache: Cache,
   ) {}
+
+  // employerId -> last time a background Stripe sync was started here.
+  private readonly lastPaymentSync = new Map<string, number>();
+
+  // Safety net only: the success page (POST /billing/confirm-session) and the
+  // Stripe webhook are the primary ways a paid DRAFT job moves on. Reading the
+  // dashboard / job list must not wait on Stripe (DEF-011), so the sync runs
+  // in the background, at most once per employer per PAYMENT_SYNC_INTERVAL_MS
+  // on this instance.
+  private schedulePendingJobPaymentSync(employerId: string): void {
+    const now = Date.now();
+    const last = this.lastPaymentSync.get(employerId);
+    if (last !== undefined && now - last < PAYMENT_SYNC_INTERVAL_MS) return;
+    this.lastPaymentSync.set(employerId, now);
+    runInBackground(
+      this.syncPendingJobPayments(employerId),
+      this.logger,
+      `Background Stripe payment sync failed for employer ${employerId}`,
+    );
+  }
 
   private async syncPendingJobPayments(employerId: string): Promise<void> {
     const stripeKey = this.config.get("STRIPE_SECRET_KEY", { infer: true });
@@ -537,7 +559,7 @@ export class EmployerService {
   async listJobs(userId: string, dto: ListEmployerJobsDto) {
     const membership = await this.requireRole(userId, APPLICATION_REVIEW_ROLES);
 
-    await this.syncPendingJobPayments(membership.employerId).catch(() => {});
+    this.schedulePendingJobPaymentSync(membership.employerId);
 
     const [
       jobs,
@@ -682,7 +704,7 @@ export class EmployerService {
       ALL_COMPANY_ROLES,
     );
 
-    await this.syncPendingJobPayments(employerId).catch(() => {});
+    this.schedulePendingJobPaymentSync(employerId);
     const [counts, unseenApplications, upcoming, stats] = await Promise.all([
       this.employerRepository.countJobsByStatus(employerId),
       this.employerRepository.countUnseenApplications(employerId),

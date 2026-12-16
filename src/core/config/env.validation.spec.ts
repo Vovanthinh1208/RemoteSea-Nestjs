@@ -168,4 +168,20 @@ describe("validateEnv", () => {
       }),
     ).toThrow("Port 587 must use STARTTLS");
   });
+  it("defaults GEMINI_MODEL to gemini-3.6-flash, also when set to an empty string", () => {
+    expect(validateEnv(validBaseEnv).GEMINI_MODEL).toBe("gemini-3.6-flash");
+    expect(
+      validateEnv({ ...validBaseEnv, GEMINI_MODEL: "  " }).GEMINI_MODEL,
+    ).toBe("gemini-3.6-flash");
+  });
+
+  it("accepts a configured GEMINI_MODEL and rejects a non-Gemini id", () => {
+    expect(
+      validateEnv({ ...validBaseEnv, GEMINI_MODEL: "gemini-3.5-flash" })
+        .GEMINI_MODEL,
+    ).toBe("gemini-3.5-flash");
+    expect(() =>
+      validateEnv({ ...validBaseEnv, GEMINI_MODEL: "gpt-4o" }),
+    ).toThrow();
+  });
 });

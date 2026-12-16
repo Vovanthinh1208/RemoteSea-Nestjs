@@ -16,7 +16,7 @@ from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 API = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
-OUT = os.environ.get("SEED_API_ENV_OUT") or os.path.join(HERE, "..", ".seed-output", "api.env")
+OUT = os.environ.get("SEED_API_ENV_OUT") or os.path.join(HERE, "..", os.environ.get("SEED_OUTPUT_DIR") or ".seed-output", "api.env")
 
 db = os.environ.get("SEED_DATABASE_URL", "")
 u = urlparse(db)
@@ -33,19 +33,23 @@ if os.path.exists(live):
         if m and m.group(1) not in keys:
             keys.append(m.group(1))
 
+WEB = (os.environ.get("SEED_WEB_URL") or "http://localhost:5660").rstrip("/")
 cdn = os.environ.get("SEED_CDN_URL") or "http://127.0.0.1:9910/remotesea-seed-qa"
 cu = urlparse(cdn)
 local = {
     "NODE_ENV": "development", "PORT": urlparse(os.environ.get("SEED_API_URL") or "http://127.0.0.1:4200").port or 4200,
     "DATABASE_URL": db, "DIRECT_URL": db,
     "AUTH_SECRET": secrets.token_urlsafe(48), "CRON_SECRET": os.environ.get("SEED_CRON_SECRET") or secrets.token_urlsafe(32),
-    "FRONTEND_URL": "http://localhost:5660", "ADDITIONAL_CORS_ORIGINS": "http://localhost:5660,http://127.0.0.1:5660",
+    "FRONTEND_URL": WEB, "ADDITIONAL_CORS_ORIGINS": f"{WEB},{WEB.replace('localhost', '127.0.0.1')}",
     "MAIL_HOST": "127.0.0.1", "MAIL_PORT": 1036, "MAIL_SECURE": "false", "MAIL_FROM": "'RemoteSEA QA <noreply@remotesea.test>'",
     "S3_BUCKET": cu.path.strip("/").split("/")[0], "S3_REGION": "auto",
     "S3_ACCESS_KEY_ID": "qa-" + secrets.token_hex(8), "S3_SECRET_ACCESS_KEY": secrets.token_hex(24),
     "S3_ENDPOINT": f"{cu.scheme}://{cu.netloc}", "CDN_URL": cdn,
     "DATABASE_CONNECTION_LIMIT": 10, "DATABASE_STATEMENT_TIMEOUT": 60, "DATABASE_POOL_TIMEOUT": 20, "JWT_EXPIRES_IN": "7d",
 }
+# The env validator requires these. With no provider key and nothing listening on the URL, AI stays "not configured".
+local["AI_PROVIDER"] = "GEMINI"
+local["AI_SERVICE_URL"] = "http://127.0.0.1:8199"
 if os.environ.get("SEED_AI_SERVICE_URL") and os.environ.get("SEED_AI_SERVICE_SECRET"):
     local["AI_SERVICE_URL"] = os.environ["SEED_AI_SERVICE_URL"]
     local["AI_SERVICE_SECRET"] = os.environ["SEED_AI_SERVICE_SECRET"]

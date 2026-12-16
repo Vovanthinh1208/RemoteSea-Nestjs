@@ -12,11 +12,19 @@ const ACCOUNT_FIELDS_SELECT = {
   region: true,
   currencyDisplay: true,
   image: true,
+  // PB22 AC4: Settings shows the "Verified" badge only when this is true.
+  emailVerified: true,
 } as const;
 
 export type AccountFields = Pick<
   User,
-  "id" | "phone" | "language" | "region" | "currencyDisplay" | "image"
+  | "id"
+  | "phone"
+  | "language"
+  | "region"
+  | "currencyDisplay"
+  | "image"
+  | "emailVerified"
 >;
 
 export type DisconnectConnectionResult =

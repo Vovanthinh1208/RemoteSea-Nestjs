@@ -10,7 +10,12 @@ import {
 import type { RawBodyRequest } from "@nestjs/common";
 import type { Request } from "express";
 import { BillingService } from "./billing.service";
-import { checkoutSchema, type CheckoutDto } from "./dto/checkout.dto";
+import {
+  checkoutSchema,
+  confirmSessionSchema,
+  type CheckoutDto,
+  type ConfirmSessionDto,
+} from "./dto/checkout.dto";
 import { RATE_LIMITS } from "./constants";
 import { ZodValidationPipe } from "@/core/pipes/zod-validation.pipe";
 import { JwtAuthGuard } from "@/core/guards/jwt-auth.guard";
@@ -28,6 +33,7 @@ import {
 import {
   ApiBillingTag,
   ApiCheckout,
+  ApiConfirmSession,
   ApiReconcileStuckJobs,
   ApiWebhook,
 } from "./docs/billing.swagger";
@@ -81,15 +87,24 @@ export class BillingController {
     return this.checkout(req, user, job, body);
   }
 
+  // The job id is only known after Stripe returns the session, so ownership
+  // (OWNER of the job's company, same rule as JobPayerOwnershipGuard) is
+  // checked inside BillingService.confirmSession, not by a guard.
+  @ApiConfirmSession()
   @Post("confirm-session")
+  @HttpCode(200)
   @UseGuards(JwtAuthGuard)
   async confirmSession(
+    @Req() req: Request,
     @CurrentUser() user: AuthenticatedUser,
-    @Body() body: { sessionId: string },
+    @Body(new ZodValidationPipe(confirmSessionSchema)) body: ConfirmSessionDto,
   ) {
-    if (!body?.sessionId || typeof body.sessionId !== "string") {
-      throw new BadRequestApiException("Missing sessionId");
-    }
+    this.rateLimitService.enforce(
+      `confirm-session:${user.id}`,
+      RATE_LIMITS.CONFIRM_SESSION.limit,
+      RATE_LIMITS.CONFIRM_SESSION.windowMs,
+      req,
+    );
     return this.billingService.confirmSession(body.sessionId, user.id);
   }
 

@@ -557,7 +557,7 @@ export class EmployerController {
   }
 
   @ApiSubmitVerification()
-  @Post(["verification", "verify"])
+  @Post("verification")
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles("EMPLOYER")
   @HttpCode(HttpStatus.OK)

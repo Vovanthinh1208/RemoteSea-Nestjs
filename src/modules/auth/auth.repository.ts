@@ -235,18 +235,28 @@ export class AuthRepository {
     token: string,
     passwordHash: string,
   ): Promise<boolean> {
-    return this.prisma.$transaction(async (tx) => {
+    const consumed = await this.prisma.$transaction(async (tx) => {
       const { count } = await tx.verificationToken.deleteMany({
         where: { token },
       });
       if (count === 0) return false;
 
-      await tx.user.update({
+      const user = await tx.user.update({
         where: { email: identifier },
         data: { passwordHash },
+        select: { id: true },
+      });
+      // DEF-004: a reset means the old password may be compromised — every
+      // existing session (other devices included) is revoked with it, same
+      // as change-password revoking the others.
+      await tx.session.updateMany({
+        where: { userId: user.id, revokedAt: null },
+        data: { revokedAt: new Date() },
       });
       return true;
     });
+    if (consumed) this.sessionCache.clear();
+    return consumed;
   }
 
   async findOrCreateOAuthUser(params: {

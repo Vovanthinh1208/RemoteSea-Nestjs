@@ -57,8 +57,8 @@ export class SalaryRepository {
       JOIN jobs j ON j.id = jc."jobId"
       JOIN employer_profiles e ON e.id = j."employerId"
       WHERE j.status = 'ACTIVE' AND j."salaryMin" IS NOT NULL AND j.currency = 'USD'
-        AND e."suspendedAt" IS NULL AND (j."expiresAt" IS NULL OR j."expiresAt" > NOW())
-        AND j."publishedAt" <= NOW() AND EXISTS (SELECT 1 FROM users u WHERE u.id = e."userId" AND NOT u."isPaused" AND u."bannedAt" IS NULL)
+        AND e."suspendedAt" IS NULL AND (j."expiresAt" IS NULL OR j."expiresAt" > (NOW() AT TIME ZONE 'UTC'))
+        AND j."publishedAt" <= (NOW() AT TIME ZONE 'UTC') AND EXISTS (SELECT 1 FROM users u WHERE u.id = e."userId" AND NOT u."isPaused" AND u."bannedAt" IS NULL)
       GROUP BY c.name
       ORDER BY count DESC
     `);
@@ -80,8 +80,8 @@ export class SalaryRepository {
       JOIN jobs j ON j.id = jc."jobId"
       JOIN employer_profiles e ON e.id = j."employerId"
       WHERE j.status = 'ACTIVE' AND j."salaryMin" IS NOT NULL AND j.currency = 'USD'
-        AND e."suspendedAt" IS NULL AND (j."expiresAt" IS NULL OR j."expiresAt" > NOW())
-        AND j."publishedAt" <= NOW() AND EXISTS (SELECT 1 FROM users u WHERE u.id = e."userId" AND NOT u."isPaused" AND u."bannedAt" IS NULL)
+        AND e."suspendedAt" IS NULL AND (j."expiresAt" IS NULL OR j."expiresAt" > (NOW() AT TIME ZONE 'UTC'))
+        AND j."publishedAt" <= (NOW() AT TIME ZONE 'UTC') AND EXISTS (SELECT 1 FROM users u WHERE u.id = e."userId" AND NOT u."isPaused" AND u."bannedAt" IS NULL)
       GROUP BY c.name, j.level
       ORDER BY count DESC
     `);
@@ -101,8 +101,8 @@ export class SalaryRepository {
       FROM jobs j
       JOIN employer_profiles e ON e.id = j."employerId"
       WHERE j.status = 'ACTIVE' AND j."salaryMin" IS NOT NULL AND j.currency = 'USD'
-        AND e."suspendedAt" IS NULL AND (j."expiresAt" IS NULL OR j."expiresAt" > NOW())
-        AND j."publishedAt" <= NOW() AND EXISTS (SELECT 1 FROM users u WHERE u.id = e."userId" AND NOT u."isPaused" AND u."bannedAt" IS NULL) AND e."hqCountry" IS NOT NULL
+        AND e."suspendedAt" IS NULL AND (j."expiresAt" IS NULL OR j."expiresAt" > (NOW() AT TIME ZONE 'UTC'))
+        AND j."publishedAt" <= (NOW() AT TIME ZONE 'UTC') AND EXISTS (SELECT 1 FROM users u WHERE u.id = e."userId" AND NOT u."isPaused" AND u."bannedAt" IS NULL) AND e."hqCountry" IS NOT NULL
       GROUP BY e."hqCountry"
       ORDER BY count DESC
     `);

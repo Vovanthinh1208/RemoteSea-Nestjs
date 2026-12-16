@@ -1,0 +1,507 @@
+{
+  "generatedAt": "2026-12-16T08:45:25+00:00",
+  "flows": [
+    {
+      "flow": "FLOW 01",
+      "name": "Guest → Register → Verify email → Login",
+      "pb": ["PB01", "PB22", "PB02", "PB03"],
+      "accounts": [
+        "guest → — (READY)",
+        "candidate.unverified → talent.new.01@remotesea.test (READY)",
+        "candidate.verified → talent.active.01@remotesea.test (READY)",
+        "candidate.2fa → talent.2fa.01@remotesea.test (READY)"
+      ],
+      "input": "Email, name, password (≥ 12 chars); 6-digit TOTP for the 2FA account",
+      "endpoints": [
+        "GET /admin/users",
+        "GET /auth/me",
+        "GET /talent/me",
+        "PATCH /employer/profile",
+        "PATCH /users/me",
+        "POST /auth/2fa/challenge",
+        "POST /auth/login",
+        "POST /auth/register",
+        "POST /talent/verification",
+        "POST /talent/verification/confirm",
+        "PUT /talent/me"
+      ],
+      "tables": [
+        "accounts",
+        "admin_audit_log",
+        "application_status_events",
+        "applications",
+        "company_members",
+        "employer_email_verifications",
+        "employer_profiles",
+        "interviews",
+        "job_alerts",
+        "job_invitations",
+        "jobs",
+        "messages",
+        "notification_preferences",
+        "profile_highlights",
+        "sessions",
+        "talent_email_verifications",
+        "talent_profiles",
+        "talent_skills",
+        "team_invitations",
+        "users",
+        "verification_tokens",
+        "work_experiences"
+      ],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 35,
+        "total": 35
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 30,
+        "total": 30
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 02",
+      "name": "Candidate → Complete profile → Upload CV",
+      "pb": ["PB21", "PB24", "PB25", "PB23"],
+      "accounts": [
+        "candidate.new → talent.new.01@remotesea.test (READY)",
+        "candidate.complete → talent.active.01@remotesea.test (READY)",
+        "candidate.no-cv → talent.new.02@remotesea.test (READY)"
+      ],
+      "input": "Headline, bio, skills, work experience, PDF CV ≤ 5 MB",
+      "endpoints": [
+        "DELETE /talent/me/experience/:id",
+        "GET /admin/users",
+        "GET /jobs",
+        "GET /talent",
+        "GET /talent/:slug",
+        "GET /talent/me",
+        "GET /talent/me/highlights",
+        "PATCH /talent/me/experience/:id",
+        "POST /talent/me/experience",
+        "POST /talent/me/highlights",
+        "PUT /talent/me"
+      ],
+      "tables": ["interviews", "job_invitations", "talent_email_verifications"],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 7,
+        "total": 7
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 18,
+        "total": 18
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 03",
+      "name": "Candidate → Search jobs → Filter → Save job",
+      "pb": ["PB47", "PB48", "PB49", "PB50", "PB51", "PB52"],
+      "accounts": [
+        "candidate.verified → talent.active.01@remotesea.test (READY)",
+        "candidate.saved → talent.active.01@remotesea.test (READY)"
+      ],
+      "input": "Keyword, category, level, salary range, remote filters",
+      "endpoints": [
+        "DELETE /saved/:jobId",
+        "GET /jobs/:id",
+        "GET /saved",
+        "GET /saved/ids",
+        "POST /billing/webhook",
+        "PUT /saved/:jobId"
+      ],
+      "tables": ["categories", "saved_jobs", "skills"],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 19,
+        "total": 19
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 19,
+        "total": 19
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 04",
+      "name": "Candidate → Apply → Track application",
+      "pb": ["PB53", "PB54", "PB55"],
+      "accounts": [
+        "candidate.with-cv → talent.active.02@remotesea.test (READY)",
+        "candidate.applied → talent.active.02@remotesea.test (READY)",
+        "candidate.withdrawn → talent.active.02@remotesea.test (READY)"
+      ],
+      "input": "Job id, CV URL (own upload), cover letter, phone",
+      "endpoints": [
+        "GET /applications",
+        "GET /applications/:id",
+        "PATCH /applications/:id/withdraw",
+        "POST /applications",
+        "POST /uploads/presign"
+      ],
+      "tables": [],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 15,
+        "total": 15
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 13,
+        "total": 13
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 05",
+      "name": "Employer → Register → Create company profile",
+      "pb": ["PB30", "PB31", "PB32", "PB33"],
+      "accounts": [
+        "employer.new → employer.incomplete.01@remotesea.test (READY)",
+        "employer.complete → employer.verified.02@remotesea.test (READY)",
+        "employer.pending-approval → employer.pending.01@remotesea.test (READY)",
+        "employer.rejected-company → employer.rejected.01@remotesea.test (READY)"
+      ],
+      "input": "Company name, website, size, HQ, verification email on the company domain",
+      "endpoints": [
+        "GET /admin/users",
+        "GET /categories",
+        "GET /companies/:slug",
+        "GET /jobs",
+        "GET /skills",
+        "GET /talent",
+        "PATCH /employer/profile",
+        "POST /employer/profile",
+        "POST /employer/verification",
+        "POST /employer/verification/verify-code",
+        "POST /jobs",
+        "POST /uploads/presign"
+      ],
+      "tables": ["admin_audit_log", "employer_email_verifications"],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 2,
+        "total": 2
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 18,
+        "total": 18
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 06",
+      "name": "Employer → Create job → Publish job",
+      "pb": ["PB41", "PB42", "PB44", "PB45", "PB46", "PB43"],
+      "accounts": [
+        "employer.no-jobs → employer.no-jobs.01@remotesea.test (READY)",
+        "employer.verified → employer.verified.01@remotesea.test (READY)",
+        "employer.draft-jobs → employer.verified.01@remotesea.test (READY)",
+        "employer.expired-jobs → employer.verified.01@remotesea.test (READY)"
+      ],
+      "input": "Title, description, skills, salary, plan; Stripe test card for payment",
+      "endpoints": [
+        "GET /categories",
+        "GET /jobs",
+        "GET /jobs/:id",
+        "GET /jobs/cron/expire",
+        "GET /skills",
+        "PATCH /jobs/:id",
+        "PATCH /jobs/:id/close",
+        "POST /applications",
+        "POST /billing/checkout",
+        "POST /billing/webhook",
+        "POST /employer/profile",
+        "POST /jobs"
+      ],
+      "tables": [],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 6,
+        "total": 6
+      },
+      "qaRun": {
+        "verdict": "PASS (part BLOCKED)",
+        "pass": 23,
+        "total": 24
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 07",
+      "name": "Employer → View applications → Shortlist",
+      "pb": ["PB57", "PB58", "PB59", "PB34"],
+      "accounts": [
+        "employer.applications → employer.verified.01@remotesea.test (READY)",
+        "team.recruiter → employer.recruiter.01@remotesea.test (READY)",
+        "team.other-company → employer.recruiter.02@remotesea.test (READY)"
+      ],
+      "input": "Application id, target status (allowed transitions only)",
+      "endpoints": [
+        "GET /categories",
+        "GET /employer/dashboard",
+        "GET /employer/jobs",
+        "GET /employer/jobs/:id/applications",
+        "GET /employer/jobs/:id/applications/export",
+        "GET /skills",
+        "PATCH /employer/applications/:id",
+        "PATCH /employer/applications/bulk",
+        "POST /applications",
+        "POST /billing/webhook",
+        "POST /employer/profile",
+        "POST /jobs",
+        "POST /team/invitations",
+        "POST /team/invitations/accept"
+      ],
+      "tables": ["admin_audit_log", "employer_email_verifications"],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 8,
+        "total": 8
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 15,
+        "total": 15
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 08",
+      "name": "Employer → Schedule interview → Evaluate candidate",
+      "pb": ["PB60", "PB61", "PB62", "PB63", "PB64", "PB65"],
+      "accounts": [
+        "employer.interviews → employer.verified.01@remotesea.test (READY)",
+        "team.interviewer → employer.interviewer.01@remotesea.test (READY)",
+        "candidate.interview → talent.active.02@remotesea.test (READY)"
+      ],
+      "input": "Proposed slots, interviewer, scorecard ratings + recommendation",
+      "endpoints": [
+        "GET /applications/:id/interview",
+        "GET /applications/:id/interview/ics",
+        "GET /employer/applications/:id/interview/ics",
+        "GET /employer/applications/:id/scorecards",
+        "PATCH /applications/:id/interview/confirm",
+        "PATCH /employer/applications/:id",
+        "PATCH /employer/applications/:id/interview/cancel",
+        "POST /employer/applications/:id/interview",
+        "POST /employer/applications/:id/scorecards"
+      ],
+      "tables": [],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 11,
+        "total": 11
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 16,
+        "total": 16
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 09",
+      "name": "Employer → Send offer → Candidate accepts / declines",
+      "pb": ["PB58", "PB56"],
+      "accounts": [
+        "employer.verified → employer.verified.01@remotesea.test (READY)",
+        "candidate.offered → talent.active.03@remotesea.test (READY)"
+      ],
+      "input": "Move to OFFERED; candidate responds ACCEPT / DECLINE",
+      "endpoints": [
+        "GET /applications/:id",
+        "PATCH /applications/:id/offer-response",
+        "PATCH /employer/applications/:id",
+        "POST /team/invitations",
+        "POST /team/invitations/accept"
+      ],
+      "tables": ["admin_audit_log", "employer_email_verifications"],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 5,
+        "total": 5
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 7,
+        "total": 7
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 10",
+      "name": "Admin → Users → Moderate jobs → Companies",
+      "pb": [
+        "PB83",
+        "PB84",
+        "PB85",
+        "PB86",
+        "PB89",
+        "PB90",
+        "PB91",
+        "PB92",
+        "PB93"
+      ],
+      "accounts": [
+        "admin → admin.01@remotesea.test (READY)",
+        "employer.pending-approval → employer.pending.01@remotesea.test (READY)",
+        "employer.suspended → employer.suspended.01@remotesea.test (READY)",
+        "candidate.suspended → talent.banned.01@remotesea.test (READY)"
+      ],
+      "input": "Approve / reject with reason, verify / suspend company, ban / unban",
+      "endpoints": [
+        "GET /admin/audit-log",
+        "GET /admin/audit-logs",
+        "GET /admin/employers",
+        "GET /admin/jobs",
+        "GET /admin/jobs/:id/moderation-flag",
+        "GET /admin/reports",
+        "GET /admin/revenue",
+        "GET /company-documents",
+        "PATCH /admin/employers/:id",
+        "PATCH /admin/jobs/:id",
+        "PATCH /admin/reports/:id",
+        "PATCH /admin/users/:id",
+        "PATCH /jobs/:id",
+        "POST /admin/jobs/:id/moderation-flag/regenerate",
+        "POST /jobs/:id/report"
+      ],
+      "tables": ["company_verification_documents", "job_reports"],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 8,
+        "total": 8
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 29,
+        "total": 29
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 11",
+      "name": "Candidate → Job alerts → Notifications",
+      "pb": ["PB76", "PB77", "PB78", "PB73", "PB74", "PB75", "PB15"],
+      "accounts": [
+        "candidate.alerts → talent.active.01@remotesea.test (READY)",
+        "candidate.verified → talent.active.01@remotesea.test (READY)"
+      ],
+      "input": "Alert keyword + filters + frequency; notification preferences",
+      "endpoints": [
+        "DELETE /alerts/:id",
+        "GET /alerts",
+        "GET /alerts/cron/dispatch",
+        "GET /jobs/:id",
+        "GET /notifications",
+        "GET /notifications/unread-count",
+        "GET /users/me/notification-preferences",
+        "PATCH /alerts/:id",
+        "PATCH /notifications/:id/read",
+        "PATCH /notifications/read-all",
+        "PATCH /users/me/notification-preferences",
+        "POST /alerts",
+        "POST /alerts/cron/dispatch",
+        "POST /billing/webhook"
+      ],
+      "tables": [
+        "alert_categories",
+        "application_status_events",
+        "applications",
+        "categories",
+        "company_members",
+        "employer_profiles",
+        "job_alerts",
+        "jobs",
+        "messages",
+        "notification_preferences",
+        "notifications",
+        "profile_highlights",
+        "talent_profiles",
+        "talent_skills",
+        "team_invitations",
+        "work_experiences"
+      ],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 5,
+        "total": 5
+      },
+      "qaRun": {
+        "verdict": "PASS",
+        "pass": 21,
+        "total": 21
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 12",
+      "name": "Candidate / Employer → AI matching / recommendation",
+      "pb": ["PB50", "PB66", "PB67", "PB87", "PB94", "PB95", "PB96"],
+      "accounts": [
+        "candidate.ai → talent.ai-test.01@remotesea.test (READY)",
+        "employer.applications → employer.verified.01@remotesea.test (READY)",
+        "admin → admin.01@remotesea.test (READY)"
+      ],
+      "input": "Profile skills vs job skills; CV for AI analysis; questions for the assistant",
+      "endpoints": [
+        "GET /admin/jobs/:id/moderation-flag",
+        "GET /ai-orchestrator/chat",
+        "GET /ai-orchestrator/chat/:id",
+        "GET /ai-orchestrator/health",
+        "GET /employer/applications/:id/ai-cv-analysis",
+        "GET /employer/applications/:id/ai-cv-analysis/cached",
+        "GET /jobs/:id",
+        "POST /admin/jobs/:id/moderation-flag/regenerate",
+        "POST /ai-orchestrator/chat",
+        "POST /employer/applications/:id/ai-cv-analysis/regenerate"
+      ],
+      "tables": [],
+      "seedChecks": {
+        "verdict": "PASS (part BLOCKED)",
+        "pass": 13,
+        "total": 18
+      },
+      "qaRun": {
+        "verdict": "PASS (part BLOCKED)",
+        "pass": 21,
+        "total": 22
+      },
+      "readiness": "READY"
+    },
+    {
+      "flow": "FLOW 13",
+      "name": "Billing (per-job payment; no subscription model)",
+      "pb": ["PB43", "PB80", "PB81"],
+      "accounts": [
+        "employer.billing → employer.verified.01@remotesea.test (READY)",
+        "employer.subscription → — (NOT SUPPORTED)"
+      ],
+      "input": "Plan STANDARD / FEATURED / HANDS_ON; Stripe test mode only",
+      "endpoints": [
+        "POST /billing/checkout",
+        "POST /billing/checkout-session",
+        "POST /billing/confirm-session"
+      ],
+      "tables": [],
+      "seedChecks": {
+        "verdict": "PASS",
+        "pass": 1,
+        "total": 1
+      },
+      "qaRun": {
+        "verdict": "PASS (part BLOCKED)",
+        "pass": 12,
+        "total": 13
+      },
+      "readiness": "READY"
+    }
+  ]
+}

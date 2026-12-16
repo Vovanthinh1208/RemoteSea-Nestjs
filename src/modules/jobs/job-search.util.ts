@@ -216,8 +216,8 @@ export function buildFacetCountsQuery(): Prisma.Sql {
       COUNT(*) FILTER (WHERE country = ${TZ_COUNTRY.US})::int AS tz_us
     FROM "jobs"
     WHERE status = 'ACTIVE'
-      AND "publishedAt" IS NOT NULL AND "publishedAt" <= now()
-      AND ("expiresAt" IS NULL OR "expiresAt" > now())
+      AND "publishedAt" IS NOT NULL AND "publishedAt" <= (NOW() AT TIME ZONE 'UTC')
+      AND ("expiresAt" IS NULL OR "expiresAt" > (NOW() AT TIME ZONE 'UTC'))
   `;
 }
 
@@ -232,8 +232,8 @@ export function buildCategoryFacetsQuery(): Prisma.Sql {
     JOIN jobs j ON j.id = jc."jobId"
     WHERE j.status = 'ACTIVE'
       AND j."publishedAt" IS NOT NULL
-      AND j."publishedAt" <= now()
-      AND (j."expiresAt" IS NULL OR j."expiresAt" > now())
+      AND j."publishedAt" <= (NOW() AT TIME ZONE 'UTC')
+      AND (j."expiresAt" IS NULL OR j."expiresAt" > (NOW() AT TIME ZONE 'UTC'))
       AND c.name IN (${trackedNames})
     GROUP BY c.name
   `;

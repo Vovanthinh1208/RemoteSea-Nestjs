@@ -27,7 +27,12 @@
     "seed:qa": "ts-node -r tsconfig-paths/register --transpile-only test/seed/seed.ts",
     "seed:qa:dry-run": "ts-node -r tsconfig-paths/register --transpile-only test/seed/seed.ts --dry-run",
     "seed:qa:verify": "ts-node -r tsconfig-paths/register --transpile-only test/seed/verify.ts",
-    "seed:qa:cleanup": "ts-node -r tsconfig-paths/register --transpile-only test/seed/cleanup.ts"
+    "seed:qa:cleanup": "ts-node -r tsconfig-paths/register --transpile-only test/seed/cleanup.ts",
+    "db:seed:test": "npm run seed:qa --",
+    "db:seed:verify": "npm run seed:qa:verify --",
+    "db:seed:accounts": "ts-node -r tsconfig-paths/register --transpile-only test/seed/export.ts accounts",
+    "db:seed:report": "ts-node -r tsconfig-paths/register --transpile-only test/seed/export.ts report",
+    "db:reset:test": "npm run seed:qa -- --reset"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.120.0",

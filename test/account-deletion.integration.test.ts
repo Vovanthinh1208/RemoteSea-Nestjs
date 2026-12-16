@@ -185,11 +185,9 @@ async function expectTokenRejected(token: string) {
     .send({ name: "Resurrected" })
     .expect(401);
   await deleteMe(token).expect(401);
-  const session = await request(server())
-    .get("/auth/session")
-    .set(h)
-    .expect(200);
-  expect(session.body.user).toBeNull();
+  // PB08 AC2.2: a Bearer token whose session is gone is answered with 401 so
+  // the client purges it (no anonymous 200 { user: null }).
+  await request(server()).get("/auth/session").set(h).expect(401);
 }
 
 async function expectFresh(fresh: Identity, deletedId: string) {
@@ -251,6 +249,9 @@ beforeAll(async () => {
     .useValue({
       enforce: () => undefined,
       check: () => ({ allowed: true, remaining: 1, retryAfter: 0 }),
+      // PB02-TC08 login limiter (consecutive failures) — never blocks here.
+      isBlocked: () => ({ blocked: false, remaining: 1, retryAfter: 0 }),
+      reset: () => undefined,
     })
     .overrideGuard(GoogleAuthGuard)
     .useValue(providerHandshake)
@@ -261,7 +262,7 @@ beforeAll(async () => {
     .compile();
   configSpy.mockRestore();
   app = mod.createNestApplication();
-  app.useLogger(false);
+  app.useLogger(process.env.AD_TEST_LOG ? ["error", "warn"] : false);
   app.useGlobalFilters(new GlobalExceptionFilter());
   await app.init();
   db = app.get(PrismaService);

@@ -126,6 +126,11 @@ export function resolveSeedEnv(opts: { needPassword: boolean }): SeedEnv {
     cdnUrl: process.env.SEED_CDN_URL?.replace(/\/$/, ""),
     aiServiceUrl: process.env.SEED_AI_SERVICE_URL?.replace(/\/$/, ""),
     aiServiceSecret: process.env.SEED_AI_SERVICE_SECRET,
-    outputDir: path.resolve(__dirname, "../.seed-output"),
+    // SEED_OUTPUT_DIR (relative to test/seed) keeps reports and the 2FA secret of each target apart.
+    outputDir: path.resolve(
+      __dirname,
+      "..",
+      process.env.SEED_OUTPUT_DIR || ".seed-output",
+    ),
   };
 }

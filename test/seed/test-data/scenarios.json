@@ -1,0 +1,366 @@
+{
+  "generatedAt": "2026-12-16T08:46:14.917Z",
+  "database": "127.0.0.1:5432/remotesea_seed_qa",
+  "scenarios": [
+    {
+      "alias": "candidate.verified",
+      "actor": "Candidate",
+      "account": "T_ACTIVE_01",
+      "need": "email verified, can sign in",
+      "email": "talent.active.01@remotesea.test",
+      "status": "READY",
+      "detail": "email verified, can sign in"
+    },
+    {
+      "alias": "candidate.unverified",
+      "actor": "Candidate",
+      "account": "T_NEW_01",
+      "need": "email not verified",
+      "email": "talent.new.01@remotesea.test",
+      "status": "READY",
+      "detail": "email not verified"
+    },
+    {
+      "alias": "candidate.new",
+      "actor": "Candidate",
+      "account": "T_NEW_01",
+      "need": "no skills, no CV, no applications",
+      "email": "talent.new.01@remotesea.test",
+      "status": "READY",
+      "detail": "no skills, no CV, no applications"
+    },
+    {
+      "alias": "candidate.complete",
+      "actor": "Candidate",
+      "account": "T_ACTIVE_01",
+      "need": "skills + CV + applications",
+      "email": "talent.active.01@remotesea.test",
+      "status": "READY",
+      "detail": "skills + CV + applications"
+    },
+    {
+      "alias": "candidate.no-cv",
+      "actor": "Candidate",
+      "account": "T_NEW_02",
+      "need": "profile without CV",
+      "email": "talent.new.02@remotesea.test",
+      "status": "READY",
+      "detail": "profile without CV"
+    },
+    {
+      "alias": "candidate.with-cv",
+      "actor": "Candidate",
+      "account": "T_ACTIVE_02",
+      "need": "CV uploaded",
+      "email": "talent.active.02@remotesea.test",
+      "status": "READY",
+      "detail": "CV uploaded"
+    },
+    {
+      "alias": "candidate.applied",
+      "actor": "Candidate",
+      "account": "T_ACTIVE_02",
+      "need": "≥ 3 applications",
+      "email": "talent.active.02@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 3 applications"
+    },
+    {
+      "alias": "candidate.saved",
+      "actor": "Candidate",
+      "account": "T_ACTIVE_01",
+      "need": "≥ 1 saved job",
+      "email": "talent.active.01@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 1 saved job"
+    },
+    {
+      "alias": "candidate.alerts",
+      "actor": "Candidate",
+      "account": "T_ACTIVE_01",
+      "need": "≥ 1 job alert",
+      "email": "talent.active.01@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 1 job alert"
+    },
+    {
+      "alias": "candidate.interview",
+      "actor": "Candidate",
+      "account": "T_ACTIVE_02",
+      "need": "application in INTERVIEW with an interview",
+      "email": "talent.active.02@remotesea.test",
+      "status": "READY",
+      "detail": "application in INTERVIEW with an interview"
+    },
+    {
+      "alias": "candidate.rejected",
+      "actor": "Candidate",
+      "account": "T_NOEXP_01",
+      "need": "≥ 1 REJECTED application",
+      "email": "talent.no-experience.01@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 1 REJECTED application"
+    },
+    {
+      "alias": "candidate.offered",
+      "actor": "Candidate",
+      "account": "T_ACTIVE_03",
+      "need": "OFFERED or ACCEPTED application",
+      "email": "talent.active.03@remotesea.test",
+      "status": "READY",
+      "detail": "OFFERED or ACCEPTED application"
+    },
+    {
+      "alias": "candidate.withdrawn",
+      "actor": "Candidate",
+      "account": "T_ACTIVE_02",
+      "need": "≥ 1 WITHDRAWN application",
+      "email": "talent.active.02@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 1 WITHDRAWN application"
+    },
+    {
+      "alias": "candidate.suspended",
+      "actor": "Candidate",
+      "account": "T_BANNED_01",
+      "need": "banned by admin (sign-in refused)",
+      "email": "talent.banned.01@remotesea.test",
+      "status": "READY",
+      "detail": "banned by admin (sign-in refused)"
+    },
+    {
+      "alias": "candidate.paused",
+      "actor": "Candidate",
+      "account": "T_PAUSED_01",
+      "need": "paused (signs in, hidden from search)",
+      "email": "talent.paused.01@remotesea.test",
+      "status": "READY",
+      "detail": "paused (signs in, hidden from search)"
+    },
+    {
+      "alias": "candidate.2fa",
+      "actor": "Candidate",
+      "account": "T_2FA_01",
+      "need": "2FA enabled",
+      "email": "talent.2fa.01@remotesea.test",
+      "status": "READY",
+      "detail": "2FA enabled"
+    },
+    {
+      "alias": "candidate.private",
+      "actor": "Candidate",
+      "account": "T_PRIVATE_01",
+      "need": "profile visible to verified employers only",
+      "email": "talent.private.01@remotesea.test",
+      "status": "READY",
+      "detail": "profile visible to verified employers only"
+    },
+    {
+      "alias": "candidate.ai",
+      "actor": "Candidate",
+      "account": "T_AI_01",
+      "need": "CV + applications for AI CV analysis / matching",
+      "email": "talent.ai-test.01@remotesea.test",
+      "status": "READY",
+      "detail": "CV + applications for AI CV analysis / matching"
+    },
+    {
+      "alias": "employer.new",
+      "actor": "Employer",
+      "account": "E_INCOMPLETE_01",
+      "need": "EMPLOYER without a company (onboarding)",
+      "email": "employer.incomplete.01@remotesea.test",
+      "status": "READY",
+      "detail": "EMPLOYER without a company (onboarding)"
+    },
+    {
+      "alias": "employer.verified",
+      "actor": "Employer",
+      "account": "E_VER_01",
+      "need": "OWNER of a VERIFIED company",
+      "email": "employer.verified.01@remotesea.test",
+      "status": "READY",
+      "detail": "OWNER of a VERIFIED company"
+    },
+    {
+      "alias": "employer.complete",
+      "actor": "Employer",
+      "account": "E_VER_02",
+      "need": "VERIFIED company, every optional field filled",
+      "email": "employer.verified.02@remotesea.test",
+      "status": "READY",
+      "detail": "VERIFIED company, every optional field filled"
+    },
+    {
+      "alias": "employer.no-jobs",
+      "actor": "Employer",
+      "account": "E_NOJOBS_01",
+      "need": "VERIFIED company with 0 jobs",
+      "email": "employer.no-jobs.01@remotesea.test",
+      "status": "READY",
+      "detail": "VERIFIED company with 0 jobs"
+    },
+    {
+      "alias": "employer.active-jobs",
+      "actor": "Employer",
+      "account": "E_VER_01",
+      "need": "≥ 3 ACTIVE jobs",
+      "email": "employer.verified.01@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 3 ACTIVE jobs"
+    },
+    {
+      "alias": "employer.expired-jobs",
+      "actor": "Employer",
+      "account": "E_VER_01",
+      "need": "≥ 1 EXPIRED job",
+      "email": "employer.verified.01@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 1 EXPIRED job"
+    },
+    {
+      "alias": "employer.draft-jobs",
+      "actor": "Employer",
+      "account": "E_VER_01",
+      "need": "≥ 1 DRAFT job",
+      "email": "employer.verified.01@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 1 DRAFT job"
+    },
+    {
+      "alias": "employer.closed-rejected-jobs",
+      "actor": "Employer",
+      "account": "E_VER_01",
+      "need": "CLOSED and REJECTED jobs",
+      "email": "employer.verified.01@remotesea.test",
+      "status": "READY",
+      "detail": "CLOSED and REJECTED jobs"
+    },
+    {
+      "alias": "employer.pending-approval",
+      "actor": "Employer",
+      "account": "E_PEND_01",
+      "need": "PENDING company + PENDING_REVIEW job",
+      "email": "employer.pending.01@remotesea.test",
+      "status": "READY",
+      "detail": "PENDING company + PENDING_REVIEW job"
+    },
+    {
+      "alias": "employer.rejected-company",
+      "actor": "Employer",
+      "account": "E_REJECTED_01",
+      "need": "company verification FAILED",
+      "email": "employer.rejected.01@remotesea.test",
+      "status": "READY",
+      "detail": "company verification FAILED"
+    },
+    {
+      "alias": "employer.suspended",
+      "actor": "Employer",
+      "account": "E_SUSPENDED_01",
+      "need": "company suspended by admin",
+      "email": "employer.suspended.01@remotesea.test",
+      "status": "READY",
+      "detail": "company suspended by admin"
+    },
+    {
+      "alias": "employer.applications",
+      "actor": "Employer",
+      "account": "E_VER_01",
+      "need": "≥ 5 applications on own jobs",
+      "email": "employer.verified.01@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 5 applications on own jobs"
+    },
+    {
+      "alias": "employer.interviews",
+      "actor": "Employer",
+      "account": "E_VER_01",
+      "need": "≥ 1 interview",
+      "email": "employer.verified.01@remotesea.test",
+      "status": "READY",
+      "detail": "≥ 1 interview"
+    },
+    {
+      "alias": "employer.billing",
+      "actor": "Employer",
+      "account": "E_VER_01",
+      "need": "paid jobs (per-job plan; there is no subscription model)",
+      "email": "employer.verified.01@remotesea.test",
+      "status": "READY",
+      "detail": "paid jobs (per-job plan; there is no subscription model)"
+    },
+    {
+      "alias": "employer.subscription",
+      "actor": "Employer",
+      "account": null,
+      "need": "subscription plan",
+      "email": null,
+      "status": "NOT SUPPORTED",
+      "detail": "No subscription model: billing is a one-off payment per job (Job.planType STANDARD/FEATURED/HANDS_ON, Stripe Checkout). Use employer.billing."
+    },
+    {
+      "alias": "team.recruiter",
+      "actor": "Company team",
+      "account": "E_RECRUITER_01",
+      "need": "RECRUITER seat",
+      "email": "employer.recruiter.01@remotesea.test",
+      "status": "READY",
+      "detail": "RECRUITER seat"
+    },
+    {
+      "alias": "team.hiring-manager",
+      "actor": "Company team",
+      "account": "E_HM_01",
+      "need": "HIRING_MANAGER seat",
+      "email": "employer.hiring-manager.01@remotesea.test",
+      "status": "READY",
+      "detail": "HIRING_MANAGER seat"
+    },
+    {
+      "alias": "team.interviewer",
+      "actor": "Company team",
+      "account": "E_INTERVIEWER_01",
+      "need": "INTERVIEWER seat",
+      "email": "employer.interviewer.01@remotesea.test",
+      "status": "READY",
+      "detail": "INTERVIEWER seat"
+    },
+    {
+      "alias": "team.other-company",
+      "actor": "Company team",
+      "account": "E_RECRUITER_02",
+      "need": "RECRUITER of another company (cross-company RBAC)",
+      "email": "employer.recruiter.02@remotesea.test",
+      "status": "READY",
+      "detail": "RECRUITER of another company (cross-company RBAC)"
+    },
+    {
+      "alias": "admin",
+      "actor": "Admin",
+      "account": "ADMIN_01",
+      "need": "ADMIN",
+      "email": "admin.01@remotesea.test",
+      "status": "READY",
+      "detail": "ADMIN"
+    },
+    {
+      "alias": "admin.super / admin.manager / admin.moderator / admin.readonly",
+      "actor": "Admin",
+      "account": null,
+      "need": "admin sub-levels",
+      "email": null,
+      "status": "NOT SUPPORTED",
+      "detail": "UserRole has exactly TALENT, EMPLOYER, ADMIN; there are no admin sub-levels or read-only admins. Not created."
+    },
+    {
+      "alias": "guest",
+      "actor": "Guest",
+      "account": null,
+      "need": "no account",
+      "email": null,
+      "status": "READY",
+      "detail": "No sign-in needed."
+    }
+  ]
+}

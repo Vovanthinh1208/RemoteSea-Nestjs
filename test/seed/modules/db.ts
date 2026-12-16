@@ -894,22 +894,22 @@ export async function seedEngagement(
       },
     );
   }
+  // Keyed by the deterministic id, not the (viewer, talent, viewDate) unique:
+  // viewDate is relative to the run date, so on a later day the composite key
+  // no longer matches the row an earlier run created and a create would collide
+  // on id. A seed row whose date moved is removed first, then recreated, so the
+  // shift never trips the composite unique either.
   for (const [viewer, talent, offset] of PROFILE_VIEWS) {
+    const id = qaId(`view:${viewer}:${talent}:${offset}`);
     const viewDate = dateOnly(offset);
+    await prune(ctx, "profileView", { id, NOT: { viewDate } });
     await upsert(
       ctx,
       "profileView",
-      {
-        viewerId_talentId_viewDate: {
-          viewerId: userId(viewer),
-          talentId: talentId(talent),
-          viewDate,
-        },
-      },
+      { id },
       { createdAt: daysFromNow(offset, 4) },
       {
         createExtra: {
-          id: qaId(`view:${viewer}:${talent}:${offset}`),
           viewerId: userId(viewer),
           talentId: talentId(talent),
           viewDate,

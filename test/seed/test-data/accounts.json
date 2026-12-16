@@ -1,0 +1,843 @@
+{
+  "generatedAt": "2026-12-16T08:46:14.917Z",
+  "database": "127.0.0.1:5432/remotesea_seed_qa",
+  "accounts": [
+    {
+      "key": "ADMIN_01",
+      "email": "admin.01@remotesea.test",
+      "role": "ADMIN",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "notifications": 0,
+      "purpose": "Single admin level (UserRole.ADMIN). Employer verification, job moderation, reports, users, audit log.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_ACTIVE_01",
+      "email": "talent.active.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 8,
+        "applications": {
+          "INTERVIEW": 1,
+          "APPLIED": 1,
+          "REJECTED": 1,
+          "DECLINED": 1
+        },
+        "savedJobs": 3,
+        "jobAlerts": 1,
+        "interviews": 2
+      },
+      "notifications": 4,
+      "purpose": "Complete, verified senior backend profile. Flagship candidate: interview done, scorecards, reviews, messages.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_ACTIVE_02",
+      "email": "talent.active.02@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 15,
+        "applications": {
+          "SHORTLISTED": 1,
+          "INTERVIEW": 1,
+          "APPLIED": 2,
+          "WITHDRAWN": 1
+        },
+        "savedJobs": 3,
+        "jobAlerts": 1,
+        "interviews": 1
+      },
+      "notifications": 2,
+      "purpose": "Complete, verified full-stack profile with many skills (15). Linked GitHub/Google rows. Upcoming interview.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_ACTIVE_03",
+      "email": "talent.active.03@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 8,
+        "applications": {
+          "OFFERED": 1,
+          "INTERVIEW": 1,
+          "ACCEPTED": 1,
+          "APPLIED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 3
+      },
+      "notifications": 1,
+      "purpose": "12 years, LEAD, 5 work experiences (max). Offer received, offer accepted, interview missing scorecards.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_NEW_01",
+      "email": "talent.new.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": false,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": false,
+        "skills": 0,
+        "applications": {},
+        "savedJobs": 1,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "Just registered: slug-only profile, no skills, no CV, unverified email. Onboarding / PB50 AC4 'add skills' prompt.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_NEW_02",
+      "email": "talent.new.02@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": false,
+        "skills": 3,
+        "applications": {
+          "REVIEWING": 1,
+          "APPLIED": 2
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "Profile filled but no CV uploaded. Applications without a resume. Talent email verification PENDING.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_INCOMPLETE_01",
+      "email": "talent.incomplete.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 2,
+        "applications": {
+          "REVIEWING": 2,
+          "WITHDRAWN": 2
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 4,
+      "purpose": "Missing optional fields (no bio/location/salary/links). Sparse CV. Low match. Target of the E2E apply/duplicate tests.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_NOEXP_01",
+      "email": "talent.no-experience.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 4,
+        "applications": {
+          "SHORTLISTED": 1,
+          "APPLIED": 1,
+          "REJECTED": 2
+        },
+        "savedJobs": 2,
+        "jobAlerts": 1,
+        "interviews": 0
+      },
+      "notifications": 1,
+      "purpose": "Fresh graduate: ENTRY, 0 years, no work experience, education only. Rejected for senior roles, shortlisted for junior.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_MULTICV_01",
+      "email": "talent.multiple-cv.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 4,
+        "applications": {
+          "SHORTLISTED": 1,
+          "REVIEWING": 1,
+          "APPLIED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "Two CVs: profile CV (backend) and a different CV per application (frontend).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_AI_01",
+      "email": "talent.ai-test.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 8,
+        "applications": {
+          "OFFERED": 1,
+          "REVIEWING": 1,
+          "INTERVIEW": 1,
+          "WITHDRAWN": 1,
+          "REJECTED": 1
+        },
+        "savedJobs": 2,
+        "jobAlerts": 1,
+        "interviews": 2
+      },
+      "notifications": 1,
+      "purpose": "ML engineer profile and well-structured CV tuned for AI CV analysis / matching against the ML Engineer job.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_EDGE_01",
+      "email": "talent.edge-case.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 5,
+        "applications": {
+          "REVIEWING": 1,
+          "INTERVIEW": 1,
+          "WITHDRAWN": 1,
+          "APPLIED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 1,
+        "interviews": 1
+      },
+      "notifications": 0,
+      "purpose": "Boundary-valid data: 120-char name, 120-char headline, 2000-char bio, 5 items per highlight type, 5 work experiences, max salary.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_PRIVATE_01",
+      "email": "talent.private.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 5,
+        "applications": {
+          "SHORTLISTED": 1,
+          "APPLIED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "visibility=VERIFIED_EMPLOYERS (PB23): hidden from guests and unverified employers.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_PAUSED_01",
+      "email": "talent.paused.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "PAUSED",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 3,
+        "applications": {
+          "REVIEWING": 1,
+          "APPLIED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 1,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "Paused account (PB16): can sign in, hidden from search, no alert emails.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_BANNED_01",
+      "email": "talent.banned.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "BANNED",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": false,
+        "skills": 1,
+        "applications": {},
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "Banned by admin (PB91): sign-in must be refused.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_2FA_01",
+      "email": "talent.2fa.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": true,
+      "talent": {
+        "hasCv": false,
+        "skills": 2,
+        "applications": {},
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "2FA enabled through the real API by the `api` module (PB03/PB10/PB11). TOTP secret in .seed-output/ (gitignored).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_AUDIT_01",
+      "email": "talent.audit-target.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": false,
+        "skills": 1,
+        "applications": {},
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "Target of the admin ban/unban API actions that create real audit-log rows (PB91/PB93). Ends unbanned.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_POOL_01",
+      "email": "talent.pool.01@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 6,
+        "applications": {
+          "REVIEWING": 1,
+          "APPLIED": 2,
+          "REJECTED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 1
+      },
+      "notifications": 0,
+      "purpose": "Candidate pool: competition on the flagship job, talent search.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_POOL_02",
+      "email": "talent.pool.02@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 7,
+        "applications": {
+          "INTERVIEW": 1,
+          "APPLIED": 2,
+          "REJECTED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 1
+      },
+      "notifications": 1,
+      "purpose": "Candidate pool: interview proposed (awaiting confirmation).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_POOL_03",
+      "email": "talent.pool.03@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 5,
+        "applications": {
+          "SHORTLISTED": 1,
+          "REVIEWING": 1,
+          "APPLIED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 1,
+      "purpose": "Candidate pool: designer/frontend.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_POOL_04",
+      "email": "talent.pool.04@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 3,
+        "applications": {
+          "REVIEWING": 1,
+          "APPLIED": 1,
+          "REJECTED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "Candidate pool: junior frontend.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_POOL_05",
+      "email": "talent.pool.05@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 4,
+        "applications": {
+          "SHORTLISTED": 1,
+          "REVIEWING": 1,
+          "APPLIED": 1
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 0
+      },
+      "notifications": 0,
+      "purpose": "Candidate pool: marketer applying to an unrelated DevOps role (mismatch).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "T_POOL_06",
+      "email": "talent.pool.06@remotesea.test",
+      "role": "TALENT",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "talent": {
+        "hasCv": true,
+        "skills": 7,
+        "applications": {
+          "INTERVIEW": 1,
+          "APPLIED": 2
+        },
+        "savedJobs": 0,
+        "jobAlerts": 0,
+        "interviews": 1
+      },
+      "notifications": 1,
+      "purpose": "Candidate pool: QA engineer; interview cancelled by employer.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_VER_01",
+      "email": "employer.verified.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "OWNER",
+      "company": "QA Mekong Cloud",
+      "companyVerification": "VERIFIED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "DRAFT": 2,
+          "PENDING_REVIEW": 1,
+          "ACTIVE": 8,
+          "CLOSED": 2,
+          "REJECTED": 2,
+          "EXPIRED": 2
+        },
+        "applications": 35,
+        "interviews": 9,
+        "paidJobs": 15,
+        "suspended": false
+      },
+      "notifications": 14,
+      "purpose": "OWNER of verified company QA Mekong Cloud: 16 jobs in every status, flagship applicants pipeline.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_VER_02",
+      "email": "employer.verified.02@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "OWNER",
+      "company": "QA Lotus Data Labs",
+      "companyVerification": "VERIFIED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "ACTIVE": 8,
+          "CLOSED": 1,
+          "REJECTED": 1,
+          "EXPIRED": 1
+        },
+        "applications": 22,
+        "interviews": 3,
+        "paidJobs": 11,
+        "suspended": false
+      },
+      "notifications": 2,
+      "purpose": "OWNER of verified company QA Lotus Data Labs with every optional profile field filled.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_PEND_01",
+      "email": "employer.pending.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "OWNER",
+      "company": "QA Saigon Robotics",
+      "companyVerification": "PENDING",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "DRAFT": 1,
+          "PENDING_REVIEW": 1
+        },
+        "applications": 0,
+        "interviews": 0,
+        "paidJobs": 1,
+        "suspended": false
+      },
+      "notifications": 0,
+      "purpose": "OWNER of company with verification PENDING and an uploaded legal document (PB83 queue).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_NOJOBS_01",
+      "email": "employer.no-jobs.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "OWNER",
+      "company": "QA Hanoi Fintech Studio",
+      "companyVerification": "VERIFIED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {},
+        "applications": 0,
+        "interviews": 0,
+        "paidJobs": 0,
+        "suspended": false
+      },
+      "notifications": 0,
+      "purpose": "OWNER of a verified, complete company that has never posted a job: empty dashboard, first-job wizard (PB34/PB41).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_INCOMPLETE_01",
+      "email": "employer.incomplete.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": null,
+      "company": null,
+      "companyVerification": null,
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "notifications": 0,
+      "purpose": "EMPLOYER account that has not created a company profile yet (PB30 onboarding).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_EDGE_01",
+      "email": "employer.edge-case.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "OWNER",
+      "company": "QA Edge Case Company ĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐĐ",
+      "companyVerification": "VERIFIED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "ACTIVE": 2
+        },
+        "applications": 3,
+        "interviews": 0,
+        "paidJobs": 2,
+        "suspended": false
+      },
+      "notifications": 0,
+      "purpose": "OWNER of a company with boundary-valid values (100-char name, 2000-char description, 15 benefits).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_REJECTED_01",
+      "email": "employer.rejected.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "OWNER",
+      "company": "QA Rejected Ventures",
+      "companyVerification": "FAILED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "DRAFT": 1
+        },
+        "applications": 0,
+        "interviews": 0,
+        "paidJobs": 0,
+        "suspended": false
+      },
+      "notifications": 0,
+      "purpose": "OWNER of company whose verification FAILED (rejected).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_SUSPENDED_01",
+      "email": "employer.suspended.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "OWNER",
+      "company": "QA Suspended Trading",
+      "companyVerification": "NOT_SUBMITTED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "ACTIVE": 1
+        },
+        "applications": 0,
+        "interviews": 0,
+        "paidJobs": 1,
+        "suspended": true
+      },
+      "notifications": 0,
+      "purpose": "OWNER of company suspended by admin (PB84).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_RECRUITER_01",
+      "email": "employer.recruiter.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "RECRUITER",
+      "company": "QA Mekong Cloud",
+      "companyVerification": "VERIFIED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "DRAFT": 2,
+          "PENDING_REVIEW": 1,
+          "ACTIVE": 8,
+          "CLOSED": 2,
+          "REJECTED": 2,
+          "EXPIRED": 2
+        },
+        "applications": 35,
+        "interviews": 9,
+        "paidJobs": 15,
+        "suspended": false
+      },
+      "notifications": 1,
+      "purpose": "RECRUITER seat at QA Mekong Cloud (company with many jobs).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_HM_01",
+      "email": "employer.hiring-manager.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "HIRING_MANAGER",
+      "company": "QA Mekong Cloud",
+      "companyVerification": "VERIFIED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "DRAFT": 2,
+          "PENDING_REVIEW": 1,
+          "ACTIVE": 8,
+          "CLOSED": 2,
+          "REJECTED": 2,
+          "EXPIRED": 2
+        },
+        "applications": 35,
+        "interviews": 9,
+        "paidJobs": 15,
+        "suspended": false
+      },
+      "notifications": 0,
+      "purpose": "HIRING_MANAGER seat at QA Mekong Cloud.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_INTERVIEWER_01",
+      "email": "employer.interviewer.01@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "INTERVIEWER",
+      "company": "QA Mekong Cloud",
+      "companyVerification": "VERIFIED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "DRAFT": 2,
+          "PENDING_REVIEW": 1,
+          "ACTIVE": 8,
+          "CLOSED": 2,
+          "REJECTED": 2,
+          "EXPIRED": 2
+        },
+        "applications": 35,
+        "interviews": 9,
+        "paidJobs": 15,
+        "suspended": false
+      },
+      "notifications": 0,
+      "purpose": "INTERVIEWER seat at QA Mekong Cloud: may only access applications whose interview is assigned to them.",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    },
+    {
+      "key": "E_RECRUITER_02",
+      "email": "employer.recruiter.02@remotesea.test",
+      "role": "EMPLOYER",
+      "companyRole": "RECRUITER",
+      "company": "QA Lotus Data Labs",
+      "companyVerification": "VERIFIED",
+      "status": "ACTIVE",
+      "emailVerified": true,
+      "twoFactorEnabled": false,
+      "employer": {
+        "jobs": {
+          "ACTIVE": 8,
+          "CLOSED": 1,
+          "REJECTED": 1,
+          "EXPIRED": 1
+        },
+        "applications": 22,
+        "interviews": 3,
+        "paidJobs": 11,
+        "suspended": false
+      },
+      "notifications": 0,
+      "purpose": "RECRUITER seat at QA Lotus Data Labs (cross-company RBAC checks).",
+      "password": "SEED_TEST_PASSWORD (shared, not stored here)"
+    }
+  ]
+}

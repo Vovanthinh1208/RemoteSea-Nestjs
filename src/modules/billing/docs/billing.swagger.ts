@@ -60,6 +60,42 @@ export const ApiCheckout = () =>
     InternalServerErrorApiResponse,
   );
 
+export const ApiConfirmSession = () =>
+  applyDecorators(
+    ApiBearerAuth("bearer"),
+    ApiOperation({
+      summary: "Confirm a paid Stripe Checkout session",
+      description:
+        "Called by the checkout success page with the session id Stripe returned. Retrieves the session from Stripe, checks it is paid, " +
+        "checks the caller is the OWNER of the job's company (404 otherwise, like checkout) and marks the job paid / submitted for review. " +
+        "Idempotent with the Stripe webhook: a job already marked paid is returned unchanged.",
+    }),
+    ApiBody({
+      schema: {
+        type: "object",
+        required: ["sessionId"],
+        properties: {
+          sessionId: { type: "string", example: "cs_test_a1b2c3" },
+        },
+      },
+    }),
+    ApiOkResponse({
+      description: "Session confirmed",
+      schema: {
+        example: {
+          success: true,
+          jobId: "clx0job0000001",
+          status: "PENDING_REVIEW",
+        },
+      },
+    }),
+    ValidationErrorResponse,
+    UnauthorizedApiResponse,
+    JobNotFoundResponse,
+    rateLimitResponse("20 req/60s per user"),
+    InternalServerErrorApiResponse,
+  );
+
 export const ApiWebhook = () =>
   applyDecorators(
     ApiOperation({

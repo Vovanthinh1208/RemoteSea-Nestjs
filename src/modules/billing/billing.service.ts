@@ -7,8 +7,10 @@ import { STRIPE_CLIENT, STUCK_JOB_GRACE_MS } from "./constants";
 import type { CheckoutSessionResult } from "./interfaces";
 import {
   BadRequestApiException,
+  NotFoundApiException,
   ServiceUnavailableApiException,
 } from "@/common/exceptions/api.exception";
+import { OWNER_ONLY } from "@/common/authorization/company-role.util";
 import { ErrorCode } from "@/common/exceptions/error-codes";
 import { EmailService } from "@/common/services/email.service";
 import { PLAN_LABELS, PLAN_PRICES } from "@/common/constants/plan.constants";
@@ -335,15 +337,30 @@ export class BillingService {
       throw new BadRequestApiException("Job not found");
     }
 
-    const updatedJob = await this.processPaymentSuccess(
+    // Same rule as JobPayerOwnershipGuard on POST /billing/checkout: only the
+    // OWNER of the job's company may confirm its payment, and a mismatch is a
+    // 404 so a caller holding someone else's session id learns nothing.
+    const membership =
+      await this.billingRepository.findCompanyMembership(userId);
+    if (
+      membership?.employerId !== existingJob.employerId ||
+      !OWNER_ONLY.includes(membership.role)
+    ) {
+      throw new NotFoundApiException("Job not found", ErrorCode.JOB_NOT_FOUND);
+    }
+
+    await this.processPaymentSuccess(
       jobId,
       session.id,
       session.amount_total,
       session.currency,
     );
 
-    const currentJob =
-      updatedJob ?? (await this.billingRepository.findJobWithEmployer(jobId));
+    // Re-read after processing: processPaymentSuccess returns the row as
+    // markJobPaidAndSubmitted left it (PENDING_REVIEW), before a verified
+    // company's auto-approval (PB44) moves it to ACTIVE — the success page
+    // must report the job's real status.
+    const currentJob = await this.billingRepository.findJobWithEmployer(jobId);
 
     return {
       success: true,

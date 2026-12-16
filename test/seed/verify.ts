@@ -1487,7 +1487,10 @@ async function aiChecks(
   );
 }
 
-const outDir = path.resolve(__dirname, ".seed-output");
+const outDir = path.resolve(
+  __dirname,
+  process.env.SEED_OUTPUT_DIR || ".seed-output",
+);
 
 async function main(): Promise<void> {
   const env = resolveSeedEnv({ needPassword: true });

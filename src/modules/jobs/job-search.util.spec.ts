@@ -160,14 +160,16 @@ describe("buildFacetCountsQuery", () => {
     const query = buildFacetCountsQuery();
 
     expect(query.sql).toContain("status = 'ACTIVE'");
-    expect(query.sql).toContain('"publishedAt" <= now()');
+    expect(query.sql).toContain(`"publishedAt" <= (NOW() AT TIME ZONE 'UTC')`);
     expect(query.sql).toContain("FILTER");
   });
 
   it("excludes expired listings from every facet count", () => {
     const query = buildFacetCountsQuery();
 
-    expect(query.sql).toContain('("expiresAt" IS NULL OR "expiresAt" > now())');
+    expect(query.sql).toContain(
+      `("expiresAt" IS NULL OR "expiresAt" > (NOW() AT TIME ZONE 'UTC'))`,
+    );
   });
 });
 
@@ -191,8 +193,21 @@ describe("buildCategoryFacetsQuery", () => {
     const query = buildCategoryFacetsQuery();
 
     expect(query.sql).toContain(
-      '(j."expiresAt" IS NULL OR j."expiresAt" > now())',
+      `(j."expiresAt" IS NULL OR j."expiresAt" > (NOW() AT TIME ZONE 'UTC'))`,
     );
+  });
+});
+
+describe("raw facet SQL clock", () => {
+  // Prisma writes DateTime as UTC into `timestamp without time zone`; a bare
+  // now() is read in the session TimeZone and shifts every comparison on a
+  // database whose server TimeZone is not UTC.
+  it("never compares against a session-local now()", () => {
+    for (const query of [buildFacetCountsQuery(), buildCategoryFacetsQuery()]) {
+      expect(query.sql.replace(/NOW\(\) AT TIME ZONE 'UTC'/g, "")).not.toMatch(
+        /\bnow\(\)/i,
+      );
+    }
   });
 });
 

@@ -9,9 +9,10 @@ import type {
 import { ServiceUnavailableApiException } from "@/common/exceptions/api.exception";
 import type { EnvConfig } from "@/core/config/env.validation";
 
-// gemini-2.5-flash was retired ("no longer available to new users" per the
-// API's own error) — 3.6 is Google's current fast/cheap tier.
-const DEFAULT_MODEL = "gemini-3.6-flash";
+// Model id comes from GEMINI_MODEL (default gemini-3.6-flash, see
+// env.validation.ts): gemini-2.5-flash was retired ("no longer available to new
+// users" per the API's own error), and free-tier quotas are per model, so the
+// model must be switchable without a code change.
 // A 401/403 here means GEMINI_API_KEY is set but invalid/unauthorized — same
 // "actionable config bug, log it loudly" treatment as Anthropic's
 // AuthenticationError (see AnthropicProvider).
@@ -22,10 +23,13 @@ export class GeminiProvider implements AiProvider {
   readonly name = "GEMINI";
   private readonly logger = new Logger(GeminiProvider.name);
   private readonly client: GoogleGenAI | null;
+  private readonly model: string;
 
   constructor(config: ConfigService<EnvConfig, true>) {
     const apiKey = config.get("GEMINI_API_KEY", { infer: true });
     this.client = apiKey ? new GoogleGenAI({ apiKey }) : null;
+    this.model =
+      config.get("GEMINI_MODEL", { infer: true }) ?? "gemini-3.6-flash";
   }
 
   get isConfigured(): boolean {
@@ -41,7 +45,7 @@ export class GeminiProvider implements AiProvider {
 
     try {
       const response = await this.client.models.generateContent({
-        model: DEFAULT_MODEL,
+        model: this.model,
         contents: request.prompt,
         config: {
           systemInstruction: request.system,
@@ -50,7 +54,7 @@ export class GeminiProvider implements AiProvider {
           // invisible reasoning before the real answer — for a
           // structured-JSON task like this (see CvAnalysisService), that risks
           // silently eating the whole budget and truncating the actual
-          // output. gemini-3.6-flash rejects thinkingBudget: 0 outright
+          // output. Gemini 3.x rejects thinkingBudget: 0 outright
           // (400 — this model line doesn't support fully disabling it);
           // MINIMAL is the lowest level it accepts, verified to produce zero
           // thoughtsTokenCount in practice.
@@ -60,7 +64,7 @@ export class GeminiProvider implements AiProvider {
           httpOptions: { timeout: 30_000 },
         },
       });
-      return { text: response.text ?? "", model: DEFAULT_MODEL };
+      return { text: response.text ?? "", model: this.model };
     } catch (error) {
       if (error instanceof ApiError && AUTH_ERROR_STATUSES.has(error.status)) {
         this.logger.error(

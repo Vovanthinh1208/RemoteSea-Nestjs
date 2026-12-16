@@ -37,6 +37,13 @@ export class BillingRepository {
     });
   }
 
+  findCompanyMembership(userId: string) {
+    return this.prisma.companyMember.findUnique({
+      where: { userId },
+      select: { employerId: true, role: true },
+    });
+  }
+
   setStripeSessionId(jobId: string, stripeSessionId: string): Promise<Job> {
     return this.prisma.job.update({
       where: { id: jobId },

@@ -926,6 +926,15 @@ const expectations: ControllerExpectation[] = [
         guards: ["JwtAuthGuard", "JobPayerOwnershipGuard"],
       },
       {
+        method: "confirmSession",
+        httpMethod: "POST",
+        path: "confirm-session",
+        guards: ["JwtAuthGuard"],
+        // No ownership guard: the job id is only known from the Stripe
+        // session, so BillingService.confirmSession checks OWNER membership
+        // itself (404 on mismatch, same as JobPayerOwnershipGuard).
+      },
+      {
         method: "webhook",
         httpMethod: "POST",
         path: "webhook",

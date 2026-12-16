@@ -957,6 +957,9 @@ export class EmployerRepository {
     notes: string | undefined,
     rejectionReason?: string,
   ): Promise<string[]> {
+    // Nothing eligible (every id skipped / failed in the service): no SQL at
+    // all — Prisma.join([]) throws, which surfaced as a 500 (DEF-002).
+    if (items.length === 0) return [];
     return this.prisma.$transaction(async (tx) => {
       const rows = Prisma.join(
         items.map(

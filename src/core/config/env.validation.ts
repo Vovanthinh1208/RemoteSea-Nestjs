@@ -146,6 +146,18 @@ const envBaseSchema = z.object({
   AI_PROVIDER: z.enum(["ANTHROPIC", "GEMINI"]).default("ANTHROPIC"),
   ANTHROPIC_API_KEY: z.string().optional(),
   GEMINI_API_KEY: z.string().optional(),
+  // Gemini model id (see GeminiProvider). Configurable so a retired model or an
+  // exhausted per-model quota is an env change, not a deploy. Must be a 3.x
+  // model that accepts thinkingLevel MINIMAL.
+  // An empty value (as in .env.example) means "use the default".
+  GEMINI_MODEL: z.preprocess(
+    (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
+    z
+      .string()
+      .trim()
+      .regex(/^gemini-[a-z0-9.-]+$/, "GEMINI_MODEL must be a Gemini model id")
+      .default("gemini-3.6-flash"),
+  ),
 
   // remotesea-ai (separate FastAPI/Python service — the AI Orchestrator,
   // RAG, and Qwen inference live there, not here) — unset means

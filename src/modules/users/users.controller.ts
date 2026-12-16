@@ -189,9 +189,17 @@ export class UsersController {
     );
 
     const fmt = (format || "pdf").toLowerCase();
-    if (fmt !== "pdf" && fmt !== "json") {
+    // PB17 AC03: the export is a PDF. JSON was an older contract — refused
+    // explicitly so callers get a clear message rather than a generic 400.
+    if (fmt === "json") {
       throw new BadRequestApiException(
-        "Invalid export format. Supported formats: pdf, json.",
+        "JSON export is no longer supported. Please export your personal data as PDF.",
+        ErrorCode.VALIDATION_ERROR,
+      );
+    }
+    if (fmt !== "pdf") {
+      throw new BadRequestApiException(
+        "Invalid export format. Supported format: pdf.",
         ErrorCode.VALIDATION_ERROR,
       );
     }
@@ -200,16 +208,6 @@ export class UsersController {
 
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
-
-    if (fmt === "json") {
-      res.setHeader("Content-Type", "application/json; charset=utf-8");
-      res.setHeader(
-        "Content-Disposition",
-        `attachment; filename="remotesea-personal-data-${dateStr}.json"`,
-      );
-      const payload = await this.usersService.exportData(user.id);
-      return payload;
-    }
 
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader(

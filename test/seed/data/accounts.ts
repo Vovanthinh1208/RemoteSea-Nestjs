@@ -307,6 +307,15 @@ export const ACCOUNTS: AccountDef[] = [
       "OWNER of company with verification PENDING and an uploaded legal document (PB83 queue).",
   },
   {
+    key: "E_NOJOBS_01",
+    local: "employer.no-jobs.01",
+    role: "EMPLOYER",
+    name: "Đặng Thùy Trâm",
+    emailVerified: true,
+    purpose:
+      "OWNER of a verified, complete company that has never posted a job: empty dashboard, first-job wizard (PB34/PB41).",
+  },
+  {
     key: "E_INCOMPLETE_01",
     local: "employer.incomplete.01",
     role: "EMPLOYER",
@@ -1182,6 +1191,25 @@ export const COMPANIES: CompanyDef[] = [
     ),
     verification: "VERIFIED",
     members: [["E_EDGE_01", "OWNER"]],
+  },
+  {
+    key: "CO_NOJOBS",
+    owner: "E_NOJOBS_01",
+    companyName: "QA Hanoi Fintech Studio",
+    websiteUrl: "https://hanoi-fintech.remotesea.test",
+    description:
+      "QA Hanoi Fintech Studio designs mobile banking apps for Vietnamese credit unions. Verified and fully set up, but no job has been posted yet.",
+    industry: "Fintech",
+    size: "11-50",
+    founded: 2021,
+    hqCountry: "Vietnam",
+    hqCity: "Hanoi",
+    hqAddress: "54 Liễu Giai, Ba Đình",
+    benefits: ["Remote-first", "Health insurance", "Learning budget"],
+    linkedinUrl: "https://www.linkedin.com/company/qa-hanoi-fintech",
+    verification: "VERIFIED",
+    verificationEmail: "hr@hanoi-fintech.remotesea.test",
+    members: [["E_NOJOBS_01", "OWNER"]],
   },
   {
     key: "CO_REJECTED",

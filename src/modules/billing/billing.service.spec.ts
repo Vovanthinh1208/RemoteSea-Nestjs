@@ -2,6 +2,7 @@ import Stripe from "stripe";
 import { BillingService } from "./billing.service";
 import {
   BadRequestApiException,
+  NotFoundApiException,
   ServiceUnavailableApiException,
 } from "@/common/exceptions/api.exception";
 import type { JobPayer } from "./guards/job-payer-ownership.guard";
@@ -558,10 +559,14 @@ describe("BillingService.confirmSession", () => {
       description: "x".repeat(100),
       salaryMin: 1000,
       categories: [{ categoryId: "cat-1" }],
+      employerId: "emp-1",
       employer: { isVerified: false, user: { email: "employer@acme.com" } },
     };
     const billingRepository = {
       findJobWithEmployer: jest.fn().mockResolvedValue(mockJob),
+      findCompanyMembership: jest
+        .fn()
+        .mockResolvedValue({ employerId: "emp-1", role: "OWNER" }),
       markJobPaidAndSubmitted: jest.fn().mockResolvedValue(mockJob),
     };
     const emailService = {
@@ -596,6 +601,115 @@ describe("BillingService.confirmSession", () => {
       "Backend Engineer",
     );
   });
+
+  it("returns ACTIVE when a verified company's paid job is auto-approved (PB44)", async () => {
+    const session = {
+      id: "cs_789",
+      payment_status: "paid",
+      status: "complete",
+      metadata: { jobId: "job-1" },
+      amount_total: 15000,
+      currency: "usd",
+    };
+    const stripe = {
+      checkout: {
+        sessions: { retrieve: jest.fn().mockResolvedValue(session) },
+      },
+    };
+    const paidJob = {
+      id: "job-1",
+      title: "Backend Engineer",
+      slug: "backend-engineer",
+      status: "PENDING_REVIEW",
+      description: "x".repeat(100),
+      salaryMin: 1000,
+      categories: [{ categoryId: "cat-1" }],
+      employerId: "emp-1",
+      employer: { isVerified: true, user: { email: "employer@acme.com" } },
+    };
+    const billingRepository = {
+      findJobWithEmployer: jest
+        .fn()
+        .mockResolvedValueOnce({
+          id: "job-1",
+          employerId: "emp-1",
+          status: "DRAFT",
+        })
+        .mockResolvedValueOnce({
+          id: "job-1",
+          employerId: "emp-1",
+          status: "ACTIVE",
+        }),
+      findCompanyMembership: jest
+        .fn()
+        .mockResolvedValue({ employerId: "emp-1", role: "OWNER" }),
+      markJobPaidAndSubmitted: jest.fn().mockResolvedValue(paidJob),
+    };
+    const emailService = {
+      sendJobLiveEmail: jest.fn().mockResolvedValue(undefined),
+    };
+    const jobsService = {
+      approveForReview: jest.fn().mockResolvedValue({ status: "ACTIVE" }),
+    };
+    const config = { get: jest.fn().mockReturnValue(undefined) };
+    const service = new BillingService(
+      stripe as never,
+      billingRepository as never,
+      emailService as never,
+      config as never,
+      jobsService as never,
+    );
+
+    const result = await service.confirmSession("cs_789", "user-1");
+    expect(jobsService.approveForReview).toHaveBeenCalledWith("job-1");
+    expect(result).toEqual({ success: true, jobId: "job-1", status: "ACTIVE" });
+  });
+
+  it.each([
+    ["no company membership", null],
+    ["a member of another company", { employerId: "emp-2", role: "OWNER" }],
+    [
+      "a RECRUITER of the same company",
+      { employerId: "emp-1", role: "RECRUITER" },
+    ],
+  ])(
+    "returns 404 and does not mark the job paid when the caller is %s",
+    async (_label, membership) => {
+      const stripe = {
+        checkout: {
+          sessions: {
+            retrieve: jest.fn().mockResolvedValue({
+              id: "cs_123",
+              payment_status: "paid",
+              status: "complete",
+              metadata: { jobId: "job-1" },
+              amount_total: 15000,
+              currency: "usd",
+            }),
+          },
+        },
+      };
+      const billingRepository = {
+        findJobWithEmployer: jest
+          .fn()
+          .mockResolvedValue({ id: "job-1", employerId: "emp-1" }),
+        findCompanyMembership: jest.fn().mockResolvedValue(membership),
+        markJobPaidAndSubmitted: jest.fn(),
+      };
+      const service = new BillingService(
+        stripe as never,
+        billingRepository as never,
+        {} as never,
+        {} as never,
+        {} as never,
+      );
+
+      await expect(
+        service.confirmSession("cs_123", "user-2"),
+      ).rejects.toBeInstanceOf(NotFoundApiException);
+      expect(billingRepository.markJobPaidAndSubmitted).not.toHaveBeenCalled();
+    },
+  );
 });
 
 describe("BillingService.syncEmployerPendingPayments", () => {
