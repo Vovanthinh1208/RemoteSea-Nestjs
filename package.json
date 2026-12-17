@@ -28,11 +28,19 @@
     "seed:qa:dry-run": "ts-node -r tsconfig-paths/register --transpile-only test/seed/seed.ts --dry-run",
     "seed:qa:verify": "ts-node -r tsconfig-paths/register --transpile-only test/seed/verify.ts",
     "seed:qa:cleanup": "ts-node -r tsconfig-paths/register --transpile-only test/seed/cleanup.ts",
-    "db:seed:test": "npm run seed:qa --",
+    "db:seed:test": "npm run seed:qa && ts-node -r tsconfig-paths/register --transpile-only test/seed/scenarios/cli.ts seed all",
     "db:seed:verify": "npm run seed:qa:verify --",
     "db:seed:accounts": "ts-node -r tsconfig-paths/register --transpile-only test/seed/export.ts accounts",
     "db:seed:report": "ts-node -r tsconfig-paths/register --transpile-only test/seed/export.ts report",
-    "db:reset:test": "npm run seed:qa -- --reset"
+    "db:reset:test": "npm run seed:qa -- --reset",
+    "db:seed:scenarios": "ts-node -r tsconfig-paths/register --transpile-only test/seed/scenarios/cli.ts seed all",
+    "db:seed:pbi": "ts-node -r tsconfig-paths/register --transpile-only test/seed/scenarios/cli.ts seed",
+    "db:seed:scenario": "ts-node -r tsconfig-paths/register --transpile-only test/seed/scenarios/cli.ts seed",
+    "db:reset:scenario": "ts-node -r tsconfig-paths/register --transpile-only test/seed/scenarios/cli.ts reset",
+    "db:verify:accounts": "ts-node -r tsconfig-paths/register --transpile-only test/seed/scenarios/cli.ts verify-accounts",
+    "db:verify:scenarios": "ts-node -r tsconfig-paths/register --transpile-only test/seed/scenarios/cli.ts verify-scenarios",
+    "db:scenarios:check": "ts-node -r tsconfig-paths/register --transpile-only test/seed/scenarios/cli.ts check",
+    "db:export:test-credentials": "ts-node -r tsconfig-paths/register --transpile-only test/seed/scenarios/cli.ts export && python3 -I test/seed/tools/export_mapping_docs.py"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.120.0",

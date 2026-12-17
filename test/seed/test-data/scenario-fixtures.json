@@ -1,0 +1,4916 @@
+[
+  {
+    "id": "PB01",
+    "title": "Đăng ký tài khoản",
+    "accounts": [
+      {
+        "local": "candidate.pb01.existing",
+        "role": "TALENT",
+        "name": "Phạm Gia Huy (PB01 EXISTING)",
+        "state": "ACTIVE talent whose email is already registered (duplicate / case-insensitive checks)",
+        "talent": {
+          "profile": "minimal",
+          "cvs": 0
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB02",
+    "title": "Đăng nhập email + mật khẩu",
+    "accounts": [
+      {
+        "local": "candidate.pb02.success",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB02 SUCCESS)",
+        "state": "ACTIVE, email verified, no 2FA",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb02.wrong-password",
+        "role": "TALENT",
+        "name": "Ngô Bảo Châu (PB02 WRONG-PASSWORD)",
+        "state": "ACTIVE account; tester types a wrong password (generic error expected)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb02.locked",
+        "role": "TALENT",
+        "name": "Cao Minh Đức (PB02 LOCKED)",
+        "state": "BANNED by admin (bannedAt set): login refused",
+        "banned": true,
+        "loginExpected": "refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb02.lockout",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB02 LOCKOUT)",
+        "state": "ACTIVE; used only for repeated failed logins (rate-limit lockout) so other accounts stay usable",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb02.success",
+        "role": "EMPLOYER",
+        "name": "Lý Hoàng Nam (PB02 SUCCESS)",
+        "state": "ACTIVE EMPLOYER, OWNER of a verified company",
+        "company": {
+          "name": "QA PB02 Success Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "admin.pb02.success",
+        "role": "ADMIN",
+        "name": "Lý Hoàng Nam (PB02 SUCCESS)",
+        "state": "ACTIVE ADMIN"
+      }
+    ]
+  },
+  {
+    "id": "PB03",
+    "title": "2FA challenge",
+    "accounts": [
+      {
+        "local": "candidate.pb03.totp",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB03 TOTP)",
+        "state": "2FA ENABLED via the real API; TOTP secret in .seed-output/2fa-secrets.json",
+        "twoFactor": true,
+        "loginExpected": "2fa",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb03.backup",
+        "role": "TALENT",
+        "name": "Nguyễn Minh Anh (PB03 BACKUP)",
+        "state": "2FA ENABLED; backup codes in .seed-output/2fa-secrets.json (each works once)",
+        "twoFactor": true,
+        "loginExpected": "2fa",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb03.wrong-code",
+        "role": "TALENT",
+        "name": "Châu Gia Bảo (PB03 WRONG-CODE)",
+        "state": "2FA ENABLED; used for wrong-code / challenge-token misuse tests",
+        "twoFactor": true,
+        "loginExpected": "2fa",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB04",
+    "title": "OAuth login",
+    "accounts": [
+      {
+        "local": "candidate.pb04.google-linked",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB04 GOOGLE-LINKED)",
+        "state": "Password account with a linked Google identity (seeded Account row)",
+        "oauth": ["google"],
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB05",
+    "title": "Liên kết tài khoản mạng xã hội",
+    "accounts": [
+      {
+        "local": "candidate.pb05.no-links",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB05 NO-LINKS)",
+        "state": "Password account, no linked providers (Connect flow)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb05.password-linked",
+        "role": "TALENT",
+        "name": "Bùi Thanh Sơn (PB05 PASSWORD-LINKED)",
+        "state": "Password account with Google + GitHub linked (Disconnect allowed)",
+        "oauth": ["google", "github"],
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB06",
+    "title": "Quên mật khẩu",
+    "accounts": [
+      {
+        "local": "candidate.pb06.forgot",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB06 FORGOT)",
+        "state": "ACTIVE account; reset email goes to the local SMTP sink",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB07",
+    "title": "Đặt lại mật khẩu",
+    "accounts": [
+      {
+        "local": "candidate.pb07.reset",
+        "role": "TALENT",
+        "name": "Trần Quốc Bảo (PB07 RESET)",
+        "state": "ACTIVE; tester requests a reset link (PB06 flow) then sets a new password — reset restores the seed password",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb07.short",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB07 SHORT)",
+        "state": "ACTIVE; used for the <8 chars refusal and invalid-token checks",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB08",
+    "title": "Phiên đăng nhập /auth/me",
+    "accounts": [
+      {
+        "local": "candidate.pb08.me",
+        "role": "TALENT",
+        "name": "Cao Minh Đức (PB08 ME)",
+        "state": "ACTIVE TALENT",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb08.me",
+        "role": "EMPLOYER",
+        "name": "Phan Diệu Linh (PB08 ME)",
+        "state": "ACTIVE EMPLOYER with verified company",
+        "company": {
+          "name": "QA PB08 Me Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "admin.pb08.me",
+        "role": "ADMIN",
+        "name": "Phan Diệu Linh (PB08 ME)",
+        "state": "ACTIVE ADMIN"
+      }
+    ]
+  },
+  {
+    "id": "PB09",
+    "title": "Đăng xuất",
+    "accounts": [
+      {
+        "local": "candidate.pb09.logout",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB09 LOGOUT)",
+        "state": "ACTIVE; signs in then out (session revoked server-side)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB10",
+    "title": "Bật 2FA",
+    "accounts": [
+      {
+        "local": "candidate.pb10.setup",
+        "role": "TALENT",
+        "name": "Châu Gia Bảo (PB10 SETUP)",
+        "state": "2FA DISABLED; enabling it is the test (reset disables it again)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb10.wrong-code",
+        "role": "TALENT",
+        "name": "Mai Xuân Trường (PB10 WRONG-CODE)",
+        "state": "2FA DISABLED; wrong 6-digit code must not enable it",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB11",
+    "title": "Tắt 2FA",
+    "accounts": [
+      {
+        "local": "candidate.pb11.enabled",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB11 ENABLED)",
+        "state": "2FA ENABLED (secret in 2fa-secrets.json); disabling with the right password is the test",
+        "twoFactor": true,
+        "loginExpected": "2fa",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb11.wrong-password",
+        "role": "TALENT",
+        "name": "Đỗ Khánh Vy (PB11 WRONG-PASSWORD)",
+        "state": "2FA ENABLED; wrong password must not disable it",
+        "twoFactor": true,
+        "loginExpected": "2fa",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB12",
+    "title": "Đổi mật khẩu",
+    "accounts": [
+      {
+        "local": "candidate.pb12.change",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB12 CHANGE)",
+        "state": "ACTIVE; valid change is the test (reset restores the seed password)",
+        "sessions": 1,
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb12.wrong-current",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB12 WRONG-CURRENT)",
+        "state": "ACTIVE; wrong current password refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb12.same",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB12 SAME)",
+        "state": "ACTIVE; new password equal to old refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb12.short",
+        "role": "TALENT",
+        "name": "Nguyễn Minh Anh (PB12 SHORT)",
+        "state": "ACTIVE; new password < 8 chars refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb12.ui",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB12 UI)",
+        "state": "ACTIVE; Playwright change-password UI flow",
+        "sessions": 1,
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB13",
+    "title": "Cập nhật tên hiển thị",
+    "accounts": [
+      {
+        "local": "candidate.pb13.rename",
+        "role": "TALENT",
+        "name": "Vũ Đức Long (PB13 RENAME)",
+        "state": "ACTIVE TALENT with a known display name",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb13.rename",
+        "role": "EMPLOYER",
+        "name": "Trần Quốc Bảo (PB13 RENAME)",
+        "state": "ACTIVE EMPLOYER with a known display name",
+        "company": {
+          "name": "QA PB13 Rename Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb13.invalid",
+        "role": "TALENT",
+        "name": "Tạ Thu Trang (PB13 INVALID)",
+        "state": "ACTIVE TALENT; too-short / markup names refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB14",
+    "title": "Thông tin tài khoản",
+    "accounts": [
+      {
+        "local": "candidate.pb14.settings",
+        "role": "TALENT",
+        "name": "Vũ Đức Long (PB14 SETTINGS)",
+        "state": "ACTIVE; phone empty, region Vietnam, language English",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb14.invalid-phone",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB14 INVALID-PHONE)",
+        "state": "ACTIVE; invalid phone formats refused",
+        "phone": "+84901234567",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb14.avatar",
+        "role": "TALENT",
+        "name": "Dương Thảo My (PB14 AVATAR)",
+        "state": "ACTIVE; no avatar yet (presign upload)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB15",
+    "title": "Tùy chọn thông báo",
+    "accounts": [
+      {
+        "local": "candidate.pb15.prefs",
+        "role": "TALENT",
+        "name": "Dương Thảo My (PB15 PREFS)",
+        "state": "ACTIVE; notification preferences at defaults",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb15.prefs",
+        "role": "EMPLOYER",
+        "name": "Châu Gia Bảo (PB15 PREFS)",
+        "state": "ACTIVE EMPLOYER; notification preferences at defaults",
+        "company": {
+          "name": "QA PB15 Prefs Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB16",
+    "title": "Tạm dừng / kích hoạt lại",
+    "accounts": [
+      {
+        "local": "candidate.pb16.active",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB16 ACTIVE)",
+        "state": "ACTIVE, not paused (pause is the test)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb16.paused",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB16 PAUSED)",
+        "state": "PAUSED (isPaused=true): login offers [Reactivate account]",
+        "paused": true,
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb16.token",
+        "role": "TALENT",
+        "name": "Phan Diệu Linh (PB16 TOKEN)",
+        "state": "ACTIVE; pause then reuse the old token (401 expected)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB17",
+    "title": "Xuất dữ liệu cá nhân",
+    "accounts": [
+      {
+        "local": "candidate.pb17.export",
+        "role": "TALENT",
+        "name": "Mai Xuân Trường (PB17 EXPORT)",
+        "state": "ACTIVE TALENT with full profile, one application and saved job (data to export)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb17.owner",
+        "role": "EMPLOYER",
+        "name": "Lý Hoàng Nam (PB17 OWNER)",
+        "state": "OWNER of verified company with one ACTIVE job",
+        "company": {
+          "name": "QA PB17 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb17.owner",
+        "title": "PB17 Backend Engineer",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "app",
+        "talent": "candidate.pb17.export",
+        "job": "job",
+        "status": "REVIEWING"
+      }
+    ],
+    "savedJobs": [["candidate.pb17.export", "job"]]
+  },
+  {
+    "id": "PB18",
+    "title": "Quản lý tài khoản xã hội đã liên kết",
+    "accounts": [
+      {
+        "local": "candidate.pb18.linked",
+        "role": "TALENT",
+        "name": "Bùi Thanh Sơn (PB18 LINKED)",
+        "state": "Password + Google + GitHub linked",
+        "oauth": ["google", "github"],
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb18.oauth-only",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB18 OAUTH-ONLY)",
+        "state": "No password; Google is the only sign-in method (unlink refused). Cannot sign in with a password.",
+        "oauth": ["google"],
+        "oauthOnly": true,
+        "loginExpected": "refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB19",
+    "title": "Phiên đăng nhập đang hoạt động",
+    "accounts": [
+      {
+        "local": "candidate.pb19.sessions",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB19 SESSIONS)",
+        "state": "ACTIVE with 2 seeded sessions on other devices (Chrome/macOS, Safari/iOS)",
+        "sessions": 2,
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb19.other",
+        "role": "TALENT",
+        "name": "Dương Thảo My (PB19 OTHER)",
+        "state": "ACTIVE with 1 seeded session — its id is the IDOR target",
+        "sessions": 1,
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB20",
+    "title": "Xóa vĩnh viễn tài khoản",
+    "accounts": [
+      {
+        "local": "candidate.pb20.delete",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB20 DELETE)",
+        "state": "ACTIVE TALENT with profile; deletion is the test (reset re-creates it)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb20.wrong-confirm",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB20 WRONG-CONFIRM)",
+        "state": "ACTIVE; delete without DELETE / wrong password refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb20.token",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB20 TOKEN)",
+        "state": "ACTIVE; delete then reuse the old token (401 expected)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb20.ui",
+        "role": "TALENT",
+        "name": "Phạm Gia Huy (PB20 UI)",
+        "state": "ACTIVE; Playwright delete-account flow (reset re-creates it)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb20.active-job",
+        "role": "EMPLOYER",
+        "name": "Phan Diệu Linh (PB20 ACTIVE-JOB)",
+        "state": "OWNER with an ACTIVE job: self-delete refused",
+        "company": {
+          "name": "QA PB20 Active Job Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "admin.pb20.self",
+        "role": "ADMIN",
+        "name": "Dương Thảo My (PB20 SELF)",
+        "state": "ADMIN: self-delete via /users/me refused"
+      }
+    ],
+    "jobs": [
+      {
+        "key": "live",
+        "owner": "employer.pb20.active-job",
+        "title": "PB20 Live Job Blocking Deletion",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "PB21",
+    "title": "Hồ sơ ứng viên",
+    "accounts": [
+      {
+        "local": "candidate.pb21.new",
+        "role": "TALENT",
+        "name": "Ngô Bảo Châu (PB21 NEW)",
+        "state": "TALENT with minimal profile (slug only) — creating the profile is the test",
+        "talent": {
+          "profile": "minimal",
+          "cvs": 0
+        }
+      },
+      {
+        "local": "candidate.pb21.invalid",
+        "role": "TALENT",
+        "name": "Trần Quốc Bảo (PB21 INVALID)",
+        "state": "TALENT with complete profile; invalid values refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb21.blocked",
+        "role": "EMPLOYER",
+        "name": "Đặng Mai Phương (PB21 BLOCKED)",
+        "state": "EMPLOYER: must not open / PUT the talent editor",
+        "company": {
+          "name": "QA PB21 Blocked Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB22",
+    "title": "Xác minh email ứng viên",
+    "accounts": [
+      {
+        "local": "candidate.pb22.unverified",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB22 UNVERIFIED)",
+        "state": "TALENT, verificationStatus NOT_SUBMITTED, emailVerified=false (send + follow link)",
+        "emailVerified": false,
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "verification": "NOT_SUBMITTED"
+        }
+      },
+      {
+        "local": "candidate.pb22.pending",
+        "role": "TALENT",
+        "name": "Ngô Bảo Châu (PB22 PENDING)",
+        "state": "TALENT, verification PENDING (resend banner)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "verification": "PENDING"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB23",
+    "title": "Chế độ hiển thị hồ sơ",
+    "accounts": [
+      {
+        "local": "candidate.pb23.public",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB23 PUBLIC)",
+        "state": "TALENT, visibility PUBLIC",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "visibility": "PUBLIC"
+        }
+      },
+      {
+        "local": "candidate.pb23.restricted",
+        "role": "TALENT",
+        "name": "Bùi Thanh Sơn (PB23 RESTRICTED)",
+        "state": "TALENT, visibility VERIFIED_EMPLOYERS",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "visibility": "VERIFIED_EMPLOYERS"
+        }
+      },
+      {
+        "local": "employer.pb23.verified",
+        "role": "EMPLOYER",
+        "name": "Hoàng Ngọc Lan (PB23 VERIFIED)",
+        "state": "EMPLOYER of a VERIFIED company (full view)",
+        "company": {
+          "name": "QA PB23 Verified Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb23.unverified",
+        "role": "EMPLOYER",
+        "name": "Trần Quốc Bảo (PB23 UNVERIFIED)",
+        "state": "EMPLOYER of a PENDING company (restricted view)",
+        "company": {
+          "name": "QA PB23 Unverified Co",
+          "verification": "PENDING"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB24",
+    "title": "Kinh nghiệm làm việc",
+    "accounts": [
+      {
+        "local": "candidate.pb24.experience",
+        "role": "TALENT",
+        "name": "Trần Quốc Bảo (PB24 EXPERIENCE)",
+        "state": "TALENT with 1 work-experience row",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb24.other",
+        "role": "TALENT",
+        "name": "Cao Minh Đức (PB24 OTHER)",
+        "state": "Another TALENT whose experience row is the IDOR target",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB25",
+    "title": "Điểm nhấn hồ sơ",
+    "accounts": [
+      {
+        "local": "candidate.pb25.highlights",
+        "role": "TALENT",
+        "name": "Trần Quốc Bảo (PB25 HIGHLIGHTS)",
+        "state": "TALENT without education/portfolio/language highlights",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "highlights": false
+        }
+      },
+      {
+        "local": "candidate.pb25.invalid",
+        "role": "TALENT",
+        "name": "Trần Quốc Bảo (PB25 INVALID)",
+        "state": "TALENT; invalid URL / javascript: / endYear<startYear refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "highlights": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB26",
+    "title": "Talent dashboard",
+    "accounts": [
+      {
+        "local": "candidate.pb26.dashboard",
+        "role": "TALENT",
+        "name": "Châu Gia Bảo (PB26 DASHBOARD)",
+        "state": "TALENT with applications (APPLIED, INTERVIEW, REJECTED), 2 saved jobs, 1 alert, 3 profile views in 30 days",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb26.owner",
+        "role": "EMPLOYER",
+        "name": "Đặng Mai Phương (PB26 OWNER)",
+        "state": "OWNER of verified company with 3 ACTIVE jobs; viewed the talent",
+        "company": {
+          "name": "QA PB26 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "a",
+        "owner": "employer.pb26.owner",
+        "title": "PB26 Frontend Engineer",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "b",
+        "owner": "employer.pb26.owner",
+        "title": "PB26 Backend Engineer",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "c",
+        "owner": "employer.pb26.owner",
+        "title": "PB26 QA Engineer",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "applied",
+        "talent": "candidate.pb26.dashboard",
+        "job": "a",
+        "status": "APPLIED"
+      },
+      {
+        "key": "interview",
+        "talent": "candidate.pb26.dashboard",
+        "job": "b",
+        "status": "INTERVIEW"
+      },
+      {
+        "key": "rejected",
+        "talent": "candidate.pb26.dashboard",
+        "job": "c",
+        "status": "REJECTED",
+        "rejectionReason": "Position filled internally."
+      }
+    ],
+    "savedJobs": [
+      ["candidate.pb26.dashboard", "a"],
+      ["candidate.pb26.dashboard", "c"]
+    ],
+    "alerts": [
+      {
+        "user": "candidate.pb26.dashboard",
+        "name": "PB26 React jobs",
+        "keywords": "react",
+        "active": true
+      }
+    ],
+    "profileViews": [
+      {
+        "viewer": "employer.pb26.owner",
+        "talent": "candidate.pb26.dashboard",
+        "daysAgo": 2
+      },
+      {
+        "viewer": "employer.pb26.owner",
+        "talent": "candidate.pb26.dashboard",
+        "daysAgo": 9
+      },
+      {
+        "viewer": "employer.pb26.owner",
+        "talent": "candidate.pb26.dashboard",
+        "daysAgo": 20
+      }
+    ]
+  },
+  {
+    "id": "PB27",
+    "title": "Thống kê lượt xem hồ sơ",
+    "accounts": [
+      {
+        "local": "candidate.pb27.viewed",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB27 VIEWED)",
+        "state": "TALENT viewed by 2 employers in the last 30 days",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb27.viewer",
+        "role": "EMPLOYER",
+        "name": "Lê Thu Hà (PB27 VIEWER)",
+        "state": "EMPLOYER (verified) who views the profile during the test",
+        "company": {
+          "name": "QA PB27 Viewer Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb27.viewer-2",
+        "role": "EMPLOYER",
+        "name": "Mai Xuân Trường (PB27 VIEWER-2)",
+        "state": "EMPLOYER (verified) with a seeded view",
+        "company": {
+          "name": "QA PB27 Viewer 2 Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "profileViews": [
+      {
+        "viewer": "employer.pb27.viewer-2",
+        "talent": "candidate.pb27.viewed",
+        "daysAgo": 3
+      },
+      {
+        "viewer": "employer.pb27.viewer",
+        "talent": "candidate.pb27.viewed",
+        "daysAgo": 12
+      }
+    ]
+  },
+  {
+    "id": "PB28",
+    "title": "Hồ sơ công khai ứng viên",
+    "accounts": [
+      {
+        "local": "candidate.pb28.public",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB28 PUBLIC)",
+        "state": "TALENT, PUBLIC, phone set (must not be exposed)",
+        "phone": "+84901110028",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb28.viewer",
+        "role": "EMPLOYER",
+        "name": "Cao Minh Đức (PB28 VIEWER)",
+        "state": "EMPLOYER (verified) viewing the profile",
+        "company": {
+          "name": "QA PB28 Viewer Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB29",
+    "title": "Tìm kiếm ứng viên",
+    "accounts": [
+      {
+        "local": "employer.pb29.search",
+        "role": "EMPLOYER",
+        "name": "Lâm Ngọc Hân (PB29 SEARCH)",
+        "state": "EMPLOYER of a VERIFIED company (talent search allowed)",
+        "company": {
+          "name": "QA PB29 Search Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb29.match-senior",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB29 MATCH-SENIOR)",
+        "state": "TALENT SENIOR, Vietnam, React, salary 3000–4000 — headline contains 'PB29Search'",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "level": "SENIOR",
+          "country": "Vietnam",
+          "salary": [3000, 4000],
+          "skills": ["React", "TypeScript"],
+          "headline": "PB29Search Senior React Engineer"
+        }
+      },
+      {
+        "local": "candidate.pb29.match-mid",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB29 MATCH-MID)",
+        "state": "TALENT MID, Vietnam, salary 6000–8000 (above a 5000 budget) — 'PB29Search'",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "level": "MID",
+          "country": "Vietnam",
+          "salary": [6000, 8000],
+          "skills": ["React"],
+          "headline": "PB29Search Mid React Engineer"
+        }
+      },
+      {
+        "local": "candidate.pb29.paused",
+        "role": "TALENT",
+        "name": "Nguyễn Minh Anh (PB29 PAUSED)",
+        "state": "PAUSED TALENT with 'PB29Search' headline — must not appear",
+        "paused": true,
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "headline": "PB29Search Paused Engineer"
+        }
+      },
+      {
+        "local": "candidate.pb29.searcher",
+        "role": "TALENT",
+        "name": "Mai Xuân Trường (PB29 SEARCHER)",
+        "state": "TALENT: talent search refused (403)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB30",
+    "title": "Onboarding employer",
+    "accounts": [
+      {
+        "local": "employer.pb30.no-company",
+        "role": "EMPLOYER",
+        "name": "Vũ Đức Long (PB30 NO-COMPANY)",
+        "state": "EMPLOYER without company → redirected to /employer/onboarding"
+      },
+      {
+        "local": "employer.pb30.has-company",
+        "role": "EMPLOYER",
+        "name": "Lê Thu Hà (PB30 HAS-COMPANY)",
+        "state": "EMPLOYER already OWNER of a company (second onboarding refused)",
+        "company": {
+          "name": "QA PB30 Has Company Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb30.become-employer",
+        "role": "TALENT",
+        "name": "Vũ Đức Long (PB30 BECOME-EMPLOYER)",
+        "state": "TALENT calling onboarding (promoted to EMPLOYER by design)",
+        "talent": {
+          "profile": "minimal",
+          "cvs": 0
+        }
+      },
+      {
+        "local": "employer.pb30.logo",
+        "role": "EMPLOYER",
+        "name": "Dương Thảo My (PB30 LOGO)",
+        "state": "EMPLOYER without company; logo presign upload"
+      }
+    ]
+  },
+  {
+    "id": "PB31",
+    "title": "Cập nhật hồ sơ công ty",
+    "accounts": [
+      {
+        "local": "employer.pb31.owner",
+        "role": "EMPLOYER",
+        "name": "Tạ Thu Trang (PB31 OWNER)",
+        "state": "OWNER of verified company with empty about/benefits",
+        "company": {
+          "name": "QA PB31 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb31.invalid",
+        "role": "EMPLOYER",
+        "name": "Hoàng Ngọc Lan (PB31 INVALID)",
+        "state": "OWNER; invalid LinkedIn URL / >15 benefits refused",
+        "company": {
+          "name": "QA PB31 Invalid Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB32",
+    "title": "Xác minh công ty qua email tên miền",
+    "accounts": [
+      {
+        "local": "employer.pb32.unverified",
+        "role": "EMPLOYER",
+        "name": "Mai Xuân Trường (PB32 UNVERIFIED)",
+        "state": "OWNER, company NOT_SUBMITTED, website https://pb32-verify.remotesea.test (OTP to hr@pb32-verify.remotesea.test)",
+        "company": {
+          "name": "QA PB32 Unverified Co",
+          "verification": "NOT_SUBMITTED",
+          "website": "https://pb32-verify.remotesea.test"
+        }
+      },
+      {
+        "local": "employer.pb32.mismatch",
+        "role": "EMPLOYER",
+        "name": "Nguyễn Minh Anh (PB32 MISMATCH)",
+        "state": "OWNER, company NOT_SUBMITTED, website https://pb32-mismatch.remotesea.test (other domain refused)",
+        "company": {
+          "name": "QA PB32 Mismatch Co",
+          "verification": "NOT_SUBMITTED",
+          "website": "https://pb32-mismatch.remotesea.test"
+        }
+      },
+      {
+        "local": "employer.pb32.otp-limit",
+        "role": "EMPLOYER",
+        "name": "Dương Thảo My (PB32 OTP-LIMIT)",
+        "state": "OWNER, company NOT_SUBMITTED, website https://pb32-otp.remotesea.test (wrong OTP attempts)",
+        "company": {
+          "name": "QA PB32 Otp Limit Co",
+          "verification": "NOT_SUBMITTED",
+          "website": "https://pb32-otp.remotesea.test"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB33",
+    "title": "Trang công ty công khai",
+    "accounts": [
+      {
+        "local": "employer.pb33.company",
+        "role": "EMPLOYER",
+        "name": "Tạ Thu Trang (PB33 COMPANY)",
+        "state": "OWNER of VERIFIED company with ACTIVE + DRAFT + CLOSED jobs and one published review",
+        "company": {
+          "name": "QA PB33 Company Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb33.reviewer",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB33 REVIEWER)",
+        "state": "TALENT who interviewed (CONFIRMED, past) and reviewed the company",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "active",
+        "owner": "employer.pb33.company",
+        "title": "PB33 Visible Active Job",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "draft",
+        "owner": "employer.pb33.company",
+        "title": "PB33 Hidden Draft Job",
+        "status": "DRAFT"
+      },
+      {
+        "key": "closed",
+        "owner": "employer.pb33.company",
+        "title": "PB33 Hidden Closed Job",
+        "status": "CLOSED"
+      }
+    ],
+    "applications": [
+      {
+        "key": "app",
+        "talent": "candidate.pb33.reviewer",
+        "job": "active",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "app": "app",
+        "direction": "TALENT_TO_EMPLOYER",
+        "rating": 4
+      }
+    ]
+  },
+  {
+    "id": "PB34",
+    "title": "Employer dashboard",
+    "accounts": [
+      {
+        "local": "employer.pb34.owner",
+        "role": "EMPLOYER",
+        "name": "Châu Gia Bảo (PB34 OWNER)",
+        "state": "OWNER: jobs ACTIVE×2, DRAFT (with stored Stripe session id), CLOSED; 2 unread applications; 1 interview in the next 7 days",
+        "company": {
+          "name": "QA PB34 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb34.recruiter",
+        "role": "EMPLOYER",
+        "name": "Mai Xuân Trường (PB34 RECRUITER)",
+        "state": "RECRUITER member of the same company",
+        "memberOf": {
+          "owner": "employer.pb34.owner",
+          "role": "RECRUITER"
+        }
+      },
+      {
+        "local": "candidate.pb34.applicant-1",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB34 APPLICANT-1)",
+        "state": "TALENT with an unread APPLIED application",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb34.applicant-2",
+        "role": "TALENT",
+        "name": "Mai Xuân Trường (PB34 APPLICANT-2)",
+        "state": "TALENT with an INTERVIEW application and a CONFIRMED interview in 3 days",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "active-1",
+        "owner": "employer.pb34.owner",
+        "title": "PB34 Platform Engineer",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "active-2",
+        "owner": "employer.pb34.owner",
+        "title": "PB34 Data Analyst",
+        "status": "ACTIVE",
+        "category": "Data"
+      },
+      {
+        "key": "draft",
+        "owner": "employer.pb34.owner",
+        "title": "PB34 Draft With Stripe Session",
+        "status": "DRAFT",
+        "stripeSessionId": "cs_test_qa_pb34_draft_unpaid"
+      },
+      {
+        "key": "closed",
+        "owner": "employer.pb34.owner",
+        "title": "PB34 Closed Role",
+        "status": "CLOSED"
+      }
+    ],
+    "applications": [
+      {
+        "key": "unread",
+        "talent": "candidate.pb34.applicant-1",
+        "job": "active-1",
+        "status": "APPLIED",
+        "viewed": false
+      },
+      {
+        "key": "interview",
+        "talent": "candidate.pb34.applicant-2",
+        "job": "active-2",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "future"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB35",
+    "title": "Mời thành viên",
+    "accounts": [
+      {
+        "local": "employer.pb35.owner",
+        "role": "EMPLOYER",
+        "name": "Nguyễn Minh Anh (PB35 OWNER)",
+        "state": "OWNER of verified company; one PENDING invite already sent to employer.pb35.pending",
+        "company": {
+          "name": "QA PB35 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb35.recruiter",
+        "role": "EMPLOYER",
+        "name": "Lý Hoàng Nam (PB35 RECRUITER)",
+        "state": "RECRUITER member (non-owner cannot invite)",
+        "memberOf": {
+          "owner": "employer.pb35.owner",
+          "role": "RECRUITER"
+        }
+      },
+      {
+        "local": "employer.pb35.invitee",
+        "role": "EMPLOYER",
+        "name": "Cao Minh Đức (PB35 INVITEE)",
+        "state": "EMPLOYER without company — target of the new invite"
+      },
+      {
+        "local": "employer.pb35.pending",
+        "role": "EMPLOYER",
+        "name": "Nguyễn Minh Anh (PB35 PENDING)",
+        "state": "EMPLOYER without company with a PENDING invite (duplicate check)"
+      }
+    ],
+    "teamInvites": [
+      {
+        "key": "pending",
+        "owner": "employer.pb35.owner",
+        "email": "employer.pb35.pending",
+        "role": "RECRUITER",
+        "status": "PENDING"
+      }
+    ]
+  },
+  {
+    "id": "PB36",
+    "title": "Chấp nhận lời mời",
+    "accounts": [
+      {
+        "local": "employer.pb36.owner",
+        "role": "EMPLOYER",
+        "name": "Vũ Đức Long (PB36 OWNER)",
+        "state": "OWNER who invited employer.pb36.invitee as RECRUITER",
+        "company": {
+          "name": "QA PB36 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb36.invitee",
+        "role": "EMPLOYER",
+        "name": "Trịnh Quang Vinh (PB36 INVITEE)",
+        "state": "EMPLOYER without company holding a PENDING invite (token in team_invitations)"
+      },
+      {
+        "local": "employer.pb36.other",
+        "role": "EMPLOYER",
+        "name": "Đặng Mai Phương (PB36 OTHER)",
+        "state": "Different EMPLOYER account: accepting someone else's invite refused"
+      }
+    ],
+    "teamInvites": [
+      {
+        "key": "invite",
+        "owner": "employer.pb36.owner",
+        "email": "employer.pb36.invitee",
+        "role": "RECRUITER",
+        "status": "PENDING"
+      }
+    ]
+  },
+  {
+    "id": "PB37",
+    "title": "Danh sách thành viên",
+    "accounts": [
+      {
+        "local": "employer.pb37.owner",
+        "role": "EMPLOYER",
+        "name": "Đặng Mai Phương (PB37 OWNER)",
+        "state": "OWNER; company has RECRUITER, HIRING_MANAGER, INTERVIEWER and one pending invite",
+        "company": {
+          "name": "QA PB37 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb37.recruiter",
+        "role": "EMPLOYER",
+        "name": "Trịnh Quang Vinh (PB37 RECRUITER)",
+        "state": "RECRUITER member",
+        "memberOf": {
+          "owner": "employer.pb37.owner",
+          "role": "RECRUITER"
+        }
+      },
+      {
+        "local": "employer.pb37.hiring-manager",
+        "role": "EMPLOYER",
+        "name": "Ngô Bảo Châu (PB37 HIRING-MANAGER)",
+        "state": "HIRING_MANAGER member",
+        "memberOf": {
+          "owner": "employer.pb37.owner",
+          "role": "HIRING_MANAGER"
+        }
+      },
+      {
+        "local": "employer.pb37.interviewer",
+        "role": "EMPLOYER",
+        "name": "Vũ Đức Long (PB37 INTERVIEWER)",
+        "state": "INTERVIEWER member",
+        "memberOf": {
+          "owner": "employer.pb37.owner",
+          "role": "INTERVIEWER"
+        }
+      },
+      {
+        "local": "employer.pb37.invitee",
+        "role": "EMPLOYER",
+        "name": "Bùi Thanh Sơn (PB37 INVITEE)",
+        "state": "EMPLOYER without company with a pending invite"
+      }
+    ],
+    "teamInvites": [
+      {
+        "key": "pending",
+        "owner": "employer.pb37.owner",
+        "email": "employer.pb37.invitee",
+        "role": "INTERVIEWER",
+        "status": "PENDING"
+      }
+    ]
+  },
+  {
+    "id": "PB38",
+    "title": "Thu hồi lời mời",
+    "accounts": [
+      {
+        "local": "employer.pb38.owner",
+        "role": "EMPLOYER",
+        "name": "Bùi Thanh Sơn (PB38 OWNER)",
+        "state": "OWNER with 2 PENDING invites (API revoke + UI revoke)",
+        "company": {
+          "name": "QA PB38 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb38.recruiter",
+        "role": "EMPLOYER",
+        "name": "Dương Thảo My (PB38 RECRUITER)",
+        "state": "RECRUITER member (cannot revoke)",
+        "memberOf": {
+          "owner": "employer.pb38.owner",
+          "role": "RECRUITER"
+        }
+      },
+      {
+        "local": "employer.pb38.invitee-1",
+        "role": "EMPLOYER",
+        "name": "Tạ Thu Trang (PB38 INVITEE-1)",
+        "state": "EMPLOYER without company, pending invite #1"
+      },
+      {
+        "local": "employer.pb38.invitee-2",
+        "role": "EMPLOYER",
+        "name": "Cao Minh Đức (PB38 INVITEE-2)",
+        "state": "EMPLOYER without company, pending invite #2"
+      }
+    ],
+    "teamInvites": [
+      {
+        "key": "one",
+        "owner": "employer.pb38.owner",
+        "email": "employer.pb38.invitee-1",
+        "role": "RECRUITER",
+        "status": "PENDING"
+      },
+      {
+        "key": "two",
+        "owner": "employer.pb38.owner",
+        "email": "employer.pb38.invitee-2",
+        "role": "HIRING_MANAGER",
+        "status": "PENDING"
+      }
+    ]
+  },
+  {
+    "id": "PB39",
+    "title": "Đổi vai trò / chuyển OWNER",
+    "accounts": [
+      {
+        "local": "employer.pb39.owner",
+        "role": "EMPLOYER",
+        "name": "Đỗ Khánh Vy (PB39 OWNER)",
+        "state": "OWNER of company A",
+        "company": {
+          "name": "QA PB39 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb39.recruiter",
+        "role": "EMPLOYER",
+        "name": "Lý Hoàng Nam (PB39 RECRUITER)",
+        "state": "RECRUITER in company A (role change target)",
+        "memberOf": {
+          "owner": "employer.pb39.owner",
+          "role": "RECRUITER"
+        }
+      },
+      {
+        "local": "employer.pb39.hiring-manager",
+        "role": "EMPLOYER",
+        "name": "Tạ Thu Trang (PB39 HIRING-MANAGER)",
+        "state": "HIRING_MANAGER in company A (non-owner, escalation refused)",
+        "memberOf": {
+          "owner": "employer.pb39.owner",
+          "role": "HIRING_MANAGER"
+        }
+      },
+      {
+        "local": "employer.pb39.transfer-owner",
+        "role": "EMPLOYER",
+        "name": "Lý Hoàng Nam (PB39 TRANSFER-OWNER)",
+        "state": "OWNER of company B (ownership transfer is the test)",
+        "company": {
+          "name": "QA PB39 Transfer Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb39.transfer-target",
+        "role": "EMPLOYER",
+        "name": "Tạ Thu Trang (PB39 TRANSFER-TARGET)",
+        "state": "RECRUITER in company B (becomes OWNER)",
+        "memberOf": {
+          "owner": "employer.pb39.transfer-owner",
+          "role": "RECRUITER"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB40",
+    "title": "Xóa thành viên",
+    "accounts": [
+      {
+        "local": "employer.pb40.owner",
+        "role": "EMPLOYER",
+        "name": "Ngô Bảo Châu (PB40 OWNER)",
+        "state": "OWNER (cannot remove self)",
+        "company": {
+          "name": "QA PB40 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb40.member",
+        "role": "EMPLOYER",
+        "name": "Châu Gia Bảo (PB40 MEMBER)",
+        "state": "RECRUITER member to be removed",
+        "memberOf": {
+          "owner": "employer.pb40.owner",
+          "role": "RECRUITER"
+        }
+      },
+      {
+        "local": "employer.pb40.member-ui",
+        "role": "EMPLOYER",
+        "name": "Lê Thu Hà (PB40 MEMBER-UI)",
+        "state": "HIRING_MANAGER member removed through the UI",
+        "memberOf": {
+          "owner": "employer.pb40.owner",
+          "role": "HIRING_MANAGER"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB41",
+    "title": "Tạo tin nháp",
+    "accounts": [
+      {
+        "local": "employer.pb41.owner",
+        "role": "EMPLOYER",
+        "name": "Dương Thảo My (PB41 OWNER)",
+        "state": "OWNER of verified company with no jobs",
+        "company": {
+          "name": "QA PB41 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb41.no-company",
+        "role": "EMPLOYER",
+        "name": "Cao Minh Đức (PB41 NO-COMPANY)",
+        "state": "EMPLOYER without company (cannot create jobs)"
+      },
+      {
+        "local": "candidate.pb41.talent",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB41 TALENT)",
+        "state": "TALENT (cannot create jobs)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB42",
+    "title": "Chỉnh sửa tin",
+    "accounts": [
+      {
+        "local": "employer.pb42.owner",
+        "role": "EMPLOYER",
+        "name": "Lý Hoàng Nam (PB42 OWNER)",
+        "state": "OWNER with a DRAFT job and a REJECTED job (review note)",
+        "company": {
+          "name": "QA PB42 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb42.other",
+        "role": "EMPLOYER",
+        "name": "Phan Diệu Linh (PB42 OTHER)",
+        "state": "OWNER of another company (edit refused 403)",
+        "company": {
+          "name": "QA PB42 Other Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "draft",
+        "owner": "employer.pb42.owner",
+        "title": "PB42 Draft Editable Job",
+        "status": "DRAFT"
+      },
+      {
+        "key": "rejected",
+        "owner": "employer.pb42.owner",
+        "title": "PB42 Rejected Job",
+        "status": "REJECTED",
+        "reviewNote": "Salary range missing from the description."
+      }
+    ]
+  },
+  {
+    "id": "PB43",
+    "title": "Thanh toán Stripe",
+    "accounts": [
+      {
+        "local": "employer.pb43.owner",
+        "role": "EMPLOYER",
+        "name": "Phan Diệu Linh (PB43 OWNER)",
+        "state": "OWNER (verified company) with a DRAFT job ready for checkout and an ACTIVE job",
+        "company": {
+          "name": "QA PB43 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb43.recruiter",
+        "role": "EMPLOYER",
+        "name": "Phan Diệu Linh (PB43 RECRUITER)",
+        "state": "RECRUITER of the same company (checkout refused)",
+        "memberOf": {
+          "owner": "employer.pb43.owner",
+          "role": "RECRUITER"
+        }
+      },
+      {
+        "local": "employer.pb43.unverified",
+        "role": "EMPLOYER",
+        "name": "Bùi Thanh Sơn (PB43 UNVERIFIED)",
+        "state": "OWNER of a PENDING company with a DRAFT job (paid → PENDING_REVIEW)",
+        "company": {
+          "name": "QA PB43 Unverified Co",
+          "verification": "PENDING"
+        }
+      },
+      {
+        "local": "admin.pb43.moderator",
+        "role": "ADMIN",
+        "name": "Dương Thảo My (PB43 MODERATOR)",
+        "state": "ADMIN who approves the queued job (checkout → job-live)"
+      },
+      {
+        "local": "candidate.pb43.hire",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB43 HIRE)",
+        "state": "TALENT with CV who applies and is hired (apply → hire flow)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "draft",
+        "owner": "employer.pb43.owner",
+        "title": "PB43 Draft Ready For Checkout",
+        "status": "DRAFT"
+      },
+      {
+        "key": "active",
+        "owner": "employer.pb43.owner",
+        "title": "PB43 Already Active Job",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "unverified-draft",
+        "owner": "employer.pb43.unverified",
+        "title": "PB43 Unverified Company Draft",
+        "status": "DRAFT"
+      }
+    ]
+  },
+  {
+    "id": "PB44",
+    "title": "Tự động duyệt tin",
+    "accounts": [
+      {
+        "local": "employer.pb44.verified",
+        "role": "EMPLOYER",
+        "name": "Cao Minh Đức (PB44 VERIFIED)",
+        "state": "OWNER of VERIFIED company with a DRAFT job (paid → ACTIVE)",
+        "company": {
+          "name": "QA PB44 Verified Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb44.unverified",
+        "role": "EMPLOYER",
+        "name": "Đặng Mai Phương (PB44 UNVERIFIED)",
+        "state": "OWNER of PENDING company with a DRAFT job (paid → PENDING_REVIEW)",
+        "company": {
+          "name": "QA PB44 Unverified Co",
+          "verification": "PENDING"
+        }
+      },
+      {
+        "local": "employer.pb44.keyword",
+        "role": "EMPLOYER",
+        "name": "Tạ Thu Trang (PB44 KEYWORD)",
+        "state": "OWNER of VERIFIED company; DRAFT job text contains a banned keyword (→ PENDING_REVIEW)",
+        "company": {
+          "name": "QA PB44 Keyword Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "verified",
+        "owner": "employer.pb44.verified",
+        "title": "PB44 Verified Company Job",
+        "status": "DRAFT",
+        "stripeSessionId": "cs_test_qa_pb44_verified"
+      },
+      {
+        "key": "unverified",
+        "owner": "employer.pb44.unverified",
+        "title": "PB44 Unverified Company Job",
+        "status": "DRAFT",
+        "stripeSessionId": "cs_test_qa_pb44_unverified"
+      },
+      {
+        "key": "keyword",
+        "owner": "employer.pb44.keyword",
+        "title": "PB44 Sales Associate",
+        "status": "DRAFT",
+        "stripeSessionId": "cs_test_qa_pb44_keyword",
+        "description": "We are a remote-first team building products for customers across Southeast Asia. You will own features end to end, work closely with design and product, review code, write tests and help us keep a calm, sustainable pace. A registration fee is required before onboarding."
+      }
+    ]
+  },
+  {
+    "id": "PB45",
+    "title": "Đóng tin",
+    "accounts": [
+      {
+        "local": "employer.pb45.owner",
+        "role": "EMPLOYER",
+        "name": "Châu Gia Bảo (PB45 OWNER)",
+        "state": "OWNER with ACTIVE (1 application), DRAFT and PENDING_REVIEW jobs",
+        "company": {
+          "name": "QA PB45 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb45.other",
+        "role": "EMPLOYER",
+        "name": "Nguyễn Minh Anh (PB45 OTHER)",
+        "state": "OWNER of another company (close refused)",
+        "company": {
+          "name": "QA PB45 Other Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb45.applicant",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB45 APPLICANT)",
+        "state": "TALENT with an application on the ACTIVE job (kept after close)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb45.late",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB45 LATE)",
+        "state": "TALENT who tries to apply after close (refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "active",
+        "owner": "employer.pb45.owner",
+        "title": "PB45 Job To Close",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "draft",
+        "owner": "employer.pb45.owner",
+        "title": "PB45 Draft Not Closable",
+        "status": "DRAFT"
+      },
+      {
+        "key": "pending",
+        "owner": "employer.pb45.owner",
+        "title": "PB45 Pending Not Closable",
+        "status": "PENDING_REVIEW"
+      }
+    ],
+    "applications": [
+      {
+        "key": "app",
+        "talent": "candidate.pb45.applicant",
+        "job": "active",
+        "status": "REVIEWING"
+      }
+    ]
+  },
+  {
+    "id": "PB46",
+    "title": "Hết hạn tin (cron)",
+    "accounts": [
+      {
+        "local": "employer.pb46.owner",
+        "role": "EMPLOYER",
+        "name": "Nguyễn Minh Anh (PB46 OWNER)",
+        "state": "OWNER with an ACTIVE job already past expiresAt (−1 day) and one expiring in +2 hours",
+        "company": {
+          "name": "QA PB46 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "expired",
+        "owner": "employer.pb46.owner",
+        "title": "PB46 Past Expiry Job",
+        "status": "ACTIVE",
+        "expiresInHours": -24
+      },
+      {
+        "key": "soon",
+        "owner": "employer.pb46.owner",
+        "title": "PB46 Expiring Soon Job",
+        "status": "ACTIVE",
+        "expiresInHours": 2
+      }
+    ]
+  },
+  {
+    "id": "PB47",
+    "title": "Tìm kiếm & lọc việc làm",
+    "accounts": [
+      {
+        "local": "employer.pb47.owner",
+        "role": "EMPLOYER",
+        "name": "Trần Quốc Bảo (PB47 OWNER)",
+        "state": "OWNER with 4 ACTIVE jobs titled 'Pb47Search …' (varied type/level/country/salary) and 1 CLOSED",
+        "company": {
+          "name": "QA PB47 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb47.searcher",
+        "role": "TALENT",
+        "name": "Phạm Gia Huy (PB47 SEARCHER)",
+        "state": "TALENT searching while signed in",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "ft-senior",
+        "owner": "employer.pb47.owner",
+        "title": "Pb47Search Senior Backend Engineer",
+        "status": "ACTIVE",
+        "jobType": "FULL_TIME",
+        "level": "SENIOR",
+        "country": "Vietnam",
+        "salary": [4000, 6000]
+      },
+      {
+        "key": "contract-mid",
+        "owner": "employer.pb47.owner",
+        "title": "Pb47Search Contract Frontend Developer",
+        "status": "ACTIVE",
+        "jobType": "CONTRACT",
+        "level": "MID",
+        "country": "Singapore",
+        "salary": [2500, 3500]
+      },
+      {
+        "key": "pt-entry",
+        "owner": "employer.pb47.owner",
+        "title": "Pb47Search Part-time Data Intern",
+        "status": "ACTIVE",
+        "jobType": "PART_TIME",
+        "level": "ENTRY",
+        "country": "Vietnam",
+        "salary": [600, 900],
+        "category": "Data"
+      },
+      {
+        "key": "ft-lead",
+        "owner": "employer.pb47.owner",
+        "title": "Pb47Search Lead Product Designer",
+        "status": "ACTIVE",
+        "jobType": "FULL_TIME",
+        "level": "LEAD",
+        "country": "Thailand",
+        "salary": [5000, 7000],
+        "category": "Design"
+      },
+      {
+        "key": "closed",
+        "owner": "employer.pb47.owner",
+        "title": "Pb47Search Closed Job Hidden",
+        "status": "CLOSED"
+      }
+    ]
+  },
+  {
+    "id": "PB48",
+    "title": "Chi tiết tin tuyển dụng",
+    "accounts": [
+      {
+        "local": "employer.pb48.owner",
+        "role": "EMPLOYER",
+        "name": "Lê Thu Hà (PB48 OWNER)",
+        "state": "OWNER of VERIFIED company; ACTIVE job with skills, benefits and salary",
+        "company": {
+          "name": "QA PB48 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb48.viewer",
+        "role": "TALENT",
+        "name": "Dương Thảo My (PB48 VIEWER)",
+        "state": "TALENT viewing the job (Apply + Save visible)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "detail",
+        "owner": "employer.pb48.owner",
+        "title": "PB48 Detailed Fullstack Role",
+        "status": "ACTIVE",
+        "required": ["React", "Node.js"],
+        "optional": ["Docker"],
+        "benefits": ["Remote stipend", "13th month salary"],
+        "salary": [3000, 4500]
+      }
+    ]
+  },
+  {
+    "id": "PB49",
+    "title": "Lưu / bỏ lưu việc làm",
+    "accounts": [
+      {
+        "local": "candidate.pb49.saver",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB49 SAVER)",
+        "state": "TALENT with no saved jobs",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb49.saved",
+        "role": "TALENT",
+        "name": "Mai Xuân Trường (PB49 SAVED)",
+        "state": "TALENT with 1 saved job (unsave / idempotency)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb49.owner",
+        "role": "EMPLOYER",
+        "name": "Bùi Thanh Sơn (PB49 OWNER)",
+        "state": "OWNER with 2 ACTIVE jobs",
+        "company": {
+          "name": "QA PB49 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "one",
+        "owner": "employer.pb49.owner",
+        "title": "PB49 Saveable Job One",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "two",
+        "owner": "employer.pb49.owner",
+        "title": "PB49 Saveable Job Two",
+        "status": "ACTIVE"
+      }
+    ],
+    "savedJobs": [["candidate.pb49.saved", "one"]]
+  },
+  {
+    "id": "PB50",
+    "title": "Điểm phù hợp (match score)",
+    "accounts": [
+      {
+        "local": "candidate.pb50.skills",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB50 SKILLS)",
+        "state": "TALENT with React + TypeScript (2 of 3 required skills)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "skills": ["React", "TypeScript"]
+        }
+      },
+      {
+        "local": "candidate.pb50.no-skills",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB50 NO-SKILLS)",
+        "state": "TALENT with no skills (prompt to add skills)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "skills": []
+        }
+      },
+      {
+        "local": "employer.pb50.owner",
+        "role": "EMPLOYER",
+        "name": "Vũ Đức Long (PB50 OWNER)",
+        "state": "OWNER with ACTIVE job requiring React, TypeScript, Docker",
+        "company": {
+          "name": "QA PB50 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "match",
+        "owner": "employer.pb50.owner",
+        "title": "PB50 Match Score Role",
+        "status": "ACTIVE",
+        "required": ["React", "TypeScript", "Docker"]
+      }
+    ]
+  },
+  {
+    "id": "PB51",
+    "title": "Danh mục ngành nghề",
+    "accounts": [
+      {
+        "local": "employer.pb51.owner",
+        "role": "EMPLOYER",
+        "name": "Đặng Mai Phương (PB51 OWNER)",
+        "state": "OWNER with ACTIVE jobs in Engineering and Data (category counts)",
+        "company": {
+          "name": "QA PB51 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "eng",
+        "owner": "employer.pb51.owner",
+        "title": "PB51 Engineering Job",
+        "status": "ACTIVE",
+        "category": "Engineering"
+      },
+      {
+        "key": "data",
+        "owner": "employer.pb51.owner",
+        "title": "PB51 Data Job",
+        "status": "ACTIVE",
+        "category": "Data"
+      }
+    ]
+  },
+  {
+    "id": "PB52",
+    "title": "Gợi ý kỹ năng",
+    "accounts": [
+      {
+        "local": "candidate.pb52.tagger",
+        "role": "TALENT",
+        "name": "Lê Thu Hà (PB52 TAGGER)",
+        "state": "TALENT tagging skills from autocomplete",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1,
+          "skills": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB53",
+    "title": "Ứng tuyển",
+    "accounts": [
+      {
+        "local": "candidate.pb53.success",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB53 SUCCESS)",
+        "state": "TALENT, complete profile, CV uploaded, has NOT applied to the target job",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb53.duplicate",
+        "role": "TALENT",
+        "name": "Đỗ Khánh Vy (PB53 DUPLICATE)",
+        "state": "TALENT who already APPLIED to the target job",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb53.no-cv",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB53 NO-CV)",
+        "state": "TALENT, complete profile, NO CV (must upload one to apply)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 0
+        }
+      },
+      {
+        "local": "candidate.pb53.invalid",
+        "role": "TALENT",
+        "name": "Tạ Thu Trang (PB53 INVALID)",
+        "state": "TALENT with CV; invalid phone / cover letter > 5000 / bad CV file refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb53.profile-cv",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB53 PROFILE-CV)",
+        "state": "TALENT whose profile CV is used as the default resume",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb53.multi-cv",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB53 MULTI-CV)",
+        "state": "TALENT with 2 CV files (choose which to send)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 2
+        }
+      },
+      {
+        "local": "candidate.pb53.ui",
+        "role": "TALENT",
+        "name": "Châu Gia Bảo (PB53 UI)",
+        "state": "TALENT with CV; Playwright [Send application]",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb53.review",
+        "role": "EMPLOYER",
+        "name": "Dương Thảo My (PB53 REVIEW)",
+        "state": "OWNER of VERIFIED company: ACTIVE target job + CLOSED job (closed job refuses applications)",
+        "company": {
+          "name": "QA PB53 Review Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "open",
+        "owner": "employer.pb53.review",
+        "title": "PB53 Open Backend Role",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "closed",
+        "owner": "employer.pb53.review",
+        "title": "PB53 Closed Role",
+        "status": "CLOSED"
+      }
+    ],
+    "applications": [
+      {
+        "key": "duplicate",
+        "talent": "candidate.pb53.duplicate",
+        "job": "open",
+        "status": "APPLIED"
+      }
+    ]
+  },
+  {
+    "id": "PB54",
+    "title": "Chi tiết đơn ứng tuyển",
+    "accounts": [
+      {
+        "local": "candidate.pb54.owner",
+        "role": "TALENT",
+        "name": "Vũ Đức Long (PB54 OWNER)",
+        "state": "TALENT with a REVIEWING application (CV, cover letter, timeline APPLIED→REVIEWING)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb54.other",
+        "role": "TALENT",
+        "name": "Đặng Mai Phương (PB54 OTHER)",
+        "state": "Another TALENT (IDOR target denied)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb54.company",
+        "role": "EMPLOYER",
+        "name": "Châu Gia Bảo (PB54 COMPANY)",
+        "state": "OWNER of the company",
+        "company": {
+          "name": "QA PB54 Company Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb54.company",
+        "title": "PB54 Application Detail Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "app",
+        "talent": "candidate.pb54.owner",
+        "job": "job",
+        "status": "REVIEWING"
+      }
+    ]
+  },
+  {
+    "id": "PB55",
+    "title": "Rút đơn",
+    "accounts": [
+      {
+        "local": "candidate.pb55.applied",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB55 APPLIED)",
+        "state": "TALENT with an APPLIED application (withdraw via API)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb55.ui",
+        "role": "TALENT",
+        "name": "Trần Quốc Bảo (PB55 UI)",
+        "state": "TALENT with a REVIEWING application (withdraw via UI)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb55.final",
+        "role": "TALENT",
+        "name": "Phan Diệu Linh (PB55 FINAL)",
+        "state": "TALENT with an ACCEPTED application (withdraw refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb55.owner",
+        "role": "EMPLOYER",
+        "name": "Trịnh Quang Vinh (PB55 OWNER)",
+        "state": "OWNER notified on withdrawal",
+        "company": {
+          "name": "QA PB55 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "a",
+        "owner": "employer.pb55.owner",
+        "title": "PB55 Withdraw Job A",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "b",
+        "owner": "employer.pb55.owner",
+        "title": "PB55 Withdraw Job B",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "applied",
+        "talent": "candidate.pb55.applied",
+        "job": "a",
+        "status": "APPLIED"
+      },
+      {
+        "key": "ui",
+        "talent": "candidate.pb55.ui",
+        "job": "b",
+        "status": "REVIEWING"
+      },
+      {
+        "key": "final",
+        "talent": "candidate.pb55.final",
+        "job": "a",
+        "status": "ACCEPTED",
+        "offer": true,
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB56",
+    "title": "Phản hồi offer",
+    "accounts": [
+      {
+        "local": "employer.pb56.owner",
+        "role": "EMPLOYER",
+        "name": "Mai Xuân Trường (PB56 OWNER)",
+        "state": "OWNER who sends offers",
+        "company": {
+          "name": "QA PB56 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb56.interview",
+        "role": "TALENT",
+        "name": "Phan Diệu Linh (PB56 INTERVIEW)",
+        "state": "TALENT in INTERVIEW (employer sends OFFER during the test)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb56.offered-accept",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB56 OFFERED-ACCEPT)",
+        "state": "TALENT with OFFERED application (accept)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb56.offered-decline",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB56 OFFERED-DECLINE)",
+        "state": "TALENT with OFFERED application (decline with reason)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb56.outsider",
+        "role": "TALENT",
+        "name": "Trần Quốc Bảo (PB56 OUTSIDER)",
+        "state": "TALENT not on the application (respond refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb56.owner",
+        "title": "PB56 Offer Role",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "interview",
+        "talent": "candidate.pb56.interview",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      },
+      {
+        "key": "accept",
+        "talent": "candidate.pb56.offered-accept",
+        "job": "job",
+        "status": "OFFERED",
+        "offer": true,
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      },
+      {
+        "key": "decline",
+        "talent": "candidate.pb56.offered-decline",
+        "job": "job",
+        "status": "OFFERED",
+        "offer": true,
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB57",
+    "title": "Danh sách ứng viên (applicants)",
+    "accounts": [
+      {
+        "local": "employer.pb57.owner",
+        "role": "EMPLOYER",
+        "name": "Nguyễn Minh Anh (PB57 OWNER)",
+        "state": "OWNER; job has 3 applicants (APPLIED, REVIEWING, SHORTLISTED)",
+        "company": {
+          "name": "QA PB57 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb57.other",
+        "role": "EMPLOYER",
+        "name": "Trần Quốc Bảo (PB57 OTHER)",
+        "state": "OWNER of another company (listing refused)",
+        "company": {
+          "name": "QA PB57 Other Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb57.applicant-1",
+        "role": "TALENT",
+        "name": "Phạm Gia Huy (PB57 APPLICANT-1)",
+        "state": "TALENT APPLIED",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb57.applicant-2",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB57 APPLICANT-2)",
+        "state": "TALENT REVIEWING",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb57.formula",
+        "role": "TALENT",
+        "name": "=HYPERLINK(\"x\") Formula QA (PB57)",
+        "state": "TALENT SHORTLISTED whose name starts with '=' (CSV formula-injection check)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb57.owner",
+        "title": "PB57 Applicants Panel Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "a1",
+        "talent": "candidate.pb57.applicant-1",
+        "job": "job",
+        "status": "APPLIED"
+      },
+      {
+        "key": "a2",
+        "talent": "candidate.pb57.applicant-2",
+        "job": "job",
+        "status": "REVIEWING"
+      },
+      {
+        "key": "a3",
+        "talent": "candidate.pb57.formula",
+        "job": "job",
+        "status": "SHORTLISTED"
+      }
+    ]
+  },
+  {
+    "id": "PB58",
+    "title": "Cập nhật trạng thái pipeline",
+    "accounts": [
+      {
+        "local": "employer.pb58.owner",
+        "role": "EMPLOYER",
+        "name": "Trần Quốc Bảo (PB58 OWNER)",
+        "state": "OWNER moving applications",
+        "company": {
+          "name": "QA PB58 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb58.interviewer",
+        "role": "EMPLOYER",
+        "name": "Hoàng Ngọc Lan (PB58 INTERVIEWER)",
+        "state": "INTERVIEWER member (status change refused)",
+        "memberOf": {
+          "owner": "employer.pb58.owner",
+          "role": "INTERVIEWER"
+        }
+      },
+      {
+        "local": "candidate.pb58.applied",
+        "role": "TALENT",
+        "name": "Bùi Thanh Sơn (PB58 APPLIED)",
+        "state": "TALENT APPLIED (APPLIED→OFFERED refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb58.reviewing",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB58 REVIEWING)",
+        "state": "TALENT REVIEWING (→SHORTLISTED→INTERVIEW)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb58.reject",
+        "role": "TALENT",
+        "name": "Cao Minh Đức (PB58 REJECT)",
+        "state": "TALENT REVIEWING (reject requires reason)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb58.ui",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB58 UI)",
+        "state": "TALENT APPLIED (UI status move)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb58.owner",
+        "title": "PB58 Pipeline Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "applied",
+        "talent": "candidate.pb58.applied",
+        "job": "job",
+        "status": "APPLIED"
+      },
+      {
+        "key": "reviewing",
+        "talent": "candidate.pb58.reviewing",
+        "job": "job",
+        "status": "REVIEWING"
+      },
+      {
+        "key": "reject",
+        "talent": "candidate.pb58.reject",
+        "job": "job",
+        "status": "REVIEWING"
+      },
+      {
+        "key": "ui",
+        "talent": "candidate.pb58.ui",
+        "job": "job",
+        "status": "APPLIED"
+      }
+    ]
+  },
+  {
+    "id": "PB59",
+    "title": "Cập nhật hàng loạt",
+    "accounts": [
+      {
+        "local": "employer.pb59.owner",
+        "role": "EMPLOYER",
+        "name": "Lê Thu Hà (PB59 OWNER)",
+        "state": "OWNER; job with applications APPLIED×2, OFFERED, ACCEPTED",
+        "company": {
+          "name": "QA PB59 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb59.other",
+        "role": "EMPLOYER",
+        "name": "Phạm Gia Huy (PB59 OTHER)",
+        "state": "OWNER of another company with one APPLIED application (must not be touched)",
+        "company": {
+          "name": "QA PB59 Other Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb59.applied-1",
+        "role": "TALENT",
+        "name": "Đỗ Khánh Vy (PB59 APPLIED-1)",
+        "state": "TALENT APPLIED",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb59.applied-2",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB59 APPLIED-2)",
+        "state": "TALENT APPLIED",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb59.offered",
+        "role": "TALENT",
+        "name": "Lê Thu Hà (PB59 OFFERED)",
+        "state": "TALENT OFFERED",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb59.accepted",
+        "role": "TALENT",
+        "name": "Nguyễn Minh Anh (PB59 ACCEPTED)",
+        "state": "TALENT ACCEPTED (not eligible for bulk move)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb59.foreign",
+        "role": "TALENT",
+        "name": "Châu Gia Bảo (PB59 FOREIGN)",
+        "state": "TALENT applied to the other company",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb59.owner",
+        "title": "PB59 Bulk Action Job",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "foreign",
+        "owner": "employer.pb59.other",
+        "title": "PB59 Other Company Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "a1",
+        "talent": "candidate.pb59.applied-1",
+        "job": "job",
+        "status": "APPLIED"
+      },
+      {
+        "key": "a2",
+        "talent": "candidate.pb59.applied-2",
+        "job": "job",
+        "status": "APPLIED"
+      },
+      {
+        "key": "off",
+        "talent": "candidate.pb59.offered",
+        "job": "job",
+        "status": "OFFERED",
+        "offer": true,
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      },
+      {
+        "key": "acc",
+        "talent": "candidate.pb59.accepted",
+        "job": "job",
+        "status": "ACCEPTED",
+        "offer": true,
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      },
+      {
+        "key": "foreign",
+        "talent": "candidate.pb59.foreign",
+        "job": "foreign",
+        "status": "APPLIED"
+      }
+    ]
+  },
+  {
+    "id": "PB60",
+    "title": "Đề xuất lịch phỏng vấn",
+    "accounts": [
+      {
+        "local": "employer.pb60.owner",
+        "role": "EMPLOYER",
+        "name": "Hoàng Ngọc Lan (PB60 OWNER)",
+        "state": "OWNER proposing interviews",
+        "company": {
+          "name": "QA PB60 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb60.interviewer",
+        "role": "EMPLOYER",
+        "name": "Châu Gia Bảo (PB60 INTERVIEWER)",
+        "state": "INTERVIEWER member assigned to run the interview",
+        "memberOf": {
+          "owner": "employer.pb60.owner",
+          "role": "INTERVIEWER"
+        }
+      },
+      {
+        "local": "candidate.pb60.interview",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB60 INTERVIEW)",
+        "state": "TALENT in INTERVIEW status, no interview yet (propose via API)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb60.ui",
+        "role": "TALENT",
+        "name": "Bùi Thanh Sơn (PB60 UI)",
+        "state": "TALENT in INTERVIEW status, no interview yet (propose via UI)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb60.applied",
+        "role": "TALENT",
+        "name": "Lê Thu Hà (PB60 APPLIED)",
+        "state": "TALENT in APPLIED status (propose refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb60.owner",
+        "title": "PB60 Interview Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "interview",
+        "talent": "candidate.pb60.interview",
+        "job": "job",
+        "status": "INTERVIEW"
+      },
+      {
+        "key": "ui",
+        "talent": "candidate.pb60.ui",
+        "job": "job",
+        "status": "INTERVIEW"
+      },
+      {
+        "key": "applied",
+        "talent": "candidate.pb60.applied",
+        "job": "job",
+        "status": "APPLIED"
+      }
+    ]
+  },
+  {
+    "id": "PB61",
+    "title": "Xác nhận lịch phỏng vấn",
+    "accounts": [
+      {
+        "local": "employer.pb61.owner",
+        "role": "EMPLOYER",
+        "name": "Vũ Đức Long (PB61 OWNER)",
+        "state": "OWNER who proposed the interviews",
+        "company": {
+          "name": "QA PB61 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb61.proposed",
+        "role": "TALENT",
+        "name": "Đỗ Khánh Vy (PB61 PROPOSED)",
+        "state": "TALENT with a PROPOSED interview (2 future slots)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb61.ui",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB61 UI)",
+        "state": "TALENT with a PROPOSED interview (UI confirm)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb61.other",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB61 OTHER)",
+        "state": "TALENT not on the interview (confirm refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb61.owner",
+        "title": "PB61 Confirm Interview Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "proposed",
+        "talent": "candidate.pb61.proposed",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "PROPOSED",
+          "when": "future"
+        }
+      },
+      {
+        "key": "ui",
+        "talent": "candidate.pb61.ui",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "PROPOSED",
+          "when": "future"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB62",
+    "title": "Hủy lịch phỏng vấn",
+    "accounts": [
+      {
+        "local": "employer.pb62.owner",
+        "role": "EMPLOYER",
+        "name": "Đặng Mai Phương (PB62 OWNER)",
+        "state": "OWNER cancelling interviews",
+        "company": {
+          "name": "QA PB62 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb62.confirmed",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB62 CONFIRMED)",
+        "state": "TALENT with a CONFIRMED future interview (API cancel)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb62.ui",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB62 UI)",
+        "state": "TALENT with a CONFIRMED future interview (UI cancel)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb62.owner",
+        "title": "PB62 Cancel Interview Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "confirmed",
+        "talent": "candidate.pb62.confirmed",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "future"
+        }
+      },
+      {
+        "key": "ui",
+        "talent": "candidate.pb62.ui",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "future"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB63",
+    "title": "Tải .ics",
+    "accounts": [
+      {
+        "local": "candidate.pb63.confirmed",
+        "role": "TALENT",
+        "name": "Dương Thảo My (PB63 CONFIRMED)",
+        "state": "TALENT with a CONFIRMED future interview with meeting URL",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb63.owner",
+        "role": "EMPLOYER",
+        "name": "Bùi Thanh Sơn (PB63 OWNER)",
+        "state": "OWNER of the job",
+        "company": {
+          "name": "QA PB63 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb63.owner",
+        "title": "PB63 Calendar Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "app",
+        "talent": "candidate.pb63.confirmed",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "future",
+          "meetingUrl": "https://meet.google.com/qa-pb63-ics"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB64",
+    "title": "Scorecard",
+    "accounts": [
+      {
+        "local": "employer.pb64.owner",
+        "role": "EMPLOYER",
+        "name": "Đỗ Khánh Vy (PB64 OWNER)",
+        "state": "OWNER of the company",
+        "company": {
+          "name": "QA PB64 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb64.interviewer",
+        "role": "EMPLOYER",
+        "name": "Bùi Thanh Sơn (PB64 INTERVIEWER)",
+        "state": "INTERVIEWER member assigned to both interviews",
+        "memberOf": {
+          "owner": "employer.pb64.owner",
+          "role": "INTERVIEWER"
+        }
+      },
+      {
+        "local": "candidate.pb64.interviewed",
+        "role": "TALENT",
+        "name": "Phan Diệu Linh (PB64 INTERVIEWED)",
+        "state": "TALENT, INTERVIEW with CONFIRMED past interview, no scorecard yet",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb64.scored",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB64 SCORED)",
+        "state": "TALENT already scored by the interviewer for round 1 (duplicate refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb64.owner",
+        "title": "PB64 Scorecard Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "interviewed",
+        "talent": "candidate.pb64.interviewed",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past",
+          "interviewer": "employer.pb64.interviewer"
+        }
+      },
+      {
+        "key": "scored",
+        "talent": "candidate.pb64.scored",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past",
+          "interviewer": "employer.pb64.interviewer"
+        }
+      }
+    ],
+    "scorecards": [
+      {
+        "app": "scored",
+        "author": "employer.pb64.interviewer"
+      }
+    ]
+  },
+  {
+    "id": "PB65",
+    "title": "Tổng hợp scorecard",
+    "accounts": [
+      {
+        "local": "employer.pb65.owner",
+        "role": "EMPLOYER",
+        "name": "Phan Diệu Linh (PB65 OWNER)",
+        "state": "OWNER reading the scorecard summary",
+        "company": {
+          "name": "QA PB65 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb65.interviewer-1",
+        "role": "EMPLOYER",
+        "name": "Lý Hoàng Nam (PB65 INTERVIEWER-1)",
+        "state": "INTERVIEWER #1 (scorecard submitted)",
+        "memberOf": {
+          "owner": "employer.pb65.owner",
+          "role": "INTERVIEWER"
+        }
+      },
+      {
+        "local": "employer.pb65.interviewer-2",
+        "role": "EMPLOYER",
+        "name": "Phan Diệu Linh (PB65 INTERVIEWER-2)",
+        "state": "HIRING_MANAGER #2 (scorecard submitted)",
+        "memberOf": {
+          "owner": "employer.pb65.owner",
+          "role": "HIRING_MANAGER"
+        }
+      },
+      {
+        "local": "candidate.pb65.scored",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB65 SCORED)",
+        "state": "TALENT with 2 scorecards from 2 interviewers",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb65.owner",
+        "title": "PB65 Scorecard Summary Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "app",
+        "talent": "candidate.pb65.scored",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past",
+          "interviewer": "employer.pb65.interviewer-1"
+        }
+      }
+    ],
+    "scorecards": [
+      {
+        "app": "app",
+        "author": "employer.pb65.interviewer-1"
+      },
+      {
+        "app": "app",
+        "author": "employer.pb65.interviewer-2"
+      }
+    ]
+  },
+  {
+    "id": "PB66",
+    "title": "Phân tích CV bằng AI",
+    "accounts": [
+      {
+        "local": "employer.pb66.owner",
+        "role": "EMPLOYER",
+        "name": "Trịnh Quang Vinh (PB66 OWNER)",
+        "state": "OWNER who triggers AI analysis (needs real LLM)",
+        "company": {
+          "name": "QA PB66 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb66.interviewer",
+        "role": "EMPLOYER",
+        "name": "Phan Diệu Linh (PB66 INTERVIEWER)",
+        "state": "INTERVIEWER member: may read cached analysis, cannot trigger",
+        "memberOf": {
+          "owner": "employer.pb66.owner",
+          "role": "INTERVIEWER"
+        }
+      },
+      {
+        "local": "candidate.pb66.cv",
+        "role": "TALENT",
+        "name": "Đỗ Khánh Vy (PB66 CV)",
+        "state": "TALENT applied WITH a real PDF CV",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb66.no-cv",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB66 NO-CV)",
+        "state": "TALENT applied WITHOUT CV (CV_ANALYSIS_NO_RESUME)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 0
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb66.owner",
+        "title": "PB66 Senior Node.js Engineer",
+        "status": "ACTIVE",
+        "required": ["Node.js", "TypeScript", "PostgreSQL"]
+      }
+    ],
+    "applications": [
+      {
+        "key": "cv",
+        "talent": "candidate.pb66.cv",
+        "job": "job",
+        "status": "REVIEWING",
+        "interview": {
+          "status": "PROPOSED",
+          "when": "future",
+          "interviewer": "employer.pb66.interviewer"
+        }
+      },
+      {
+        "key": "no-cv",
+        "talent": "candidate.pb66.no-cv",
+        "job": "job",
+        "status": "REVIEWING",
+        "withCv": false
+      }
+    ]
+  },
+  {
+    "id": "PB67",
+    "title": "Chạy lại phân tích CV",
+    "accounts": [
+      {
+        "local": "employer.pb67.owner",
+        "role": "EMPLOYER",
+        "name": "Mai Xuân Trường (PB67 OWNER)",
+        "state": "OWNER who regenerates the analysis",
+        "company": {
+          "name": "QA PB67 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb67.cv",
+        "role": "TALENT",
+        "name": "Châu Gia Bảo (PB67 CV)",
+        "state": "TALENT applied with a real PDF CV",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb67.owner",
+        "title": "PB67 Data Engineer",
+        "status": "ACTIVE",
+        "required": ["Python", "SQL"]
+      }
+    ],
+    "applications": [
+      {
+        "key": "cv",
+        "talent": "candidate.pb67.cv",
+        "job": "job",
+        "status": "REVIEWING"
+      }
+    ]
+  },
+  {
+    "id": "PB68",
+    "title": "Nhắn tin theo đơn",
+    "accounts": [
+      {
+        "local": "candidate.pb68.applicant",
+        "role": "TALENT",
+        "name": "Phạm Gia Huy (PB68 APPLICANT)",
+        "state": "TALENT with a REVIEWING application and 2 messages exchanged",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb68.owner",
+        "role": "EMPLOYER",
+        "name": "Tạ Thu Trang (PB68 OWNER)",
+        "state": "OWNER of the job (other side of the thread)",
+        "company": {
+          "name": "QA PB68 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb68.outsider",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB68 OUTSIDER)",
+        "state": "TALENT not on the application (read/post refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb68.owner",
+        "title": "PB68 Messaging Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "app",
+        "talent": "candidate.pb68.applicant",
+        "job": "job",
+        "status": "REVIEWING"
+      }
+    ],
+    "messages": [
+      {
+        "app": "app",
+        "from": "employer.pb68.owner",
+        "body": "Hi! Thanks for applying — are you available for a short call this week?"
+      },
+      {
+        "app": "app",
+        "from": "candidate.pb68.applicant",
+        "body": "Yes, Thursday afternoon works for me."
+      }
+    ]
+  },
+  {
+    "id": "PB69",
+    "title": "Ghi chú nội bộ",
+    "accounts": [
+      {
+        "local": "employer.pb69.owner",
+        "role": "EMPLOYER",
+        "name": "Cao Minh Đức (PB69 OWNER)",
+        "state": "OWNER who adds internal notes",
+        "company": {
+          "name": "QA PB69 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb69.recruiter",
+        "role": "EMPLOYER",
+        "name": "Hồ Tuấn Kiệt (PB69 RECRUITER)",
+        "state": "RECRUITER colleague (sees notes)",
+        "memberOf": {
+          "owner": "employer.pb69.owner",
+          "role": "RECRUITER"
+        }
+      },
+      {
+        "local": "candidate.pb69.applicant",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB69 APPLICANT)",
+        "state": "TALENT (must not see notes); one note already seeded",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb69.owner",
+        "title": "PB69 Internal Notes Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "app",
+        "talent": "candidate.pb69.applicant",
+        "job": "job",
+        "status": "SHORTLISTED"
+      }
+    ],
+    "comments": [
+      {
+        "app": "app",
+        "author": "employer.pb69.recruiter",
+        "body": "Strong portfolio; check availability for March."
+      }
+    ]
+  },
+  {
+    "id": "PB70",
+    "title": "Điều kiện đánh giá",
+    "accounts": [
+      {
+        "local": "employer.pb70.owner",
+        "role": "EMPLOYER",
+        "name": "Châu Gia Bảo (PB70 OWNER)",
+        "state": "OWNER (both review directions)",
+        "company": {
+          "name": "QA PB70 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb70.future",
+        "role": "TALENT",
+        "name": "Mai Xuân Trường (PB70 FUTURE)",
+        "state": "TALENT with a CONFIRMED interview in the FUTURE (not eligible)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb70.past",
+        "role": "TALENT",
+        "name": "Lê Thu Hà (PB70 PAST)",
+        "state": "TALENT with a CONFIRMED interview in the PAST (eligible)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb70.owner",
+        "title": "PB70 Review Eligibility Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "future",
+        "talent": "candidate.pb70.future",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "future"
+        }
+      },
+      {
+        "key": "past",
+        "talent": "candidate.pb70.past",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB71",
+    "title": "Viết đánh giá",
+    "accounts": [
+      {
+        "local": "candidate.pb71.eligible",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB71 ELIGIBLE)",
+        "state": "TALENT, CONFIRMED past interview, no review yet",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb71.reviewed",
+        "role": "TALENT",
+        "name": "Lê Thu Hà (PB71 REVIEWED)",
+        "state": "TALENT who already reviewed the company (second review refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb71.owner",
+        "role": "EMPLOYER",
+        "name": "Nguyễn Minh Anh (PB71 OWNER)",
+        "state": "OWNER, eligible to review the talent (EMPLOYER_TO_TALENT)",
+        "company": {
+          "name": "QA PB71 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb71.owner",
+        "title": "PB71 Review Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "eligible",
+        "talent": "candidate.pb71.eligible",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      },
+      {
+        "key": "reviewed",
+        "talent": "candidate.pb71.reviewed",
+        "job": "job",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "app": "reviewed",
+        "direction": "TALENT_TO_EMPLOYER",
+        "rating": 5
+      }
+    ]
+  },
+  {
+    "id": "PB72",
+    "title": "Đánh giá công khai",
+    "accounts": [
+      {
+        "local": "candidate.pb72.reviewed",
+        "role": "TALENT",
+        "name": "Cao Minh Đức (PB72 REVIEWED)",
+        "state": "PUBLIC TALENT with 3 published reviews (5, 4, 2 stars)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb72.owner",
+        "role": "EMPLOYER",
+        "name": "Trần Quốc Bảo (PB72 OWNER)",
+        "state": "OWNER who wrote the 3 reviews (3 jobs)",
+        "company": {
+          "name": "QA PB72 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "a",
+        "owner": "employer.pb72.owner",
+        "title": "PB72 Review Job A",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "b",
+        "owner": "employer.pb72.owner",
+        "title": "PB72 Review Job B",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "c",
+        "owner": "employer.pb72.owner",
+        "title": "PB72 Review Job C",
+        "status": "CLOSED"
+      }
+    ],
+    "applications": [
+      {
+        "key": "a",
+        "talent": "candidate.pb72.reviewed",
+        "job": "a",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      },
+      {
+        "key": "b",
+        "talent": "candidate.pb72.reviewed",
+        "job": "b",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      },
+      {
+        "key": "c",
+        "talent": "candidate.pb72.reviewed",
+        "job": "c",
+        "status": "REJECTED",
+        "rejectionReason": "Role closed.",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "past"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "app": "a",
+        "direction": "EMPLOYER_TO_TALENT",
+        "rating": 5
+      },
+      {
+        "app": "b",
+        "direction": "EMPLOYER_TO_TALENT",
+        "rating": 4
+      },
+      {
+        "app": "c",
+        "direction": "EMPLOYER_TO_TALENT",
+        "rating": 2
+      }
+    ]
+  },
+  {
+    "id": "PB73",
+    "title": "Thông báo trong ứng dụng",
+    "accounts": [
+      {
+        "local": "candidate.pb73.inbox",
+        "role": "TALENT",
+        "name": "Cao Minh Đức (PB73 INBOX)",
+        "state": "TALENT with 5 notifications (3 unread, 2 read), newest first",
+        "notifications": {
+          "unread": 3,
+          "read": 2
+        },
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb73.inbox",
+        "role": "EMPLOYER",
+        "name": "Vũ Đức Long (PB73 INBOX)",
+        "state": "EMPLOYER with 2 unread notifications",
+        "notifications": {
+          "unread": 2,
+          "read": 0
+        },
+        "company": {
+          "name": "QA PB73 Inbox Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB74",
+    "title": "Số thông báo chưa đọc",
+    "accounts": [
+      {
+        "local": "candidate.pb74.unread",
+        "role": "TALENT",
+        "name": "Dương Thảo My (PB74 UNREAD)",
+        "state": "TALENT with exactly 3 unread notifications",
+        "notifications": {
+          "unread": 3,
+          "read": 1
+        },
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb74.zero",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB74 ZERO)",
+        "state": "TALENT with only read notifications (badge hidden)",
+        "notifications": {
+          "unread": 0,
+          "read": 2
+        },
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB75",
+    "title": "Đánh dấu đã đọc",
+    "accounts": [
+      {
+        "local": "candidate.pb75.reader",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB75 READER)",
+        "state": "TALENT with 4 unread notifications",
+        "notifications": {
+          "unread": 4,
+          "read": 0
+        },
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb75.other",
+        "role": "TALENT",
+        "name": "Trần Quốc Bảo (PB75 OTHER)",
+        "state": "TALENT whose notification id is the IDOR target",
+        "notifications": {
+          "unread": 1,
+          "read": 0
+        },
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB76",
+    "title": "Tạo cảnh báo việc làm",
+    "accounts": [
+      {
+        "local": "candidate.pb76.alerts",
+        "role": "TALENT",
+        "name": "Cao Minh Đức (PB76 ALERTS)",
+        "state": "TALENT with no job alerts",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb76.ui",
+        "role": "TALENT",
+        "name": "Trịnh Quang Vinh (PB76 UI)",
+        "state": "TALENT with no job alerts (UI create)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb76.forbidden",
+        "role": "EMPLOYER",
+        "name": "Mai Xuân Trường (PB76 FORBIDDEN)",
+        "state": "EMPLOYER: alert creation forbidden",
+        "company": {
+          "name": "QA PB76 Forbidden Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB77",
+    "title": "Quản lý cảnh báo",
+    "accounts": [
+      {
+        "local": "candidate.pb77.alerts",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB77 ALERTS)",
+        "state": "TALENT with 2 alerts (one active, one paused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb77.other",
+        "role": "TALENT",
+        "name": "Bùi Thanh Sơn (PB77 OTHER)",
+        "state": "TALENT who must not modify the alerts above",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "alerts": [
+      {
+        "user": "candidate.pb77.alerts",
+        "name": "PB77 Active React alert",
+        "keywords": "react",
+        "active": true,
+        "frequency": "DAILY"
+      },
+      {
+        "user": "candidate.pb77.alerts",
+        "name": "PB77 Paused Data alert",
+        "keywords": "data",
+        "active": false,
+        "frequency": "WEEKLY"
+      }
+    ]
+  },
+  {
+    "id": "PB78",
+    "title": "Gửi email cảnh báo (cron)",
+    "accounts": [
+      {
+        "local": "candidate.pb78.immediate",
+        "role": "TALENT",
+        "name": "Vũ Đức Long (PB78 IMMEDIATE)",
+        "state": "TALENT with an ACTIVE IMMEDIATE alert for keyword 'pb78match'",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb78.paused",
+        "role": "TALENT",
+        "name": "Lê Thu Hà (PB78 PAUSED)",
+        "state": "TALENT with a PAUSED alert for the same keyword (no email)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb78.owner",
+        "role": "EMPLOYER",
+        "name": "Mai Xuân Trường (PB78 OWNER)",
+        "state": "OWNER with a matching ACTIVE job ('Pb78match …') and a non-matching one",
+        "company": {
+          "name": "QA PB78 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "match",
+        "owner": "employer.pb78.owner",
+        "title": "Pb78match Remote Support Engineer",
+        "status": "ACTIVE",
+        "age": 0
+      },
+      {
+        "key": "nomatch",
+        "owner": "employer.pb78.owner",
+        "title": "PB78 Unrelated Marketing Role",
+        "status": "ACTIVE",
+        "age": 0,
+        "category": "Marketing"
+      }
+    ],
+    "alerts": [
+      {
+        "user": "candidate.pb78.immediate",
+        "name": "PB78 match alert",
+        "keywords": "pb78match",
+        "active": true,
+        "frequency": "IMMEDIATE"
+      },
+      {
+        "user": "candidate.pb78.paused",
+        "name": "PB78 paused alert",
+        "keywords": "pb78match",
+        "active": false,
+        "frequency": "IMMEDIATE"
+      }
+    ]
+  },
+  {
+    "id": "PB79",
+    "title": "Mời ứng viên ứng tuyển",
+    "accounts": [
+      {
+        "local": "employer.pb79.owner",
+        "role": "EMPLOYER",
+        "name": "Tạ Thu Trang (PB79 OWNER)",
+        "state": "OWNER with ACTIVE and DRAFT jobs",
+        "company": {
+          "name": "QA PB79 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb79.target",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB79 TARGET)",
+        "state": "PUBLIC TALENT not yet invited",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb79.invited",
+        "role": "TALENT",
+        "name": "Đỗ Khánh Vy (PB79 INVITED)",
+        "state": "TALENT with a PENDING invitation (accept/decline)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb79.other",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB79 OTHER)",
+        "state": "TALENT who cannot respond to someone else's invitation",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "active",
+        "owner": "employer.pb79.owner",
+        "title": "PB79 Invite Active Job",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "draft",
+        "owner": "employer.pb79.owner",
+        "title": "PB79 Invite Draft Job",
+        "status": "DRAFT"
+      }
+    ],
+    "jobInvitations": [
+      {
+        "job": "active",
+        "talent": "candidate.pb79.invited",
+        "status": "PENDING"
+      }
+    ]
+  },
+  {
+    "id": "PB80",
+    "title": "Khởi tạo thanh toán",
+    "accounts": [
+      {
+        "local": "employer.pb80.owner",
+        "role": "EMPLOYER",
+        "name": "Trịnh Quang Vinh (PB80 OWNER)",
+        "state": "OWNER with a DRAFT job (plan selection + checkout)",
+        "company": {
+          "name": "QA PB80 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "draft",
+        "owner": "employer.pb80.owner",
+        "title": "PB80 Draft Plan Job",
+        "status": "DRAFT"
+      }
+    ]
+  },
+  {
+    "id": "PB81",
+    "title": "Webhook Stripe",
+    "accounts": [
+      {
+        "local": "employer.pb81.owner",
+        "role": "EMPLOYER",
+        "name": "Châu Gia Bảo (PB81 OWNER)",
+        "state": "OWNER with a DRAFT job carrying a Stripe test session id",
+        "company": {
+          "name": "QA PB81 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "draft",
+        "owner": "employer.pb81.owner",
+        "title": "PB81 Webhook Job",
+        "status": "DRAFT",
+        "stripeSessionId": "cs_test_qa_pb81_webhook"
+      }
+    ]
+  },
+  {
+    "id": "PB82",
+    "title": "Salary insights",
+    "accounts": [
+      {
+        "local": "employer.pb82.owner",
+        "role": "EMPLOYER",
+        "name": "Nguyễn Minh Anh (PB82 OWNER)",
+        "state": "OWNER with 3 ACTIVE Data/MID jobs (1500–2500, 2000–3000, 2500–3500 USD)",
+        "company": {
+          "name": "QA PB82 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "a",
+        "owner": "employer.pb82.owner",
+        "title": "PB82 Data Analyst A",
+        "status": "ACTIVE",
+        "category": "Data",
+        "level": "MID",
+        "salary": [1500, 2500]
+      },
+      {
+        "key": "b",
+        "owner": "employer.pb82.owner",
+        "title": "PB82 Data Analyst B",
+        "status": "ACTIVE",
+        "category": "Data",
+        "level": "MID",
+        "salary": [2000, 3000]
+      },
+      {
+        "key": "c",
+        "owner": "employer.pb82.owner",
+        "title": "PB82 Data Analyst C",
+        "status": "ACTIVE",
+        "category": "Data",
+        "level": "MID",
+        "salary": [2500, 3500]
+      }
+    ]
+  },
+  {
+    "id": "PB83",
+    "title": "Admin xác minh nhà tuyển dụng",
+    "accounts": [
+      {
+        "local": "admin.pb83.verifier",
+        "role": "ADMIN",
+        "name": "Lý Hoàng Nam (PB83 VERIFIER)",
+        "state": "ADMIN verifying companies"
+      },
+      {
+        "local": "employer.pb83.pending",
+        "role": "EMPLOYER",
+        "name": "Trần Quốc Bảo (PB83 PENDING)",
+        "state": "OWNER of a PENDING company with an uploaded verification document",
+        "company": {
+          "name": "QA PB83 Pending Co",
+          "verification": "PENDING",
+          "document": true
+        }
+      },
+      {
+        "local": "employer.pb83.pending-ui",
+        "role": "EMPLOYER",
+        "name": "Đỗ Khánh Vy (PB83 PENDING-UI)",
+        "state": "OWNER of a PENDING company (UI [Verify])",
+        "company": {
+          "name": "QA PB83 Pending Ui Co",
+          "verification": "PENDING",
+          "document": true
+        }
+      },
+      {
+        "local": "candidate.pb83.talent",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB83 TALENT)",
+        "state": "TALENT: /admin routes → 403",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb83.employer",
+        "role": "EMPLOYER",
+        "name": "Trần Quốc Bảo (PB83 EMPLOYER)",
+        "state": "EMPLOYER: /admin routes → 403",
+        "company": {
+          "name": "QA PB83 Employer Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB84",
+    "title": "Đình chỉ nhà tuyển dụng",
+    "accounts": [
+      {
+        "local": "admin.pb84.moderator",
+        "role": "ADMIN",
+        "name": "Đỗ Khánh Vy (PB84 MODERATOR)",
+        "state": "ADMIN suspending companies"
+      },
+      {
+        "local": "employer.pb84.target",
+        "role": "EMPLOYER",
+        "name": "Lê Thu Hà (PB84 TARGET)",
+        "state": "OWNER of VERIFIED company with an ACTIVE job (suspended in the test)",
+        "company": {
+          "name": "QA PB84 Target Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb84.target-ui",
+        "role": "EMPLOYER",
+        "name": "Phạm Gia Huy (PB84 TARGET-UI)",
+        "state": "OWNER of VERIFIED company with an ACTIVE job (UI suspend)",
+        "company": {
+          "name": "QA PB84 Target Ui Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "live",
+        "owner": "employer.pb84.target",
+        "title": "PB84 Job Hidden On Suspend",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "live-ui",
+        "owner": "employer.pb84.target-ui",
+        "title": "PB84 UI Suspend Job",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "PB85",
+    "title": "Hàng đợi kiểm duyệt",
+    "accounts": [
+      {
+        "local": "admin.pb85.reviewer",
+        "role": "ADMIN",
+        "name": "Trần Quốc Bảo (PB85 REVIEWER)",
+        "state": "ADMIN reading the moderation queue"
+      },
+      {
+        "local": "employer.pb85.pending-job",
+        "role": "EMPLOYER",
+        "name": "Phạm Gia Huy (PB85 PENDING-JOB)",
+        "state": "OWNER of PENDING company with a paid PENDING_REVIEW job",
+        "company": {
+          "name": "QA PB85 Pending Job Co",
+          "verification": "PENDING"
+        }
+      },
+      {
+        "local": "candidate.pb85.talent",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB85 TALENT)",
+        "state": "TALENT: queue access refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "queued",
+        "owner": "employer.pb85.pending-job",
+        "title": "PB85 Queued Job",
+        "status": "PENDING_REVIEW",
+        "plan": "FEATURED"
+      }
+    ]
+  },
+  {
+    "id": "PB86",
+    "title": "Duyệt / từ chối tin",
+    "accounts": [
+      {
+        "local": "admin.pb86.moderator",
+        "role": "ADMIN",
+        "name": "Đặng Mai Phương (PB86 MODERATOR)",
+        "state": "ADMIN approving/rejecting"
+      },
+      {
+        "local": "employer.pb86.owner",
+        "role": "EMPLOYER",
+        "name": "Đỗ Khánh Vy (PB86 OWNER)",
+        "state": "OWNER with 3 PENDING_REVIEW jobs (approve, reject, UI)",
+        "company": {
+          "name": "QA PB86 Owner Co",
+          "verification": "PENDING"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "approve",
+        "owner": "employer.pb86.owner",
+        "title": "PB86 Job To Approve",
+        "status": "PENDING_REVIEW"
+      },
+      {
+        "key": "reject",
+        "owner": "employer.pb86.owner",
+        "title": "PB86 Job To Reject",
+        "status": "PENDING_REVIEW"
+      },
+      {
+        "key": "ui",
+        "owner": "employer.pb86.owner",
+        "title": "PB86 Job For UI Queue",
+        "status": "PENDING_REVIEW"
+      }
+    ]
+  },
+  {
+    "id": "PB87",
+    "title": "AI risk advisory",
+    "accounts": [
+      {
+        "local": "admin.pb87.moderator",
+        "role": "ADMIN",
+        "name": "Bùi Thanh Sơn (PB87 MODERATOR)",
+        "state": "ADMIN viewing AI risk (needs real LLM)"
+      },
+      {
+        "local": "employer.pb87.owner",
+        "role": "EMPLOYER",
+        "name": "Hồ Tuấn Kiệt (PB87 OWNER)",
+        "state": "OWNER of PENDING company with a suspicious PENDING_REVIEW job",
+        "company": {
+          "name": "QA PB87 Owner Co",
+          "verification": "PENDING"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "risky",
+        "owner": "employer.pb87.owner",
+        "title": "PB87 Easy Money Online Assistant",
+        "status": "PENDING_REVIEW",
+        "description": "We are a remote-first team building products for customers across Southeast Asia. You will own features end to end, work closely with design and product, review code, write tests and help us keep a calm, sustainable pace. Earn 5000 USD per week with no experience. Contact us on Telegram only and send a deposit to reserve your seat."
+      }
+    ]
+  },
+  {
+    "id": "PB88",
+    "title": "Báo cáo tin vi phạm",
+    "accounts": [
+      {
+        "local": "candidate.pb88.reporter",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB88 REPORTER)",
+        "state": "TALENT who has not reported the job",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb88.duplicate",
+        "role": "TALENT",
+        "name": "Lê Thu Hà (PB88 DUPLICATE)",
+        "state": "TALENT with an OPEN report on the job (duplicate refused)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb88.owner",
+        "role": "EMPLOYER",
+        "name": "Ngô Bảo Châu (PB88 OWNER)",
+        "state": "OWNER of the reported ACTIVE job",
+        "company": {
+          "name": "QA PB88 Owner Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb88.owner",
+        "title": "PB88 Reportable Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "reports": [
+      {
+        "job": "job",
+        "reporter": "candidate.pb88.duplicate",
+        "status": "OPEN",
+        "reason": "MISLEADING"
+      }
+    ]
+  },
+  {
+    "id": "PB89",
+    "title": "Xử lý báo cáo",
+    "accounts": [
+      {
+        "local": "admin.pb89.moderator",
+        "role": "ADMIN",
+        "name": "Vũ Đức Long (PB89 MODERATOR)",
+        "state": "ADMIN resolving / dismissing reports"
+      },
+      {
+        "local": "employer.pb89.owner",
+        "role": "EMPLOYER",
+        "name": "Dương Thảo My (PB89 OWNER)",
+        "state": "OWNER with 3 ACTIVE jobs, each with an OPEN report",
+        "company": {
+          "name": "QA PB89 Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb89.reporter",
+        "role": "TALENT",
+        "name": "Phan Diệu Linh (PB89 REPORTER)",
+        "state": "TALENT who filed the reports",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "resolve",
+        "owner": "employer.pb89.owner",
+        "title": "PB89 Job Report To Resolve",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "dismiss",
+        "owner": "employer.pb89.owner",
+        "title": "PB89 Job Report To Dismiss",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "ui",
+        "owner": "employer.pb89.owner",
+        "title": "PB89 Job Report For UI",
+        "status": "ACTIVE"
+      }
+    ],
+    "reports": [
+      {
+        "job": "resolve",
+        "reporter": "candidate.pb89.reporter",
+        "status": "OPEN",
+        "reason": "SCAM"
+      },
+      {
+        "job": "dismiss",
+        "reporter": "candidate.pb89.reporter",
+        "status": "OPEN",
+        "reason": "OTHER"
+      },
+      {
+        "job": "ui",
+        "reporter": "candidate.pb89.reporter",
+        "status": "OPEN",
+        "reason": "ILLEGAL_FEE"
+      }
+    ]
+  },
+  {
+    "id": "PB90",
+    "title": "Danh sách người dùng",
+    "accounts": [
+      {
+        "local": "admin.pb90.viewer",
+        "role": "ADMIN",
+        "name": "Lý Hoàng Nam (PB90 VIEWER)",
+        "state": "ADMIN listing/searching users"
+      },
+      {
+        "local": "candidate.pb90.searchable",
+        "role": "TALENT",
+        "name": "PB90 Searchable Talent",
+        "state": "TALENT named for search ('PB90 Searchable')",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb90.searchable",
+        "role": "EMPLOYER",
+        "name": "PB90 Searchable Employer",
+        "state": "EMPLOYER named for search ('PB90 Searchable')",
+        "company": {
+          "name": "QA PB90 Searchable Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb90.banned",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB90 BANNED)",
+        "state": "BANNED TALENT (status filter)",
+        "banned": true,
+        "loginExpected": "refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB91",
+    "title": "Khóa / mở khóa",
+    "accounts": [
+      {
+        "local": "admin.pb91.moderator",
+        "role": "ADMIN",
+        "name": "Đỗ Khánh Vy (PB91 MODERATOR)",
+        "state": "ADMIN banning/unbanning"
+      },
+      {
+        "local": "candidate.pb91.target",
+        "role": "TALENT",
+        "name": "Ngô Bảo Châu (PB91 TARGET)",
+        "state": "ACTIVE TALENT (ban is the test)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb91.banned",
+        "role": "TALENT",
+        "name": "Châu Gia Bảo (PB91 BANNED)",
+        "state": "BANNED TALENT (unban restores login)",
+        "banned": true,
+        "loginExpected": "refused",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb91.token",
+        "role": "TALENT",
+        "name": "Tạ Thu Trang (PB91 TOKEN)",
+        "state": "ACTIVE TALENT; ban then reuse the old token (401)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb91.ui",
+        "role": "TALENT",
+        "name": "Trần Quốc Bảo (PB91 UI)",
+        "state": "ACTIVE TALENT (UI ban)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB92",
+    "title": "Đổi vai trò người dùng",
+    "accounts": [
+      {
+        "local": "admin.pb92.moderator",
+        "role": "ADMIN",
+        "name": "Hồ Tuấn Kiệt (PB92 MODERATOR)",
+        "state": "ADMIN changing roles"
+      },
+      {
+        "local": "candidate.pb92.target",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB92 TARGET)",
+        "state": "TALENT to become EMPLOYER (reset restores TALENT)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb92.token",
+        "role": "TALENT",
+        "name": "Cao Minh Đức (PB92 TOKEN)",
+        "state": "TALENT; role change then reuse the old token (401)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb92.ui",
+        "role": "TALENT",
+        "name": "Lý Hoàng Nam (PB92 UI)",
+        "state": "TALENT (UI role change)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb92.non-admin",
+        "role": "EMPLOYER",
+        "name": "Dương Thảo My (PB92 NON-ADMIN)",
+        "state": "EMPLOYER: role change refused (privilege escalation)",
+        "company": {
+          "name": "QA PB92 Non Admin Co",
+          "verification": "VERIFIED"
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB93",
+    "title": "Nhật ký quản trị",
+    "accounts": [
+      {
+        "local": "admin.pb93.auditor",
+        "role": "ADMIN",
+        "name": "Phạm Gia Huy (PB93 AUDITOR)",
+        "state": "ADMIN reading the audit log (rows are written by PB83–PB92 actions; append-only)"
+      }
+    ]
+  },
+  {
+    "id": "PB94",
+    "title": "Trợ lý AI",
+    "accounts": [
+      {
+        "local": "candidate.pb94.chat",
+        "role": "TALENT",
+        "name": "Lâm Ngọc Hân (PB94 CHAT)",
+        "state": "TALENT asking the AI assistant (needs AI service + LLM)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.pb94.recruiter",
+        "role": "EMPLOYER",
+        "name": "Hồ Tuấn Kiệt (PB94 RECRUITER)",
+        "state": "OWNER asking about its own application (tool use)",
+        "company": {
+          "name": "QA PB94 Recruiter Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "employer.pb94.other",
+        "role": "EMPLOYER",
+        "name": "Lê Thu Hà (PB94 OTHER)",
+        "state": "OWNER of another company (gets no data about it)",
+        "company": {
+          "name": "QA PB94 Other Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "candidate.pb94.applicant",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (PB94 APPLICANT)",
+        "state": "TALENT who applied to employer.pb94.recruiter's job",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.pb94.recruiter",
+        "title": "PB94 AI Tool-use Job",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "app",
+        "talent": "candidate.pb94.applicant",
+        "job": "job",
+        "status": "SHORTLISTED"
+      }
+    ]
+  },
+  {
+    "id": "PB95",
+    "title": "Hội thoại nhiều lượt",
+    "accounts": [
+      {
+        "local": "candidate.pb95.chat",
+        "role": "TALENT",
+        "name": "Hồ Tuấn Kiệt (PB95 CHAT)",
+        "state": "TALENT continuing one AI conversation",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PB96",
+    "title": "Lịch sử hội thoại AI",
+    "accounts": [
+      {
+        "local": "candidate.pb96.chat",
+        "role": "TALENT",
+        "name": "Nguyễn Minh Anh (PB96 CHAT)",
+        "state": "TALENT with AI conversations (history list)",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "candidate.pb96.other",
+        "role": "TALENT",
+        "name": "Tạ Thu Trang (PB96 OTHER)",
+        "state": "TALENT who must not read the conversation",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "XC-SEC",
+    "title": "Security sweeps (RBAC, IDOR, XSS, SQLi, JWT, exposure)",
+    "accounts": [
+      {
+        "local": "candidate.xc-sec.talent",
+        "role": "TALENT",
+        "name": "Hoàng Ngọc Lan (XC-SEC TALENT)",
+        "state": "TALENT used by RBAC/mass-assignment/XSS sweeps",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        }
+      },
+      {
+        "local": "employer.xc-sec.owner",
+        "role": "EMPLOYER",
+        "name": "Phạm Gia Huy (XC-SEC OWNER)",
+        "state": "OWNER of VERIFIED company used by RBAC sweeps",
+        "company": {
+          "name": "QA XC-SEC Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "admin.xc-sec.admin",
+        "role": "ADMIN",
+        "name": "Châu Gia Bảo (XC-SEC ADMIN)",
+        "state": "ADMIN used by RBAC sweeps"
+      }
+    ],
+    "jobs": [
+      {
+        "key": "job",
+        "owner": "employer.xc-sec.owner",
+        "title": "XC-SEC Search Target Job",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "XC-UI",
+    "title": "UI smoke routes",
+    "accounts": [
+      {
+        "local": "candidate.xc-ui.talent",
+        "role": "TALENT",
+        "name": "Phạm Gia Huy (XC-UI TALENT)",
+        "state": "TALENT with applications, saved jobs, alerts, notifications, profile views",
+        "talent": {
+          "profile": "complete",
+          "cvs": 1
+        },
+        "notifications": {
+          "unread": 2,
+          "read": 1
+        }
+      },
+      {
+        "local": "employer.xc-ui.owner",
+        "role": "EMPLOYER",
+        "name": "Lý Hoàng Nam (XC-UI OWNER)",
+        "state": "OWNER of VERIFIED company with jobs, applicants and interviews",
+        "company": {
+          "name": "QA XC-UI Owner Co",
+          "verification": "VERIFIED"
+        }
+      },
+      {
+        "local": "admin.xc-ui.admin",
+        "role": "ADMIN",
+        "name": "Lý Hoàng Nam (XC-UI ADMIN)",
+        "state": "ADMIN for /admin pages"
+      }
+    ],
+    "jobs": [
+      {
+        "key": "a",
+        "owner": "employer.xc-ui.owner",
+        "title": "XC-UI Smoke Job A",
+        "status": "ACTIVE"
+      },
+      {
+        "key": "b",
+        "owner": "employer.xc-ui.owner",
+        "title": "XC-UI Smoke Job B",
+        "status": "ACTIVE"
+      }
+    ],
+    "applications": [
+      {
+        "key": "a",
+        "talent": "candidate.xc-ui.talent",
+        "job": "a",
+        "status": "INTERVIEW",
+        "interview": {
+          "status": "CONFIRMED",
+          "when": "future"
+        }
+      },
+      {
+        "key": "b",
+        "talent": "candidate.xc-ui.talent",
+        "job": "b",
+        "status": "APPLIED"
+      }
+    ],
+    "savedJobs": [["candidate.xc-ui.talent", "b"]],
+    "alerts": [
+      {
+        "user": "candidate.xc-ui.talent",
+        "name": "XC-UI alert",
+        "keywords": "engineer",
+        "active": true
+      }
+    ],
+    "profileViews": [
+      {
+        "viewer": "employer.xc-ui.owner",
+        "talent": "candidate.xc-ui.talent",
+        "daysAgo": 1
+      }
+    ]
+  }
+]

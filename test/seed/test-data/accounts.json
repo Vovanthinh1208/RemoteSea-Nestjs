@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T08:46:14.917Z",
+  "generatedAt": "2026-12-17T02:23:29.937Z",
   "database": "127.0.0.1:5432/remotesea_seed_qa",
   "accounts": [
     {
@@ -30,8 +30,8 @@
         "hasCv": true,
         "skills": 8,
         "applications": {
-          "INTERVIEW": 1,
           "APPLIED": 1,
+          "INTERVIEW": 1,
           "REJECTED": 1,
           "DECLINED": 1
         },
@@ -57,9 +57,9 @@
         "hasCv": true,
         "skills": 15,
         "applications": {
+          "APPLIED": 2,
           "SHORTLISTED": 1,
           "INTERVIEW": 1,
-          "APPLIED": 2,
           "WITHDRAWN": 1
         },
         "savedJobs": 3,
@@ -84,10 +84,10 @@
         "hasCv": true,
         "skills": 8,
         "applications": {
-          "OFFERED": 1,
+          "APPLIED": 1,
           "INTERVIEW": 1,
-          "ACCEPTED": 1,
-          "APPLIED": 1
+          "OFFERED": 1,
+          "ACCEPTED": 1
         },
         "savedJobs": 0,
         "jobAlerts": 0,
@@ -133,8 +133,8 @@
         "hasCv": false,
         "skills": 3,
         "applications": {
-          "REVIEWING": 1,
-          "APPLIED": 2
+          "APPLIED": 2,
+          "REVIEWING": 1
         },
         "savedJobs": 0,
         "jobAlerts": 0,
@@ -183,8 +183,8 @@
         "hasCv": true,
         "skills": 4,
         "applications": {
-          "SHORTLISTED": 1,
           "APPLIED": 1,
+          "SHORTLISTED": 1,
           "REJECTED": 2
         },
         "savedJobs": 2,
@@ -209,9 +209,9 @@
         "hasCv": true,
         "skills": 4,
         "applications": {
-          "SHORTLISTED": 1,
+          "APPLIED": 1,
           "REVIEWING": 1,
-          "APPLIED": 1
+          "SHORTLISTED": 1
         },
         "savedJobs": 0,
         "jobAlerts": 0,
@@ -235,11 +235,11 @@
         "hasCv": true,
         "skills": 8,
         "applications": {
-          "OFFERED": 1,
           "REVIEWING": 1,
           "INTERVIEW": 1,
-          "WITHDRAWN": 1,
-          "REJECTED": 1
+          "OFFERED": 1,
+          "REJECTED": 1,
+          "WITHDRAWN": 1
         },
         "savedJobs": 2,
         "jobAlerts": 1,
@@ -263,10 +263,10 @@
         "hasCv": true,
         "skills": 5,
         "applications": {
+          "APPLIED": 1,
           "REVIEWING": 1,
           "INTERVIEW": 1,
-          "WITHDRAWN": 1,
-          "APPLIED": 1
+          "WITHDRAWN": 1
         },
         "savedJobs": 0,
         "jobAlerts": 1,
@@ -290,8 +290,8 @@
         "hasCv": true,
         "skills": 5,
         "applications": {
-          "SHORTLISTED": 1,
-          "APPLIED": 1
+          "APPLIED": 1,
+          "SHORTLISTED": 1
         },
         "savedJobs": 0,
         "jobAlerts": 0,
@@ -315,8 +315,8 @@
         "hasCv": true,
         "skills": 3,
         "applications": {
-          "REVIEWING": 1,
-          "APPLIED": 1
+          "APPLIED": 1,
+          "REVIEWING": 1
         },
         "savedJobs": 0,
         "jobAlerts": 1,
@@ -406,8 +406,8 @@
         "hasCv": true,
         "skills": 6,
         "applications": {
-          "REVIEWING": 1,
           "APPLIED": 2,
+          "REVIEWING": 1,
           "REJECTED": 1
         },
         "savedJobs": 0,
@@ -432,8 +432,8 @@
         "hasCv": true,
         "skills": 7,
         "applications": {
-          "INTERVIEW": 1,
           "APPLIED": 2,
+          "INTERVIEW": 1,
           "REJECTED": 1
         },
         "savedJobs": 0,
@@ -458,9 +458,9 @@
         "hasCv": true,
         "skills": 5,
         "applications": {
-          "SHORTLISTED": 1,
+          "APPLIED": 1,
           "REVIEWING": 1,
-          "APPLIED": 1
+          "SHORTLISTED": 1
         },
         "savedJobs": 0,
         "jobAlerts": 0,
@@ -484,8 +484,8 @@
         "hasCv": true,
         "skills": 3,
         "applications": {
-          "REVIEWING": 1,
           "APPLIED": 1,
+          "REVIEWING": 1,
           "REJECTED": 1
         },
         "savedJobs": 0,
@@ -510,9 +510,9 @@
         "hasCv": true,
         "skills": 4,
         "applications": {
-          "SHORTLISTED": 1,
+          "APPLIED": 1,
           "REVIEWING": 1,
-          "APPLIED": 1
+          "SHORTLISTED": 1
         },
         "savedJobs": 0,
         "jobAlerts": 0,
@@ -536,8 +536,8 @@
         "hasCv": true,
         "skills": 7,
         "applications": {
-          "INTERVIEW": 1,
-          "APPLIED": 2
+          "APPLIED": 2,
+          "INTERVIEW": 1
         },
         "savedJobs": 0,
         "jobAlerts": 0,

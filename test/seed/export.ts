@@ -1,6 +1,6 @@
 // Exports what the seed produced, read back from the seeded database (never from memory of the run):
 //
-//   accounts  test-data/accounts.json + test-data/scenarios.json + REMOTESEA-TEST-ACCOUNTS.md
+//   accounts  test-data/accounts.json + test-data/scenarios.json + REMOTESEA-BASE-SEED-ACCOUNTS.md
 //             Every named scenario (candidate.verified, employer.no-jobs, ...) is mapped to a seeded
 //             account and checked against the live rows; a supported scenario that is not satisfied
 //             fails the command. Roles the schema does not have are listed as NOT SUPPORTED, never faked.
@@ -550,7 +550,7 @@ async function accounts(prisma: PrismaClient, outputDir: string, db: string) {
   const dir = docsDir(outputDir);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(
-    path.join(dir, "REMOTESEA-TEST-ACCOUNTS.md"),
+    path.join(dir, "REMOTESEA-BASE-SEED-ACCOUNTS.md"),
     L.join("\n") + "\n",
   );
   const bad = scenarios.filter(
@@ -562,7 +562,7 @@ async function accounts(prisma: PrismaClient, outputDir: string, db: string) {
   for (const s of bad)
     console.log(`  ${s.status}: ${s.alias} (${s.email}) ${s.detail}`);
   console.log(
-    `wrote test-data/accounts.json, test-data/scenarios.json, ${path.join(dir, "REMOTESEA-TEST-ACCOUNTS.md")}`,
+    `wrote test-data/accounts.json, test-data/scenarios.json, ${path.join(dir, "REMOTESEA-BASE-SEED-ACCOUNTS.md")}`,
   );
   return bad.length === 0;
 }
@@ -736,7 +736,7 @@ async function report(prisma: PrismaClient, outputDir: string, db: string) {
       .map(([k, v]) => `${k} ${v}`)
       .join(
         ", ",
-      )} (total ${Object.values(roles).reduce((a, b) => a + b, 0)}). Details: REMOTESEA-TEST-ACCOUNTS.md.`,
+      )} (total ${Object.values(roles).reduce((a, b) => a + b, 0)}). Details: REMOTESEA-BASE-SEED-ACCOUNTS.md.`,
     "",
   );
   L.push("## 3. Business data", "");
