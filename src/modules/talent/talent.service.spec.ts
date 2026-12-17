@@ -36,6 +36,9 @@ const makeService = (
     count: jest.fn().mockResolvedValue(0),
     ...repoOverrides,
   } as unknown as TalentRepository;
+  const uploadsService = {
+    deleteObjectByUrl: jest.fn().mockResolvedValue(undefined),
+  };
   const config = { get: jest.fn().mockReturnValue("https://cdn.example.com") };
   const emailService = {
     sendTalentVerificationEmail: jest.fn().mockResolvedValue(undefined),
@@ -70,7 +73,7 @@ const makeService = (
     service: new TalentService(
       repo,
       config as never,
-      {} as UploadsService,
+      uploadsService as unknown as UploadsService,
       emailService as never,
       profileViewsService,
       applicationsService,
@@ -79,6 +82,7 @@ const makeService = (
       invitationsService,
     ),
     repo,
+    uploadsService,
     emailService,
     profileViewsService,
     applicationsService,
@@ -171,6 +175,44 @@ describe("TalentService.upsertProfile", () => {
     await expect(
       service.upsertProfile("user-1", { desiredSalaryMax: 500 }),
     ).rejects.toBeInstanceOf(BadRequestApiException);
+  });
+});
+
+describe("TalentService.upsertProfile — replaced CV cleanup", () => {
+  const base = "https://cdn.example.com/uploads/resume/user-1";
+  const replaceCv = async (isResumeUsedByApplication: jest.Mock) => {
+    const { service, uploadsService } = makeService({
+      findSalaryAndResumeByUserId: jest.fn().mockResolvedValue({
+        desiredSalaryMin: null,
+        desiredSalaryMax: null,
+        resumeUrl: `${base}/old.pdf`,
+      }),
+      isResumeUsedByApplication,
+    });
+    await service.upsertProfile("user-1", { resumeUrl: `${base}/new.pdf` });
+    await new Promise(setImmediate);
+    expect(isResumeUsedByApplication).toHaveBeenCalledWith(
+      "user-1",
+      `${base}/old.pdf`,
+    );
+    return uploadsService.deleteObjectByUrl;
+  };
+
+  it("keeps the old file while an application still links to it", async () => {
+    const deleted = await replaceCv(jest.fn().mockResolvedValue(true));
+    expect(deleted).not.toHaveBeenCalled();
+  });
+
+  it("deletes the old file when no application uses it", async () => {
+    const deleted = await replaceCv(jest.fn().mockResolvedValue(false));
+    expect(deleted).toHaveBeenCalledWith(`${base}/old.pdf`);
+  });
+
+  it("keeps the file and still saves when the usage check fails", async () => {
+    const deleted = await replaceCv(
+      jest.fn().mockRejectedValue(new Error("db down")),
+    );
+    expect(deleted).not.toHaveBeenCalled();
   });
 });
 

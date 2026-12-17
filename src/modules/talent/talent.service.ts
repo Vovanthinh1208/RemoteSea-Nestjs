@@ -302,18 +302,18 @@ export class TalentService {
       skills,
     );
 
-    // Best-effort — a previous resume being replaced would otherwise sit
-    // orphaned in the bucket forever, since nothing else in the app ever cleans
-    // it up. Bare void (not runInBackground) is safe only because
-    // deleteObjectByUrl catches and logs its own failures internally, so this
-    // promise never rejects — if that internal handling is ever removed, this
-    // becomes an unhandled rejection and should switch to runInBackground.
+    // Best-effort cleanup of the replaced CV; must not fail a save that has
+    // already been committed.
     if (
       dto.resumeUrl &&
       existing?.resumeUrl &&
       existing.resumeUrl !== dto.resumeUrl
     ) {
-      void this.uploadsService.deleteObjectByUrl(existing.resumeUrl);
+      runInBackground(
+        this.deleteResumeIfUnused(userId, existing.resumeUrl),
+        this.logger,
+        `Failed to clean up replaced resume for user ${userId}`,
+      );
     }
 
     const updated = await this.talentRepository.findByIdWithSkills(profile.id);
@@ -323,6 +323,19 @@ export class TalentService {
       ErrorCode.TALENT_PROFILE_NOT_FOUND,
     );
     return updated;
+  }
+
+  // A CV already sent with an application is kept: the employer still opens it
+  // from there. Account deletion removes it (UsersService.deleteAccount).
+  private async deleteResumeIfUnused(
+    userId: string,
+    resumeUrl: string,
+  ): Promise<void> {
+    const inUse = await this.talentRepository.isResumeUsedByApplication(
+      userId,
+      resumeUrl,
+    );
+    if (!inUse) await this.uploadsService.deleteObjectByUrl(resumeUrl);
   }
 
   // Mirrors EmployerService.submitVerification exactly, minus the

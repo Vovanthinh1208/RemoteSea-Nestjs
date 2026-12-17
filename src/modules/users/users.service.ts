@@ -110,13 +110,15 @@ export class UsersService {
     // delete commits, best-effort — bare void is safe here because
     // deleteObjectByUrl catches and logs its own failures internally, same
     // as the profile-update call sites in employer.service.ts/talent.service.ts.
-    const { resumeUrl, logoUrl } =
+    const { resumeUrls, logoUrl } =
       await this.usersRepository.findProfileFileUrls(userId);
 
     await this.usersRepository.deleteUser(userId);
     this.authService.invalidateSessionCacheForUser(userId);
 
-    if (resumeUrl) void this.uploadsService.deleteObjectByUrl(resumeUrl);
+    for (const resumeUrl of resumeUrls) {
+      void this.uploadsService.deleteObjectByUrl(resumeUrl);
+    }
     if (logoUrl) void this.uploadsService.deleteObjectByUrl(logoUrl);
   }
 

@@ -22,7 +22,7 @@ const makeService = (
   const usersRepository = {
     findProfileFileUrls: jest
       .fn()
-      .mockResolvedValue({ resumeUrl: null, logoUrl: null }),
+      .mockResolvedValue({ resumeUrls: [], logoUrl: null }),
     countTeamObligations: jest
       .fn()
       .mockResolvedValue({ members: 0, pendingInvitations: 0 }),
@@ -135,12 +135,15 @@ describe("UsersService.deleteAccount", () => {
     expect(usersRepository.deleteUser).toHaveBeenCalledWith("user-1");
   });
 
-  it("best-effort deletes the talent's resume from storage after the account row is gone", async () => {
+  it("best-effort deletes every CV of the talent from storage after the account row is gone", async () => {
     const { service, uploadsService } = makeService({
       countEmployerJobs: jest.fn().mockResolvedValue(0),
       deleteUser: jest.fn().mockResolvedValue(undefined),
       findProfileFileUrls: jest.fn().mockResolvedValue({
-        resumeUrl: "https://cdn.example.com/uploads/resume-1.pdf",
+        resumeUrls: [
+          "https://cdn.example.com/uploads/resume-1.pdf",
+          "https://cdn.example.com/uploads/resume-sent.pdf",
+        ],
         logoUrl: null,
       }),
     });
@@ -150,7 +153,10 @@ describe("UsersService.deleteAccount", () => {
     expect(uploadsService.deleteObjectByUrl).toHaveBeenCalledWith(
       "https://cdn.example.com/uploads/resume-1.pdf",
     );
-    expect(uploadsService.deleteObjectByUrl).toHaveBeenCalledTimes(1);
+    expect(uploadsService.deleteObjectByUrl).toHaveBeenCalledWith(
+      "https://cdn.example.com/uploads/resume-sent.pdf",
+    );
+    expect(uploadsService.deleteObjectByUrl).toHaveBeenCalledTimes(2);
   });
 
   it("best-effort deletes the employer's logo from storage after the account row is gone", async () => {
@@ -158,7 +164,7 @@ describe("UsersService.deleteAccount", () => {
       countEmployerJobs: jest.fn().mockResolvedValue(0),
       deleteUser: jest.fn().mockResolvedValue(undefined),
       findProfileFileUrls: jest.fn().mockResolvedValue({
-        resumeUrl: null,
+        resumeUrls: [],
         logoUrl: "https://cdn.example.com/uploads/logo-1.png",
       }),
     });

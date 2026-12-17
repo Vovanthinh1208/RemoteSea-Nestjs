@@ -204,18 +204,29 @@ export class UsersRepository {
   // bucket forever (same "nothing else ever cleans this up" gap that
   // uploads.service.ts's deleteObjectByUrl already closes for profile
   // *updates* — this closes it for account deletion instead).
+  // Includes every CV sent with an application, since those can differ from
+  // the profile's current one and cascade-delete with it.
   async findProfileFileUrls(
     userId: string,
-  ): Promise<{ resumeUrl: string | null; logoUrl: string | null }> {
+  ): Promise<{ resumeUrls: string[]; logoUrl: string | null }> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: {
-        talent: { select: { resumeUrl: true } },
+        talent: {
+          select: {
+            resumeUrl: true,
+            applications: { select: { resumeUrl: true } },
+          },
+        },
         employer: { select: { logoUrl: true } },
       },
     });
+    const resumeUrls = [
+      user?.talent?.resumeUrl,
+      ...(user?.talent?.applications ?? []).map((a) => a.resumeUrl),
+    ].filter((url): url is string => Boolean(url));
     return {
-      resumeUrl: user?.talent?.resumeUrl ?? null,
+      resumeUrls: [...new Set(resumeUrls)],
       logoUrl: user?.employer?.logoUrl ?? null,
     };
   }

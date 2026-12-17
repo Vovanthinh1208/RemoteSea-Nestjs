@@ -148,6 +148,19 @@ export class TalentRepository {
     });
   }
 
+  // Applications snapshot the CV URL they were submitted with, usually the
+  // profile's own. That file must outlive the profile moving to a newer CV.
+  async isResumeUsedByApplication(
+    userId: string,
+    resumeUrl: string,
+  ): Promise<boolean> {
+    const application = await this.prisma.application.findFirst({
+      where: { talent: { userId }, resumeUrl },
+      select: { id: true },
+    });
+    return application !== null;
+  }
+
   // upsertProfile only needs these 3 scalars (to validate the *effective*
   // post-patch salary range and resume-URL ownership) — not the full
   // skills+skill+user join ownProfileArgs pulls in for the "get my profile"
